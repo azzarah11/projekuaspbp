@@ -6,7 +6,6 @@
     <title>Wush Laundry</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-
 </head>
 <body id="home">
 
@@ -44,7 +43,9 @@
                         </li>
                     </ul>
 
-                    <a href="login.html" class="btn-oren">Login</a>
+                    <div id="areaAkunNavbar" class="d-flex align-items-center gap-2">
+                        <a href="login.html" class="btn-oren">Login</a>
+                    </div>
                 </div>
             </div>
         </nav>
@@ -139,45 +140,12 @@
 
                 <article class="kartu-layanan">
                     <div>
-                        <div class="ikon-layanan">👟</div>
-                        <h3>Bag, Shoe & Goods Spa</h3>
-                        <p>Perawatan menyeluruh untuk tas, sepatu, dan barang kesayangan Anda, dikerjakan dengan teliti oleh tim ahli.</p>
-                    </div>
-                    <a href="#katalog-harga" class="btn-kartu">LEBIH LANJUT &rarr;</a>
-                </article>
-
-                <article class="kartu-layanan">
-                    <div>
                         <div class="ikon-layanan">🚚</div>
                         <h3>Pickup & Delivery</h3>
                         <p>Jadwalkan penjemputan dan pengantaran laundry Anda langsung melalui WhatsApp, mudah tanpa perlu keluar rumah.</p>
                     </div>
                     <a href="#form-pesan" class="btn-kartu">LEBIH LANJUT &rarr;</a>
                 </article>
-
-                <article class="kartu-layanan">
-                    <div>
-                        <div class="ikon-layanan">🏠</div>
-                        <h3>Home & Office Cleaning</h3>
-                        <p>Rumah dan kantor bersih menyeluruh dengan standar kebersihan Wush Laundry, dari area luas hingga sudut tersulit.</p>
-                    </div>
-                    <a href="#form-pesan" class="btn-kartu">LEBIH LANJUT &rarr;</a>
-                </article>
-
-                <article class="kartu-layanan">
-                    <div>
-                        <div class="ikon-layanan">🛋️</div>
-                        <h3>Sofa, Karpet & Springbed</h3>
-                        <p>Cuci vacuum sofa, karpet, dan springbed langsung di tempat Anda. Hubungi kami untuk info dan jadwal.</p>
-                    </div>
-                    <a href="#form-pesan" class="btn-kartu">LEBIH LANJUT &rarr;</a>
-                </article>
-            </div>
-
-            <div class="text-center mt-5">
-                <button type="button" onclick="cekPriceList()" class="btn-biru">
-                    📥 Download Price List Lengkap
-                </button>
             </div>
         </div>
     </section>
@@ -186,46 +154,36 @@
         <div class="container">
 
             <div class="kotak-cari">
-                <input type="search" id="inputCari" onkeyup="cariLayanan()" placeholder="Cari layanan, mis. bedcover, setrika, kemeja...">
+                <input type="search" id="inputCari" onkeyup="cariLayanan()" placeholder="Cari layanan, mis. cuci kering, setrika, express, jas...">
             </div>
 
             <div class="grid-kategori">
                 <button type="button" class="tab-kategori aktif" onclick="pilihKategori('kiloan', this)">
                     <strong>🧺 Kiloan</strong>
-                    <span>11 layanan</span>
+                    <span>5 layanan</span>
                 </button>
 
                 <button type="button" class="tab-kategori" onclick="pilihKategori('satuan', this)">
                     <strong>👕 Satuan</strong>
-                    <span>29 layanan</span>
-                </button>
-
-                <button type="button" class="tab-kategori" onclick="pilihKategori('treatment', this)">
-                    <strong>✨ Treatment</strong>
-                    <span>10 layanan</span>
+                    <span>1 layanan</span>
                 </button>
             </div>
 
-            <div class="baris-filter">
+            <div class="baris-filter" id="barisFilterSub">
                 <button type="button" class="pil-filter aktif" onclick="filterSub('semua', this)">💧 Semua</button>
                 <button type="button" class="pil-filter" onclick="filterSub('cuci', this)">💧 Cuci</button>
                 <button type="button" class="pil-filter" onclick="filterSub('setrika', this)">♨️ Setrika</button>
-                <button type="button" class="pil-filter" onclick="filterSub('dry', this)">🌀 Dry & Iron</button>
-                <button type="button" class="pil-filter" onclick="filterSub('kering', this)">🫧 Kering & Bilas</button>
+                <button type="button" class="pil-filter" onclick="filterSub('dry', this)">⚡ Express</button>
             </div>
 
             <hr class="garis-katalog">
 
-            <div class="judul-sub">
-                <h3>💧 Cuci <small>harga per kg</small></h3>
-            </div>
-
             <div class="grid-harga" id="daftarHarga">
-                <article class="kartu-harga" data-kategori="kiloan" data-sub="cuci" data-nama="cuci setrika kiloan">
+                <article class="kartu-harga" data-kategori="kiloan" data-sub="cuci setrika" data-nama="cuci setrika kiloan">
                     <div class="atas-kartu">
                         <div class="kotak-ikon-mesin">🧺</div>
                         <div>
-                            <span class="label-kecil">Cuci</span>
+                            <span class="label-kecil">Cuci & Setrika</span>
                             <h4>Cuci + Setrika</h4>
                             <p>Cuci, kering + setrika dengan detergent standard</p>
                         </div>
@@ -249,8 +207,8 @@
                     <div class="bawah-kartu">
                         <div class="harga-utama"><strong class="angka-harga">Rp11.000</strong>/kg</div>
                         <div class="aksi-kartu">
-                            <button type="button" class="btn-keranjang" onclick="pesanItem('Cuci Setrika (Rp 8.000/kg)')">🛍️</button>
-                            <a href="#form-pesan" class="btn-pickup" onclick="pesanItem('Cuci Setrika (Rp 8.000/kg)')">🕒 Pickup</a>
+                            <button type="button" class="btn-keranjang" onclick="pesanItem('Cuci + Setrika (Rp 11.000/kg)')">🛍️</button>
+                            <a href="#form-pesan" class="btn-pickup" onclick="pesanItem('Cuci + Setrika (Rp 11.000/kg)')">🕒 Pickup</a>
                         </div>
                     </div>
                 </article>
@@ -283,39 +241,73 @@
                     <div class="bawah-kartu">
                         <div class="harga-utama"><strong class="angka-harga">Rp8.000</strong>/kg</div>
                         <div class="aksi-kartu">
+                            <button type="button" class="btn-keranjang" onclick="pesanItem('Cuci Lipat (Rp 8.000/kg)')">🛍️</button>
+                            <a href="#form-pesan" class="btn-pickup" onclick="pesanItem('Cuci Lipat (Rp 8.000/kg)')">🕒 Pickup</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="kartu-harga" data-kategori="kiloan" data-sub="cuci" data-nama="cuci kering kiloan">
+                    <div class="atas-kartu">
+                        <div class="kotak-ikon-mesin">🫧</div>
+                        <div>
+                            <span class="label-kecil">Cuci</span>
+                            <h4>Cuci Kering</h4>
+                            <p>Cuci bersih dan pengeringan penuh tanpa setrika</p>
+                        </div>
+                    </div>
+
+                    <div class="opsi-detergent">
+                        <button type="button" class="tombol-opsi terpilih" onclick="gantiHarga(this, 'Rp6.000')">
+                            <span>🔵 Regular</span>
+                            <strong>Rp6.000</strong>
+                        </button>
+                        <button type="button" class="tombol-opsi" onclick="gantiHarga(this, 'Rp8.000')">
+                            <span>🟢 Organic</span>
+                            <strong>Rp8.000</strong>
+                        </button>
+                        <button type="button" class="tombol-opsi" onclick="gantiHarga(this, 'Rp10.000')">
+                            <span>🟡 Baby Friendly</span>
+                            <strong>Rp10.000</strong>
+                        </button>
+                    </div>
+
+                    <div class="bawah-kartu">
+                        <div class="harga-utama"><strong class="angka-harga">Rp6.000</strong>/kg</div>
+                        <div class="aksi-kartu">
                             <button type="button" class="btn-keranjang" onclick="pesanItem('Cuci Kering (Rp 6.000/kg)')">🛍️</button>
                             <a href="#form-pesan" class="btn-pickup" onclick="pesanItem('Cuci Kering (Rp 6.000/kg)')">🕒 Pickup</a>
                         </div>
                     </div>
                 </article>
 
-                <article class="kartu-harga" data-kategori="satuan" data-sub="setrika" data-nama="kemeja kerja satuan">
+                <article class="kartu-harga" data-kategori="kiloan" data-sub="setrika" data-nama="setrika saja kiloan">
                     <div class="atas-kartu">
-                        <div class="kotak-ikon-mesin">👔</div>
+                        <div class="kotak-ikon-mesin">♨️</div>
                         <div>
-                            <span class="label-kecil">Satuan</span>
-                            <h4>Kemeja Kerja</h4>
-                            <p>Cuci bersih dan setrika uap rapi siap pakai</p>
+                            <span class="label-kecil">Setrika</span>
+                            <h4>Setrika Saja</h4>
+                            <p>Setrika uap rapi dan wangi siap pakai tanpa cuci</p>
                         </div>
                     </div>
 
                     <div class="opsi-detergent">
-                        <button type="button" class="tombol-opsi terpilih" onclick="gantiHarga(this, 'Rp15.000')">
+                        <button type="button" class="tombol-opsi terpilih" onclick="gantiHarga(this, 'Rp5.000')">
                             <span>🔵 Regular</span>
-                            <strong>Rp15.000</strong>
+                            <strong>Rp5.000</strong>
                         </button>
-                        <button type="button" class="tombol-opsi" onclick="gantiHarga(this, 'Rp18.000')">
+                        <button type="button" class="tombol-opsi" onclick="gantiHarga(this, 'Rp7.000')">
                             <span>🟢 Organic</span>
-                            <strong>Rp18.000</strong>
+                            <strong>Rp7.000</strong>
                         </button>
-                        <button type="button" class="tombol-opsi" onclick="gantiHarga(this, 'Rp20.000')">
+                        <button type="button" class="tombol-opsi" onclick="gantiHarga(this, 'Rp9.000')">
                             <span>🟡 Baby Friendly</span>
-                            <strong>Rp20.000</strong>
+                            <strong>Rp9.000</strong>
                         </button>
                     </div>
 
                     <div class="bawah-kartu">
-                        <div class="harga-utama"><strong class="angka-harga">Rp15.000</strong>/pcs</div>
+                        <div class="harga-utama"><strong class="angka-harga">Rp5.000</strong>/kg</div>
                         <div class="aksi-kartu">
                             <button type="button" class="btn-keranjang" onclick="pesanItem('Setrika Saja (Rp 5.000/kg)')">🛍️</button>
                             <a href="#form-pesan" class="btn-pickup" onclick="pesanItem('Setrika Saja (Rp 5.000/kg)')">🕒 Pickup</a>
@@ -323,36 +315,70 @@
                     </div>
                 </article>
 
-                <article class="kartu-harga" data-kategori="treatment" data-sub="dry" data-nama="bedcover jumbo treatment">
+                <article class="kartu-harga" data-kategori="kiloan" data-sub="dry" data-nama="express 6 jam kiloan">
                     <div class="atas-kartu">
-                        <div class="kotak-ikon-mesin">🛏️</div>
+                        <div class="kotak-ikon-mesin">⚡</div>
                         <div>
-                            <span class="label-kecil">Treatment</span>
-                            <h4>Bedcover Jumbo</h4>
-                            <p>Cuci anti bakteri, pengeringan penuh, dan wangi tahan lama</p>
+                            <span class="label-kecil">Express</span>
+                            <h4>Express (6 Jam)</h4>
+                            <p>Cuci, pengeringan cepat, dan setrika uap kilat selesai dalam 6 jam</p>
                         </div>
                     </div>
 
                     <div class="opsi-detergent">
-                        <button type="button" class="tombol-opsi terpilih" onclick="gantiHarga(this, 'Rp35.000')">
+                        <button type="button" class="tombol-opsi terpilih" onclick="gantiHarga(this, 'Rp12.000')">
                             <span>🔵 Regular</span>
-                            <strong>Rp35.000</strong>
+                            <strong>Rp12.000</strong>
                         </button>
-                        <button type="button" class="tombol-opsi" onclick="gantiHarga(this, 'Rp42.000')">
+                        <button type="button" class="tombol-opsi" onclick="gantiHarga(this, 'Rp15.000')">
                             <span>🟢 Organic</span>
-                            <strong>Rp42.000</strong>
+                            <strong>Rp15.000</strong>
                         </button>
-                        <button type="button" class="tombol-opsi" onclick="gantiHarga(this, 'Rp45.000')">
+                        <button type="button" class="tombol-opsi" onclick="gantiHarga(this, 'Rp18.000')">
                             <span>🟡 Baby Friendly</span>
-                            <strong>Rp45.000</strong>
+                            <strong>Rp18.000</strong>
                         </button>
                     </div>
 
                     <div class="bawah-kartu">
-                        <div class="harga-utama"><strong class="angka-harga">Rp35.000</strong>/pcs</div>
+                        <div class="harga-utama"><strong class="angka-harga">Rp12.000</strong>/kg</div>
                         <div class="aksi-kartu">
                             <button type="button" class="btn-keranjang" onclick="pesanItem('Express 6 Jam (Rp 12.000/kg)')">🛍️</button>
                             <a href="#form-pesan" class="btn-pickup" onclick="pesanItem('Express 6 Jam (Rp 12.000/kg)')">🕒 Pickup</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="kartu-harga" data-kategori="satuan" data-sub="dry" data-nama="express dry clean jas kebaya satuan">
+                    <div class="atas-kartu">
+                        <div class="kotak-ikon-mesin">👔</div>
+                        <div>
+                            <span class="label-kecil">Satuan · Express</span>
+                            <h4> Jas & Kebaya</h4>
+                            <p>Perawatan khusus dan setrika uap kilat untuk bahan sensitif</p>
+                        </div>
+                    </div>
+
+                    <div class="opsi-detergent">
+                        <button type="button" class="tombol-opsi terpilih" onclick="gantiHarga(this, 'Rp25.000')">
+                            <span>🔵 Regular</span>
+                            <strong>Rp25.000</strong>
+                        </button>
+                        <button type="button" class="tombol-opsi" onclick="gantiHarga(this, 'Rp30.000')">
+                            <span>🟢 Organic</span>
+                            <strong>Rp30.000</strong>
+                        </button>
+                        <button type="button" class="tombol-opsi" onclick="gantiHarga(this, 'Rp35.000')">
+                            <span>🟡 Baby Friendly</span>
+                            <strong>Rp35.000</strong>
+                        </button>
+                    </div>
+
+                    <div class="bawah-kartu">
+                        <div class="harga-utama"><strong class="angka-harga">Rp25.000</strong>/pcs</div>
+                        <div class="aksi-kartu">
+                            <button type="button" class="btn-keranjang" onclick="pesanItem('Express Jas & Kebaya (Rp 25.000/pcs)')">🛍️</button>
+                            <a href="#form-pesan" class="btn-pickup" onclick="pesanItem('Express Jas & Kebaya (Rp 25.000/pcs)')">🕒 Pickup</a>
                         </div>
                     </div>
                 </article>
@@ -475,10 +501,12 @@
                             <div class="kelompok-input">
                                 <label for="pilihLayanan">Layanan</label>
                                 <select id="pilihLayanan" name="layanan">
+                                    <option value="Cuci + Setrika (Rp 11.000/kg)">Cuci + Setrika (Rp 11.000/kg)</option>
+                                    <option value="Cuci Lipat (Rp 8.000/kg)">Cuci Lipat (Rp 8.000/kg)</option>
                                     <option value="Cuci Kering (Rp 6.000/kg)">Cuci Kering (Rp 6.000/kg)</option>
-                                    <option value="Cuci Setrika (Rp 8.000/kg)">Cuci Setrika (Rp 8.000/kg)</option>
                                     <option value="Setrika Saja (Rp 5.000/kg)">Setrika Saja (Rp 5.000/kg)</option>
                                     <option value="Express 6 Jam (Rp 12.000/kg)">Express 6 Jam (Rp 12.000/kg)</option>
+                                    <option value="Express Jas & Kebaya (Rp 25.000/pcs)">Express Jas & Kebaya (Rp 25.000/pcs)</option>
                                 </select>
                             </div>
 

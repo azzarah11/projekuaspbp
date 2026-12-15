@@ -2,10 +2,6 @@ function tahanLink(event) {
     event.preventDefault();
 }
 
-function cekPriceList() {
-    alert("Price list lengkap Wush Laundry tersedia di bagian Katalog Harga di bawah!");
-}
-
 function gantiHarga(tombol, hargaBaru) {
     var wadahOpsi = tombol.parentElement;
     var semuaOpsi = wadahOpsi.getElementsByClassName("tombol-opsi");
@@ -26,6 +22,27 @@ function pilihKategori(kategori, tombol) {
     }
     tombol.classList.add("aktif");
 
+    // Reset kolom pencarian saat pindah tab kategori
+    var inputCari = document.getElementById("inputCari");
+    if (inputCari) {
+        inputCari.value = "";
+    }
+
+    // Tampilkan pil filter sub-kategori HANYA di Kiloan, sembunyikan di Satuan
+    var barisFilter = document.getElementById("barisFilterSub");
+    if (barisFilter) {
+        barisFilter.style.display = (kategori === "satuan") ? "none" : "flex";
+    }
+
+    // Reset pil filter ke "Semua"
+    var semuaPil = document.getElementsByClassName("pil-filter");
+    for (var k = 0; k < semuaPil.length; k++) {
+        semuaPil[k].classList.remove("aktif");
+    }
+    if (semuaPil.length > 0) {
+        semuaPil[0].classList.add("aktif");
+    }
+
     var semuaKartu = document.getElementsByClassName("kartu-harga");
     for (var j = 0; j < semuaKartu.length; j++) {
         if (semuaKartu[j].getAttribute("data-kategori") === kategori) {
@@ -43,9 +60,24 @@ function filterSub(sub, tombol) {
     }
     tombol.classList.add("aktif");
 
+    // Cek kategori yang sedang aktif (kiloan / satuan)
+    var kategoriAktif = "kiloan";
+    var semuaTab = document.getElementsByClassName("tab-kategori");
+    for (var t = 0; t < semuaTab.length; t++) {
+        if (semuaTab[t].classList.contains("aktif")) {
+            if (semuaTab[t].innerText.toLowerCase().indexOf("satuan") > -1) {
+                kategoriAktif = "satuan";
+            }
+        }
+    }
+
     var semuaKartu = document.getElementsByClassName("kartu-harga");
     for (var j = 0; j < semuaKartu.length; j++) {
-        if (sub === "semua" || semuaKartu[j].getAttribute("data-sub") === sub) {
+        var kategoriKartu = semuaKartu[j].getAttribute("data-kategori") || "";
+        var nilaiSub = semuaKartu[j].getAttribute("data-sub") || "";
+        var cocokKategori = (kategoriKartu === kategoriAktif);
+
+        if (cocokKategori && (sub === "semua" || nilaiSub.indexOf(sub) > -1)) {
             semuaKartu[j].style.display = "block";
         } else {
             semuaKartu[j].style.display = "none";
@@ -55,10 +87,22 @@ function filterSub(sub, tombol) {
 
 function cariLayanan() {
     var kataKunci = document.getElementById("inputCari").value.toLowerCase();
+
+    var kategoriAktif = "kiloan";
+    var semuaTab = document.getElementsByClassName("tab-kategori");
+    for (var t = 0; t < semuaTab.length; t++) {
+        if (semuaTab[t].classList.contains("aktif")) {
+            if (semuaTab[t].innerText.toLowerCase().indexOf("satuan") > -1) {
+                kategoriAktif = "satuan";
+            }
+        }
+    }
+
     var semuaKartu = document.getElementsByClassName("kartu-harga");
     for (var i = 0; i < semuaKartu.length; i++) {
-        var namaLayanan = semuaKartu[i].getAttribute("data-nama");
-        if (namaLayanan.indexOf(kataKunci) > -1) {
+        var kategoriKartu = semuaKartu[i].getAttribute("data-kategori") || "";
+        var namaLayanan = semuaKartu[i].getAttribute("data-nama") || "";
+        if (kategoriKartu === kategoriAktif && namaLayanan.indexOf(kataKunci) > -1) {
             semuaKartu[i].style.display = "block";
         } else {
             semuaKartu[i].style.display = "none";
@@ -74,7 +118,7 @@ function pesanItem(namaLayanan) {
 }
 
 // ==========================================================
-// BAGIAN YANG DIUBAH & DITAMBAHKAN (TERHUBUNG KE BACKEND)
+// TERHUBUNG KE BACKEND MYSQL & SESI LOGIN
 // ==========================================================
 
 // 1. Kirim Form Pemesanan ke Database MySQL
@@ -169,23 +213,52 @@ function lihatNota() {
     );
 }
 
-// 4. Fungsi Pembantu untuk Deteksi Login User di Halaman Utama
+// 4. Sinkronisasi Status Login & Auto-Fill Data User
 function isiOtomatisDataUser() {
-    var dataUser = JSON.parse(localStorage.getItem("wush_user"));
-    if (dataUser) {
-        var tombolLoginNav = document.querySelector('.navbar a[href="login.html"]');
-        if (tombolLoginNav) {
-            tombolLoginNav.textContent = "Dashboard (" + dataUser.username + ")";
-            tombolLoginNav.href = dataUser.peran === "pegawai"
-                ? "dashboard-pegawai.html"
-                : "dashboard_cus.html";
+    var dataUser = localStorage.getItem("wush_user");
+    if (!dataUser) return;
+
+    try {
+        var user = JSON.parse(dataUser);
+        var linkDashboard = (user.peran === "pegawai" || user.peran === "admin")
+            ? "dashboard-pegawai.html"
+            : "dashboard_cus.html";
+
+        var areaAkun = document.getElementById("areaAkunNavbar");
+        if (areaAkun) {
+            areaAkun.innerHTML =
+                '<a href="' + linkDashboard + '" class="btn-oren">👤 ' + (user.username || "Dashboard") + '</a>' +
+                '<button type="button" id="btnLogoutIndex" class="btn btn-outline-danger btn-sm fw-semibold">Logout</button>';
+
+            var btnLogoutIndex = document.getElementById("btnLogoutIndex");
+            if (btnLogoutIndex) {
+                btnLogoutIndex.addEventListener("click", function () {
+                    localStorage.removeItem("wush_user");
+                    window.location.href = "login.html";
+                });
+            }
+        } else {
+            var tombolLoginNav = document.querySelector('.navbar a[href="login.html"]');
+            if (tombolLoginNav) {
+                tombolLoginNav.textContent = "Dashboard (" + user.username + ")";
+                tombolLoginNav.href = linkDashboard;
+            }
         }
 
         var inputNama = document.getElementById("namaPemesan");
         var inputEmail = document.getElementById("emailPemesan");
-        if (inputNama && !inputNama.value) inputNama.value = dataUser.username;
-        if (inputEmail && !inputEmail.value) inputEmail.value = dataUser.email;
+        if (inputNama && !inputNama.value) inputNama.value = user.username || "";
+        if (inputEmail && !inputEmail.value) inputEmail.value = user.email || "";
+    } catch (e) {
+        console.error("Gagal membaca sesi user:", e);
     }
 }
 
-document.addEventListener("DOMContentLoaded", isiOtomatisDataUser);
+document.addEventListener("DOMContentLoaded", function () {
+    isiOtomatisDataUser();
+    // Tampilkan default kategori Kiloan saat halaman pertama kali dibuka
+    var tabPertama = document.querySelector(".tab-kategori.aktif");
+    if (tabPertama) {
+        pilihKategori("kiloan", tabPertama);
+    }
+});
