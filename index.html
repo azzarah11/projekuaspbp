@@ -3,380 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kago Laundry - Layanan Laundry & Cleaning</title>
-    
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- Google Fonts (Poppins agar mirip dengan desain di video) -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Internal CSS (Sesuai Cheatsheet CSS Dasar) -->
-    <style>
-        /* Pengaturan Dasar & Satuan Responsif (rem, dvh, px) */
-        html {
-            font-size: 16px;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Poppins', Arial, sans-serif;
-            color: #102a43;
-            background-color: #ffffff;
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        /* Warna Kustom Sesuai Tampilan Video */
-        .text-navy {
-            color: #0b2545;
-        }
-        .text-orange {
-            color: #f97316;
-        }
-        .bg-cream {
-            background-color: #fcfaf7;
-        }
-
-        /* Navbar Styling */
-        .navbar {
-            background-color: #ffffff;
-            padding: 1rem 0;
-            border-bottom: 1px solid #f0f0f0;
-        }
-
-        .navbar-brand {
-            font-weight: 800;
-            font-size: 1.5rem;
-            letter-spacing: 2px;
-            color: #0b2545;
-            line-height: 1.1;
-        }
-
-        .navbar-brand small {
-            display: block;
-            font-size: 0.65rem;
-            letter-spacing: 3px;
-            color: #627d98;
-            font-weight: 500;
-        }
-
-        .nav-link {
-            color: #334e68;
-            font-weight: 500;
-            font-size: 0.95rem;
-            margin: 0 0.5rem;
-            transition: color 0.3s ease;
-        }
-
-        .nav-link:hover, .nav-link.active {
-            color: #f97316 !important;
-        }
-
-        /* Tombol Kustom (Menggunakan em & transition/transform dari PDF) */
-        .btn-orange {
-            background-color: #f97316;
-            color: #ffffff;
-            font-weight: 600;
-            padding: 0.65em 1.5em;
-            border-radius: 8px;
-            border: none;
-            text-decoration: none;
-            display: inline-block;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-        }
-
-        .btn-orange:hover {
-            background-color: #ea580c;
-            color: #ffffff;
-            transform: translateY(-3px);
-        }
-
-        .btn-outline-custom {
-            background-color: #ffffff;
-            color: #0b2545;
-            font-weight: 600;
-            padding: 0.65em 1.5em;
-            border-radius: 8px;
-            border: 1px solid #d9e2ec;
-            text-decoration: none;
-            display: inline-block;
-            transition: all 0.3s ease;
-        }
-
-        .btn-outline-custom:hover {
-            border-color: #0b2545;
-            background-color: #f8fafc;
-            transform: translateY(-3px);
-        }
-
-        /* Hero Section (Menggunakan min-height dvh) */
-        .hero-section {
-            min-height: 85dvh;
-            display: flex;
-            align-items: center;
-            padding: 3rem 0;
-        }
-
-        /* Wadah Gambar Utama di Sebelah Kiri (1 gambar besar tanpa kotak/background) */
-        .hero-image-wrapper {
-            width: 100%;
-        }
-
-        .hero-image-wrapper img {
-            width: 100%;
-            height: 450px; /* Bisa Anda sesuaikan tingginya */
-            object-fit: cover;
-            border-radius: 20px;
-            box-shadow: 0 15px 30px rgba(11, 37, 69, 0.08);
-            display: block;
-        }
-
-        /* Badge Kecil di Atas Judul */
-        .badge-top {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background-color: #fff7ed;
-            border: 1px solid #ffedd5;
-            color: #334e68;
-            padding: 0.4rem 1rem;
-            border-radius: 50px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            margin-bottom: 1.25rem;
-        }
-
-        .dot-orange {
-            width: 8px;
-            height: 8px;
-            background-color: #f97316;
-            border-radius: 50%;
-            display: inline-block;
-        }
-
-        .hero-title {
-            font-size: 3rem;
-            font-weight: 800;
-            line-height: 1.15;
-            color: #0b2545;
-            margin-bottom: 1.25rem;
-        }
-
-        .hero-desc {
-            font-size: 1.05rem;
-            color: #486581;
-            line-height: 1.6;
-            max-width: 55ch; /* Satuan ch dari PDF untuk kenyamanan baca */
-            margin-bottom: 2rem;
-        }
-
-        /* List Keunggulan di Bawah Tombol */
-        .feature-list {
-            list-style: none;
-            padding: 0;
-            margin-top: 2rem;
-        }
-
-        .feature-list li {
-            font-size: 0.9rem;
-            color: #486581;
-            margin-bottom: 0.6rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        /* Section Dipercaya Oleh */
-        .trusted-section {
-            padding: 4rem 0;
-            text-align: center;
-            border-top: 1px solid #f0f4f8;
-            border-bottom: 1px solid #f0f4f8;
-        }
-
-        .section-subtitle {
-            color: #f97316;
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            margin-bottom: 0.75rem;
-        }
-
-        .partner-logos {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: center;
-            gap: 2.5rem;
-            margin: 2.5rem 0;
-            color: #829ab1;
-            font-weight: 700;
-            font-size: 1.2rem;
-        }
-
-        /* Section Layanan Kami (Menggunakan CSS Grid 3 kolom dengan fr dari PDF) */
-        .services-section {
-            padding: 5rem 0;
-            background-color: #fafafa;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-            margin-top: 3rem;
-        }
-
-        /* Responsif untuk layar tablet/HP */
-        @media (max-width: 992px) {
-            .services-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .hero-title {
-                font-size: 2.3rem;
-            }
-        }
-
-        @media (max-width: 576px) {
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .service-card {
-            background-color: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 16px;
-            padding: 2rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .service-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 12px 24px rgba(11, 37, 69, 0.08);
-        }
-
-        .service-icon {
-            width: 55px;
-            height: 55px;
-            background-color: #fff7ed;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.6rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .service-card h3 {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: #0b2545;
-            margin-bottom: 0.75rem;
-        }
-
-        .service-card p {
-            font-size: 0.9rem;
-            color: #627d98;
-            line-height: 1.6;
-            margin-bottom: 1.5rem;
-        }
-
-        .btn-card {
-            align-self: flex-start;
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: #0b2545;
-            border: 1px solid #cbd5e1;
-            padding: 0.5em 1.2em;
-            border-radius: 6px;
-            text-decoration: none;
-            transition: all 0.2s ease;
-        }
-
-        .btn-card:hover {
-            background-color: #f97316;
-            border-color: #f97316;
-            color: #ffffff;
-        }
-
-        .btn-navy-dark {
-            background-color: #0b2545;
-            color: #ffffff;
-            padding: 0.8em 2em;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            text-decoration: none;
-            display: inline-block;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-        }
-
-        .btn-navy-dark:hover {
-            background-color: #1e3a8a;
-            color: #ffffff;
-            transform: scale(1.03);
-        }
-
-        /* Floating Chat Button */
-        .chat-float {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background-color: #1e1b4b;
-            color: #ffffff;
-            padding: 0.75rem 1.25rem;
-            border-radius: 50px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-decoration: none;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-            z-index: 999;
-            transition: transform 0.3s ease;
-        }
-
-        .chat-float:hover {
-            color: #ffffff;
-            transform: scale(1.05);
-        }
-    </style>
+    <title>Wush Laundry</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="home">
 
-    <!-- HEADER & NAVBAR (Elemen Semantik HTML5) -->
     <header class="sticky-top">
         <nav class="navbar navbar-expand-lg">
             <div class="container">
-                <!-- Logo -->
-                <a class="navbar-brand" href="#" onclick="event.preventDefault();">
-                    KAGO
+                <a class="navbar-brand" href="#home" onclick="tahanLink(event)">
+                    WUSH
                     <small>LAUNDRY</small>
                 </a>
 
-                <!-- Tombol Hamburger Mobile Bootstrap -->
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuUtama">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <!-- Menu Navigasi -->
-                <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="collapse navbar-collapse" id="menuUtama">
                     <ul class="navbar-nav mx-auto">
                         <li class="nav-item">
-                            <!-- Home tidak redirect/pindah halaman saat diklik -->
-                            <a class="nav-link active" href="#" onclick="event.preventDefault();">Home</a>
+                            <a class="nav-link active" href="#home" onclick="tahanLink(event)">Home</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="#layanan">Home Cleaning</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#pricelist">Price List</a>
+                            <a class="nav-link" href="#katalog-harga">Price List</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="#partner">Lokasi</a>
@@ -385,57 +39,49 @@
                             <a class="nav-link" href="#partner">Partner</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#kontak">Hubungi Kami</a>
+                            <a class="nav-link" href="#form-pesan">Hubungi Kami</a>
                         </li>
                     </ul>
 
-                    <!-- Tombol Kanan -->
-                    <div>
-                        <a href="#kontak" class="btn-orange">Pesan Sekarang</a>
-                    </div>
+                    <a href="#form-pesan" class="btn-oren">Pesan Sekarang</a>
                 </div>
             </div>
         </nav>
     </header>
 
-    <!-- HERO SECTION (Gambar di Sebelah Kiri, Teks di Sebelah Kanan) -->
-    <section class="hero-section">
+    <section class="hero">
         <div class="container">
             <div class="row align-items-center g-5">
-                
-                <!-- KOLOM KIRI: 1 Gambar Besar (Silakan ganti src dengan foto Anda sendiri) -->
+
                 <div class="col-lg-6">
-                    <figure class="hero-image-wrapper m-0">
-                        <!-- GANTI 'gambar-anda.jpg' DENGAN NAMA FILE GAMBAR ANDA -->
-                        <img src="https://placehold.co/700x550/fff7ed/f97316?text=Isi+Gambar+Anda+Di+Sini" 
-                             alt="Foto Utama Laundry">
+                    <figure class="foto-hero m-0">
+                        <img src="gambar-utama.jpg" alt="Foto Wush Laundry">
                     </figure>
                 </div>
 
-                <!-- KOLOM KANAN: Teks Utama & Tombol -->
                 <div class="col-lg-6">
-                    <div class="badge-top">
-                        <span class="dot-orange"></span>
+                    <div class="label-atas">
+                        <span class="titik"></span>
                         <span>TERBAIK DI JAKARTA & TANGERANG</span>
                     </div>
 
-                    <h1 class="hero-title">
-                        Where Your <span class="text-orange">Laundry</span> Belongs
+                    <h1 class="judul-hero">
+                        Where Your <span class="teks-oren">Laundry</span> Belongs
                     </h1>
 
-                    <p class="hero-desc">
-                        Semua kebutuhan laundry Anda di satu tempat — cuci kilo premium, satuan, tas, sepatu, dan lainnya.
+                    <p class="deskripsi-hero">
+                        Semua kebutuhan laundry Anda di satu tempat — cuci kilo premium, satuan, tas, sepatu, dan lainnya bersama Wush Laundry.
                     </p>
 
                     <div class="d-flex flex-wrap gap-3">
-                        <a href="#kontak" class="btn-orange">Pesan Sekarang &rarr;</a>
-                        <a href="#layanan" class="btn-outline-custom">Lihat Layanan</a>
+                        <a href="#form-pesan" class="btn-oren">Pesan Sekarang &rarr;</a>
+                        <a href="#layanan" class="btn-putih">Lihat Layanan</a>
                     </div>
 
-                    <ul class="feature-list">
-                        <li><span class="dot-orange"></span> Available untuk pickup & delivery.</li>
-                        <li><span class="dot-orange"></span> Wet clean, dry clean, hand wash, cuci kilo premium, dan lainnya.</li>
-                        <li><span class="dot-orange"></span> Telah melayani lebih dari 15,000 pelanggan sejak 2016.</li>
+                    <ul class="list-keunggulan">
+                        <li><span class="titik"></span> Available untuk pickup & delivery.</li>
+                        <li><span class="titik"></span> Wet clean, dry clean, hand wash, cuci kilo premium, dan lainnya.</li>
+                        <li><span class="titik"></span> Telah melayani lebih dari 15,000 pelanggan sejak 2016.</li>
                     </ul>
                 </div>
 
@@ -443,15 +89,14 @@
         </div>
     </section>
 
-    <!-- SECTION DIPERCAYA OLEH -->
-    <section id="partner" class="trusted-section">
+    <section id="partner" class="bagian-partner">
         <div class="container">
-            <p class="section-subtitle">DIPERCAYA OLEH</p>
-            <p class="text-muted mx-auto" style="max-width: 60ch;">
-                Sejak 2016, Kago Laundry dipercaya oleh residensi premium, perbankan nasional, sekolah internasional, hingga brand kecantikan dunia.
+            <p class="subjudul">DIPERCAYA OLEH</p>
+            <p class="text-muted mx-auto teks-partner">
+                Sejak 2016, Wush Laundry dipercaya oleh residensi premium, perbankan nasional, sekolah internasional, hingga brand kecantikan dunia.
             </p>
 
-            <div class="partner-logos">
+            <div class="daftar-logo">
                 <span>GUERLAIN</span>
                 <span>BSJ British School</span>
                 <span>FUNCTIONAL PREHAB+</span>
@@ -459,98 +104,447 @@
                 <span>THE PAKUBUWONO</span>
             </div>
 
-            <a href="#" onclick="event.preventDefault();" class="btn-outline-custom btn-sm">
+            <a href="#partner" onclick="tahanLink(event)" class="btn-putih btn-sm">
                 LIHAT SEMUA PARTNER & KLIEN &rarr;
             </a>
         </div>
     </section>
 
-    <!-- SECTION LAYANAN KAMI (CSS Grid 6 Kartu) -->
-    <section id="layanan" class="services-section">
+    <section id="layanan" class="bagian-layanan">
         <div class="container">
             <div class="text-center">
-                <p class="section-subtitle">LAYANAN KAMI サービス</p>
-                <h2 class="fw-bold text-navy" style="font-size: 2.2rem;">Mencuci Menjadi Mudah.</h2>
+                <p class="subjudul">LAYANAN KAMI サービス</p>
+                <h2 class="fw-bold teks-biru judul-section">Mencuci Menjadi Mudah.</h2>
             </div>
 
-            <!-- Grid 3 Kolom x 2 Baris -->
-            <div class="services-grid">
-                <!-- Kartu 1 -->
-                <article class="service-card">
+            <div class="grid-layanan">
+                <article class="kartu-layanan">
                     <div>
-                        <div class="service-icon">🧺</div>
+                        <div class="ikon-layanan">🧺</div>
                         <h3>Laundry per Kilogram</h3>
                         <p>Laundry kiloan premium dengan satu mesin khusus untuk satu pelanggan. Setiap pesanan melewati quality control dan dapat dilacak melalui sistem kami.</p>
                     </div>
-                    <a href="#kontak" class="btn-card">LEBIH LANJUT &rarr;</a>
+                    <a href="#katalog-harga" class="btn-kartu">LEBIH LANJUT &rarr;</a>
                 </article>
 
-                <!-- Kartu 2 -->
-                <article class="service-card">
+                <article class="kartu-layanan">
                     <div>
-                        <div class="service-icon">👔</div>
+                        <div class="ikon-layanan">👔</div>
                         <h3>Laundry per Piece</h3>
                         <p>Perawatan khusus per item untuk pakaian dan material yang membutuhkan perhatian ekstra, termasuk hand wash dan dry clean.</p>
                     </div>
-                    <a href="#kontak" class="btn-card">LEBIH LANJUT &rarr;</a>
+                    <a href="#katalog-harga" class="btn-kartu">LEBIH LANJUT &rarr;</a>
                 </article>
 
-                <!-- Kartu 3 -->
-                <article class="service-card">
+                <article class="kartu-layanan">
                     <div>
-                        <div class="service-icon">👟</div>
+                        <div class="ikon-layanan">👟</div>
                         <h3>Bag, Shoe & Goods Spa</h3>
                         <p>Perawatan menyeluruh untuk tas, sepatu, dan barang kesayangan Anda, dikerjakan dengan teliti oleh tim ahli.</p>
                     </div>
-                    <a href="#kontak" class="btn-card">LEBIH LANJUT &rarr;</a>
+                    <a href="#katalog-harga" class="btn-kartu">LEBIH LANJUT &rarr;</a>
                 </article>
 
-                <!-- Kartu 4 -->
-                <article class="service-card">
+                <article class="kartu-layanan">
                     <div>
-                        <div class="service-icon">🚚</div>
+                        <div class="ikon-layanan">🚚</div>
                         <h3>Pickup & Delivery</h3>
                         <p>Jadwalkan penjemputan dan pengantaran laundry Anda langsung melalui WhatsApp, mudah tanpa perlu keluar rumah.</p>
                     </div>
-                    <a href="#kontak" class="btn-card">LEBIH LANJUT &rarr;</a>
+                    <a href="#form-pesan" class="btn-kartu">LEBIH LANJUT &rarr;</a>
                 </article>
 
-                <!-- Kartu 5 -->
-                <article class="service-card">
+                <article class="kartu-layanan">
                     <div>
-                        <div class="service-icon">🏠</div>
+                        <div class="ikon-layanan">🏠</div>
                         <h3>Home & Office Cleaning</h3>
-                        <p>Rumah dan kantor bersih menyeluruh dengan standar kebersihan Kago, dari area luas hingga sudut tersulit.</p>
+                        <p>Rumah dan kantor bersih menyeluruh dengan standar kebersihan Wush Laundry, dari area luas hingga sudut tersulit.</p>
                     </div>
-                    <a href="#kontak" class="btn-card">LEBIH LANJUT &rarr;</a>
+                    <a href="#form-pesan" class="btn-kartu">LEBIH LANJUT &rarr;</a>
                 </article>
 
-                <!-- Kartu 6 -->
-                <article class="service-card">
+                <article class="kartu-layanan">
                     <div>
-                        <div class="service-icon">🛋️</div>
+                        <div class="ikon-layanan">🛋️</div>
                         <h3>Sofa, Karpet & Springbed</h3>
                         <p>Cuci vacuum sofa, karpet, dan springbed langsung di tempat Anda. Hubungi kami untuk info dan jadwal.</p>
                     </div>
-                    <a href="#kontak" class="btn-card">LEBIH LANJUT &rarr;</a>
+                    <a href="#form-pesan" class="btn-kartu">LEBIH LANJUT &rarr;</a>
                 </article>
             </div>
 
-            <!-- Tombol Download Price List -->
-            <div id="pricelist" class="text-center mt-5">
-                <a href="#" onclick="event.preventDefault(); alert('Ini hanya tampilan frontend.');" class="btn-navy-dark">
+            <div class="text-center mt-5">
+                <button type="button" onclick="cekPriceList()" class="btn-biru">
                     📥 Download Price List Lengkap
-                </a>
+                </button>
             </div>
         </div>
     </section>
 
-    <!-- Tombol Chat Melayang di Pojok Kanan Bawah -->
-    <a id="kontak" href="#" onclick="event.preventDefault();" class="chat-float">
+    <section id="katalog-harga" class="bagian-katalog">
+        <div class="container">
+
+            <div class="kotak-cari">
+                <input type="search" id="inputCari" onkeyup="cariLayanan()" placeholder="Cari layanan, mis. bedcover, setrika, kemeja...">
+            </div>
+
+            <div class="grid-kategori">
+                <button type="button" class="tab-kategori aktif" onclick="pilihKategori('kiloan', this)">
+                    <strong>🧺 Kiloan</strong>
+                    <span>11 layanan</span>
+                </button>
+
+                <button type="button" class="tab-kategori" onclick="pilihKategori('satuan', this)">
+                    <strong>👕 Satuan</strong>
+                    <span>29 layanan</span>
+                </button>
+
+                <button type="button" class="tab-kategori" onclick="pilihKategori('treatment', this)">
+                    <strong>✨ Treatment</strong>
+                    <span>10 layanan</span>
+                </button>
+            </div>
+
+            <div class="baris-filter">
+                <button type="button" class="pil-filter aktif" onclick="filterSub('semua', this)">💧 Semua</button>
+                <button type="button" class="pil-filter" onclick="filterSub('cuci', this)">💧 Cuci</button>
+                <button type="button" class="pil-filter" onclick="filterSub('setrika', this)">♨️ Setrika</button>
+                <button type="button" class="pil-filter" onclick="filterSub('dry', this)">🌀 Dry & Iron</button>
+                <button type="button" class="pil-filter" onclick="filterSub('kering', this)">🫧 Kering & Bilas</button>
+            </div>
+
+            <hr class="garis-katalog">
+
+            <div class="judul-sub">
+                <h3>💧 Cuci <small>harga per kg</small></h3>
+            </div>
+
+            <div class="grid-harga" id="daftarHarga">
+                <article class="kartu-harga" data-kategori="kiloan" data-sub="cuci" data-nama="cuci setrika kiloan">
+                    <div class="atas-kartu">
+                        <div class="kotak-ikon-mesin">🧺</div>
+                        <div>
+                            <span class="label-kecil">Cuci</span>
+                            <h4>Cuci + Setrika</h4>
+                            <p>Cuci, kering + setrika dengan detergent standard</p>
+                        </div>
+                    </div>
+
+                    <div class="opsi-detergent">
+                        <button type="button" class="tombol-opsi terpilih" onclick="gantiHarga(this, 'Rp11.000')">
+                            <span>🔵 Regular</span>
+                            <strong>Rp11.000</strong>
+                        </button>
+                        <button type="button" class="tombol-opsi" onclick="gantiHarga(this, 'Rp14.000')">
+                            <span>🟢 Organic</span>
+                            <strong>Rp14.000</strong>
+                        </button>
+                        <button type="button" class="tombol-opsi" onclick="gantiHarga(this, 'Rp16.000')">
+                            <span>🟡 Baby Friendly</span>
+                            <strong>Rp16.000</strong>
+                        </button>
+                    </div>
+
+                    <div class="bawah-kartu">
+                        <div class="harga-utama"><strong class="angka-harga">Rp11.000</strong>/kg</div>
+                        <div class="aksi-kartu">
+                            <button type="button" class="btn-keranjang" onclick="pesanItem('Cuci + Setrika')">🛍️</button>
+                            <button type="button" class="btn-pickup" onclick="pesanItem('Cuci + Setrika')">🕒 Pickup</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="kartu-harga" data-kategori="kiloan" data-sub="cuci" data-nama="cuci lipat kiloan">
+                    <div class="atas-kartu">
+                        <div class="kotak-ikon-mesin">🧺</div>
+                        <div>
+                            <span class="label-kecil">Cuci</span>
+                            <h4>Cuci Lipat</h4>
+                            <p>Cuci kering lipat dengan detergent standard</p>
+                        </div>
+                    </div>
+
+                    <div class="opsi-detergent">
+                        <button type="button" class="tombol-opsi terpilih" onclick="gantiHarga(this, 'Rp8.000')">
+                            <span>🔵 Regular</span>
+                            <strong>Rp8.000</strong>
+                        </button>
+                        <button type="button" class="tombol-opsi" onclick="gantiHarga(this, 'Rp10.000')">
+                            <span>🟢 Organic</span>
+                            <strong>Rp10.000</strong>
+                        </button>
+                        <button type="button" class="tombol-opsi" onclick="gantiHarga(this, 'Rp12.000')">
+                            <span>🟡 Baby Friendly</span>
+                            <strong>Rp12.000</strong>
+                        </button>
+                    </div>
+
+                    <div class="bawah-kartu">
+                        <div class="harga-utama"><strong class="angka-harga">Rp8.000</strong>/kg</div>
+                        <div class="aksi-kartu">
+                            <button type="button" class="btn-keranjang" onclick="pesanItem('Cuci Lipat')">🛍️</button>
+                            <button type="button" class="btn-pickup" onclick="pesanItem('Cuci Lipat')">🕒 Pickup</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="kartu-harga" data-kategori="satuan" data-sub="setrika" data-nama="kemeja kerja satuan">
+                    <div class="atas-kartu">
+                        <div class="kotak-ikon-mesin">👔</div>
+                        <div>
+                            <span class="label-kecil">Satuan</span>
+                            <h4>Kemeja Kerja</h4>
+                            <p>Cuci bersih dan setrika uap rapi siap pakai</p>
+                        </div>
+                    </div>
+
+                    <div class="opsi-detergent">
+                        <button type="button" class="tombol-opsi terpilih" onclick="gantiHarga(this, 'Rp15.000')">
+                            <span>🔵 Regular</span>
+                            <strong>Rp15.000</strong>
+                        </button>
+                        <button type="button" class="tombol-opsi" onclick="gantiHarga(this, 'Rp18.000')">
+                            <span>🟢 Organic</span>
+                            <strong>Rp18.000</strong>
+                        </button>
+                        <button type="button" class="tombol-opsi" onclick="gantiHarga(this, 'Rp20.000')">
+                            <span>🟡 Baby Friendly</span>
+                            <strong>Rp20.000</strong>
+                        </button>
+                    </div>
+
+                    <div class="bawah-kartu">
+                        <div class="harga-utama"><strong class="angka-harga">Rp15.000</strong>/pcs</div>
+                        <div class="aksi-kartu">
+                            <button type="button" class="btn-keranjang" onclick="pesanItem('Kemeja Kerja')">🛍️</button>
+                            <button type="button" class="btn-pickup" onclick="pesanItem('Kemeja Kerja')">🕒 Pickup</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="kartu-harga" data-kategori="treatment" data-sub="dry" data-nama="bedcover jumbo treatment">
+                    <div class="atas-kartu">
+                        <div class="kotak-ikon-mesin">🛏️</div>
+                        <div>
+                            <span class="label-kecil">Treatment</span>
+                            <h4>Bedcover Jumbo</h4>
+                            <p>Cuci anti bakteri, pengeringan penuh, dan wangi tahan lama</p>
+                        </div>
+                    </div>
+
+                    <div class="opsi-detergent">
+                        <button type="button" class="tombol-opsi terpilih" onclick="gantiHarga(this, 'Rp35.000')">
+                            <span>🔵 Regular</span>
+                            <strong>Rp35.000</strong>
+                        </button>
+                        <button type="button" class="tombol-opsi" onclick="gantiHarga(this, 'Rp42.000')">
+                            <span>🟢 Organic</span>
+                            <strong>Rp42.000</strong>
+                        </button>
+                        <button type="button" class="tombol-opsi" onclick="gantiHarga(this, 'Rp45.000')">
+                            <span>🟡 Baby Friendly</span>
+                            <strong>Rp45.000</strong>
+                        </button>
+                    </div>
+
+                    <div class="bawah-kartu">
+                        <div class="harga-utama"><strong class="angka-harga">Rp35.000</strong>/pcs</div>
+                        <div class="aksi-kartu">
+                            <button type="button" class="btn-keranjang" onclick="pesanItem('Bedcover Jumbo')">🛍️</button>
+                            <button type="button" class="btn-pickup" onclick="pesanItem('Bedcover Jumbo')">🕒 Pickup</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="cara-pesan" class="bagian-cara-pesan">
+        <div class="container">
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-7">
+                    <div class="badge-cara-pesan">Cara pesan</div>
+                    <h2 class="judul-cara-pesan">
+                        Tinggal duduk manis,<br>
+                        <span class="teks-ungu">화이팅!</span>
+                    </h2>
+                    <p class="ket-cara-pesan">
+                        Empat langkah, cucian beres. Kamu cukup tunggu di rumah.
+                    </p>
+
+                    <div class="grid-langkah">
+                        <article class="kotak-langkah warna-1">
+                            <span class="nomor-langkah no-1">1</span>
+                            <h3>Isi reservasi</h3>
+                            <p>Isi form di bawah atau chat WhatsApp.</p>
+                        </article>
+
+                        <article class="kotak-langkah warna-2">
+                            <span class="nomor-langkah no-2">2</span>
+                            <h3>Pickup 30 menit</h3>
+                            <p>Kurir menjemput ke alamatmu.</p>
+                        </article>
+
+                        <article class="kotak-langkah warna-3">
+                            <span class="nomor-langkah no-3">3</span>
+                            <h3>Dicuci</h3>
+                            <p>1 mesin untuk 1 customer.</p>
+                        </article>
+
+                        <article class="kotak-langkah warna-4">
+                            <span class="nomor-langkah no-4">4</span>
+                            <h3>Diantar</h3>
+                            <p>Bersih, wangi, dan rapi.</p>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <figure class="foto-cara-pesan m-0">
+                        <img src="gambar-cara-pesan.png" alt="Ilustrasi Cara Pesan">
+                    </figure>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="form-pesan" class="bagian-pesan">
+        <div class="container">
+            <div class="row align-items-start g-5">
+
+                <div class="col-lg-5">
+                    <p class="subjudul">HUBUNGI KAMI</p>
+                    <h2 class="judul-pesan">
+                        Kami Siap<br>
+                        Melayani Anda<span class="teks-oren">.</span>
+                    </h2>
+                    <div class="garis-oren"></div>
+
+                    <ul class="daftar-info">
+                        <li>
+                            <span>📍</span>
+                            <p>Jl. Gandaria Tengah II No.26, RT.12/RW.1, Kramat Pela, Kec. Kby. Baru, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12130, Indonesia</p>
+                        </li>
+                        <li>
+                            <span>✉️</span>
+                            <strong>info@wushlaundry.id</strong>
+                        </li>
+                        <li>
+                            <span>📞</span>
+                            <strong>0815-11-12-13-14</strong>
+                        </li>
+                    </ul>
+
+                    <a href="#form-pesan" onclick="tahanLink(event)" class="tombol-wa">
+                        💬 Hubungi lewat WhatsApp
+                    </a>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="kotak-form">
+                        <form action="#form-pesan" method="get" onsubmit="kirimPesanan(event)">
+
+                            <div class="grid-dua">
+                                <div class="kelompok-input">
+                                    <label for="namaPemesan">Nama <span class="wajib">*</span></label>
+                                    <input type="text" id="namaPemesan" name="nama" placeholder="Masukkan Nama Lengkap" required>
+                                </div>
+
+                                <div class="kelompok-input">
+                                    <label for="emailPemesan">Email <span class="wajib">*</span></label>
+                                    <input type="email" id="emailPemesan" name="email" placeholder="Masukkan Email Anda" required>
+                                </div>
+                            </div>
+
+                            <div class="grid-dua">
+                                <div class="kelompok-input">
+                                    <label for="waPemesan">No. Whatsapp</label>
+                                    <input type="text" id="waPemesan" name="wa" placeholder="08xxxxxxxxxx">
+                                </div>
+
+                                <div class="kelompok-input">
+                                    <label for="alamatPemesan">Alamat</label>
+                                    <input type="text" id="alamatPemesan" name="alamat" placeholder="Masukkan Alamat Anda">
+                                </div>
+                            </div>
+
+                            <div class="kelompok-input">
+                                <label for="pilihLayanan">Layanan</label>
+                                <select id="pilihLayanan" name="layanan">
+                                    <option value="Cuci Kering (Rp 6.000/kg)">Cuci Kering (Rp 6.000/kg)</option>
+                                    <option value="Cuci Setrika (Rp 8.000/kg)">Cuci Setrika (Rp 8.000/kg)</option>
+                                    <option value="Setrika Saja (Rp 5.000/kg)">Setrika Saja (Rp 5.000/kg)</option>
+                                    <option value="Express 6 Jam (Rp 12.000/kg)">Express 6 Jam (Rp 12.000/kg)</option>
+                                </select>
+                            </div>
+
+                            <div class="kelompok-input">
+                                <label for="pilihAntar">Layanan pengantaran</label>
+                                <select id="pilihAntar" name="pengantaran">
+                                    <option value="Datang sendiri ke outlet">Datang sendiri ke outlet</option>
+                                    <option value="Antar-jemput kurir (+Rp 5.000)">Antar-jemput kurir (+Rp 5.000)</option>
+                                </select>
+                            </div>
+
+                            <div class="grid-dua">
+                                <div class="kelompok-input">
+                                    <label for="tglJemput">Tanggal jemput / antar ke outlet</label>
+                                    <input type="date" id="tglJemput" name="tanggal">
+                                </div>
+
+                                <div class="kelompok-input">
+                                    <label for="jamJemput">Jam</label>
+                                    <select id="jamJemput" name="jam">
+                                        <option value="08.00-10.00">08.00-10.00</option>
+                                        <option value="10.00-12.00">10.00-12.00</option>
+                                        <option value="13.00-15.00">13.00-15.00</option>
+                                        <option value="15.00-17.00">15.00-17.00</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="kelompok-input">
+                                <label for="kodePromo">Kode promo (opsional)</label>
+                                <input type="text" id="kodePromo" name="promo" placeholder="Coba: BILAS10">
+                            </div>
+
+                            <div class="kelompok-input">
+                                <label for="metodeBayar">Metode pembayaran</label>
+                                <select id="metodeBayar" name="pembayaran">
+                                    <option value="Tunai">Tunai</option>
+                                    <option value="Transfer Bank">Transfer Bank</option>
+                                    <option value="QRIS">QRIS</option>
+                                    <option value="E-Wallet">E-Wallet</option>
+                                </select>
+                            </div>
+
+                            <div class="kelompok-input">
+                                <label for="catatanPesan">Catatan</label>
+                                <textarea id="catatanPesan" name="catatan" rows="4" placeholder="Pertanyaan/Pesan/Saran"></textarea>
+                            </div>
+
+                            <button type="submit" class="tombol-kirim">Kirim &rarr;</button>
+
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="logo-kiri-bawah">
+        <img src="logo-wush.png" alt="Logo Wush Laundry">
+    </div>
+
+    <a href="#form-pesan" onclick="tahanLink(event)" class="tombol-chat">
         💬 Chat with us
     </a>
 
-    <!-- Bootstrap 5 JS Bundle -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
