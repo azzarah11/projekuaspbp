@@ -2,11 +2,7 @@
 session_start();
 
 if (isset($_SESSION['isLogin'])) {
-    if ($_SESSION['role'] == 'admin') {
-        header("location: admin.php");
-    } else {
-        header("location: pelanggan.php");
-    }
+    header("location: " . ($_SESSION['role'] == 'admin' ? "admin.php" : "pelanggan.php"));
     exit;
 }
 
@@ -15,23 +11,24 @@ include 'database.php';
 $pesan_error = "";
 
 if (isset($_POST['login'])) {
-    $username = trim($_POST['username']);
+    $email    = trim($_POST['email']);
     $password = trim($_POST['password']);
 
-    if ($username == "" || $password == "") {
-        $pesan_error = "Username dan password tidak boleh kosong!";
+    if ($email == "" || $password == "") {
+        $pesan_error = "Email dan password tidak boleh kosong!";
     } else {
-        $login = "SELECT * FROM user WHERE username='$username' AND password='$password'";
+        $login = "SELECT * FROM users WHERE email='$email' AND password='$password'";
         $result = mysqli_query($koneksi, $login);
 
         if (mysqli_num_rows($result) > 0) {
             $data = mysqli_fetch_assoc($result);
 
-            $_SESSION['username'] = $data['username'];
-            $_SESSION['role']     = $data['role'];
-            $_SESSION['isLogin']  = TRUE;
+            $_SESSION['name']    = $data['name'];
+            $_SESSION['email']   = $data['email'];
+            $_SESSION['role']    = $data['role'];
+            $_SESSION['isLogin'] = TRUE;
 
-            // Arahkan sesuai jenis akun (pelanggan atau admin)
+            // Cek role dari database dan arahkan ke halaman yang sesuai
             if ($data['role'] == 'admin') {
                 header('location: admin.php');
             } else {
@@ -39,7 +36,7 @@ if (isset($_POST['login'])) {
             }
             exit;
         } else {
-            $pesan_error = "Login gagal! Username atau password salah.";
+            $pesan_error = "Login gagal! Email atau password salah.";
         }
     }
 }
@@ -70,7 +67,7 @@ if (isset($_POST['login'])) {
       <div class="col-md-5">
         <div class="card border-0 shadow rounded-4 p-4">
           <h3 class="fw-bold mb-1">Login Akun</h3>
-          <p class="text-secondary small mb-3">Masuk sebagai Pelanggan atau Admin.</p>
+          <p class="text-secondary small mb-3">Masuk menggunakan email dan password Anda.</p>
 
           <?php if ($pesan_error != "") : ?>
             <div class="alert alert-danger py-2 small">
@@ -80,8 +77,8 @@ if (isset($_POST['login'])) {
 
           <form action="login.php" method="POST">
             <div class="mb-3">
-              <label class="form-label fw-semibold">Username</label>
-              <input type="text" name="username" id="username" class="form-control" placeholder="Masukkan username" required>
+              <label class="form-label fw-semibold">Email</label>
+              <input type="email" name="email" id="email" class="form-control" placeholder="nama@email.com" required>
             </div>
             <div class="mb-3">
               <label class="form-label fw-semibold">Password</label>

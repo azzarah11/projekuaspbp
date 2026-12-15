@@ -69,3 +69,11 @@ function cariLayanan() {
 function pesanItem(namaLayanan) {
     alert("Layanan dipilih: " + namaLayanan);
 }
+
+function kirimPesanan(event) {
+    event.preventDefault();
+    var nama = document.getElementById("namaPemesan").value;
+    var layanan = document.getElementById("pilihLayanan").value;
+    var bayar = document.getElementById("metodeBayar").value;
+    alert("Pesanan atas nama " + nama + "\nLayanan: " + layanan + "\nPembayaran: " + bayar);
+}
