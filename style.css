@@ -517,17 +517,20 @@ body {
     padding: 0.55em 1.2em;
     font-weight: bold;
     font-size: 0.9rem;
+    text-decoration: none;
+    display: inline-block;
     transition: background-color 0.3s ease;
 }
 
 .btn-pickup:hover {
     background-color: #8a360d;
+    color: #ffffff;
 }
 
 /* Cara Pesan */
 .bagian-cara-pesan {
     padding: 5rem 0;
-    background-color: #ffffff;
+    background-color: #fafafa;
 }
 
 .badge-cara-pesan {
@@ -618,8 +621,8 @@ body {
 
 /* Pemesanan & Pembayaran */
 .bagian-pesan {
-    padding: 5rem 0 7rem 0;
-    background-color: #f8fafc;
+    padding: 5rem 0;
+    background-color: #ffffff;
 }
 
 .judul-pesan {
@@ -732,6 +735,142 @@ body {
     background-color: #9a3412;
 }
 
+/* Lacak Status Cucian */
+.bagian-lacak {
+    padding: 5rem 0 7rem 0;
+    background-color: #f4fbfb;
+}
+
+.judul-lacak {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #0b2545;
+    margin-bottom: 0.75rem;
+}
+
+.ket-lacak {
+    font-size: 0.95rem;
+    color: #486581;
+    max-width: 45ch;
+    margin-bottom: 1.5rem;
+}
+
+.tombol-lacak {
+    background-color: #0d9488;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 0.95rem;
+    padding: 0.65em 1.5em;
+    border: none;
+    border-radius: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.tombol-lacak:hover {
+    background-color: #0f766e;
+}
+
+.kotak-hasil-lacak {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 25px rgba(11, 37, 69, 0.05);
+}
+
+.kode-tampil {
+    font-size: 1.35rem;
+    font-weight: bold;
+    color: #0b2545;
+    margin-bottom: 0.25rem;
+}
+
+.teks-abu {
+    font-size: 0.95rem;
+    color: #627d98;
+    margin-bottom: 1.25rem;
+}
+
+.detail-lacak {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1.5rem;
+}
+
+.detail-lacak li {
+    font-size: 0.95rem;
+    color: #102a43;
+    margin-bottom: 0.45rem;
+}
+
+.bar-status {
+    background-color: #f0fdfa;
+    border-radius: 12px;
+    padding: 0.85rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.teks-status {
+    color: #0d9488;
+}
+
+.jalur-kurir {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+}
+
+.garis-putus {
+    flex-grow: 1;
+    border-bottom: 2px dashed #cbd5e1;
+}
+
+.tombol-nota {
+    background-color: #ffffff;
+    color: #0b2545;
+    font-weight: bold;
+    font-size: 0.9rem;
+    padding: 0.55em 1.3em;
+    border: 2px solid #0d9488;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    transition: background-color 0.3s ease;
+}
+
+.tombol-nota:hover {
+    background-color: #f0fdfa;
+}
+
+.tahapan-bawah {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tahapan-bawah li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: #102a43;
+    margin-bottom: 0.6rem;
+}
+
+.titik-hijau {
+    width: 14px;
+    height: 14px;
+    background-color: #15803d;
+    border-radius: 50%;
+    display: inline-block;
+}
+
 /* Pojok Bawah */
 .logo-kiri-bawah {
     position: fixed;
@@ -791,4 +930,153 @@ body {
     .grid-langkah {
         grid-template-columns: 1fr;
     }
+}
+
+/* Warna & Latar Utama Wush Laundry */
+body.halaman-dashboard {
+    background-color: #fcf7ef;
+    color: #15324b;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+}
+
+/* Navbar Atas */
+.navbar-wush {
+    background-color: #ffffff;
+    border-bottom: 1px solid #efe6d8;
+    padding: 12px 0;
+}
+
+.brand-wush {
+    color: #15324b;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    font-size: 1.25rem;
+}
+
+.brand-wush small {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: #e65c00;
+    letter-spacing: 2px;
+    margin-top: -4px;
+}
+
+/* Kartu Dashboard */
+.kartu-dashboard {
+    background-color: #ffffff;
+    border: 1px solid #f0e6d6;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(21, 50, 75, 0.06);
+    padding: 32px;
+}
+
+.badge-wush {
+    background-color: #fff0e5;
+    color: #e65c00;
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    padding: 6px 12px;
+    border-radius: 50px;
+    display: inline-block;
+}
+
+.judul-dashboard {
+    color: #15324b;
+    font-weight: 700;
+}
+
+/* Tombol-Tombol Aksi */
+.btn-wush-oren {
+    background-color: #e65c00;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-wush-oren:hover {
+    background-color: #cc5200;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.btn-wush-biru {
+    background-color: #15324b;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 18px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-wush-biru:hover {
+    background-color: #1e4668;
+    color: #ffffff;
+}
+
+.btn-wush-outline {
+    background-color: #ffffff;
+    color: #15324b;
+    border: 1.5px solid #d8e0e8;
+    border-radius: 12px;
+    padding: 11px 18px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-wush-outline:hover {
+    background-color: #f4f7fa;
+    border-color: #15324b;
+    color: #15324b;
+}
+
+.btn-wush-hapus {
+    background-color: #fff5f5;
+    color: #dc3545;
+    border: 1.5px solid #f8d7da;
+    border-radius: 12px;
+    padding: 11px 18px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-wush-hapus:hover {
+    background-color: #dc3545;
+    color: #ffffff;
+    border-color: #dc3545;
+}
+
+/* Form Ganti Password */
+.kotak-ganti-password {
+    background-color: #fcf9f4;
+    border: 1px solid #efe5d5;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.kotak-ganti-password .form-control {
+    border-radius: 10px;
+    border: 1px solid #dce2e8;
+    padding: 10px 14px;
+}
+
+.kotak-ganti-password .form-control:focus {
+    border-color: #e65c00;
+    box-shadow: 0 0 0 0.2rem rgba(230, 92, 0, 0.15);
+}
+
+.logo-login {
+    display: block;
+    width: 200px !important; /* Ubah angka ini sesuai selera (misal 260px - 320px) */
+    max-width: 80% !important;
+    height: auto !important;
+    object-fit: contain;
+    mix-blend-mode: multiply;
 }
