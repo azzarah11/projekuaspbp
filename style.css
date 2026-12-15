@@ -1072,11 +1072,78 @@ body.halaman-dashboard {
     box-shadow: 0 0 0 0.2rem rgba(230, 92, 0, 0.15);
 }
 
-.logo-login {
+/* =========================================
+   HALAMAN LOGIN - PANEL KIRI & KANAN
+========================================= */
+
+.col-lg-6 img.logo-login {
     display: block;
-    width: 200px !important; /* Ubah angka ini sesuai selera (misal 260px - 320px) */
-    max-width: 80% !important;
-    height: auto !important;
+    width: 62%;
+    max-width: 520px;
+    min-width: 300px;
+    height: auto;
+    flex-shrink: 0;
     object-fit: contain;
     mix-blend-mode: multiply;
+}
+
+.tagline-login {
+    color: #0f2942;
+    font-weight: 800;
+    font-size: 1.85rem;
+    letter-spacing: -0.4px;
+    margin-top: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.badge-login {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 0.5rem;
+}
+
+.badge-login span {
+    background-color: #ffffff;
+    border: 1px solid #f3dec2;
+    color: #0f2942;
+    font-size: 1.05rem;
+    font-weight: 600;
+    padding: 0.7rem 1.4rem;
+    border-radius: 50px;
+    box-shadow: 0 4px 12px rgba(15, 41, 66, 0.05);
+}
+
+/* Memperbesar kotak & input form di sisi kanan */
+.bungkus-form-login {
+    width: 100%;
+    max-width: 580px;
+    padding: 1rem;
+}
+
+.bungkus-form-login h1 {
+    font-size: 2.5rem;
+}
+
+.bungkus-form-login .ket-login {
+    font-size: 1.15rem;
+}
+
+#formLogin .form-label {
+    font-size: 1.15rem;
+    margin-bottom: 0.6rem;
+}
+
+#formLogin .form-control {
+    font-size: 1.15rem;
+    padding: 1.05rem 1.3rem;
+    border-radius: 14px;
+}
+
+#formLogin button[type="submit"] {
+    font-size: 1.25rem;
+    padding: 1.05rem 1.5rem;
+    border-radius: 14px;
+    margin-top: 0.5rem;
 }
