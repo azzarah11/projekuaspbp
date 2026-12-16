@@ -22,6 +22,8 @@ CREATE TABLE IF NOT EXISTS pesanan (
     jam_jemput VARCHAR(50) DEFAULT '-',
     kode_promo VARCHAR(50) DEFAULT '',
     pembayaran VARCHAR(50) DEFAULT 'Tunai',
+    status_bayar VARCHAR(30) DEFAULT 'Belum Lunas',
+    total_harga INT DEFAULT 0,
     catatan TEXT,
     status_cucian VARCHAR(50) DEFAULT 'Menunggu',
     kurir VARCHAR(100) DEFAULT NULL,
@@ -30,4 +32,4 @@ CREATE TABLE IF NOT EXISTS pesanan (
 
 INSERT IGNORE INTO users (name, email, password) VALUES
 ('Budi Santoso', 'budi@gmail.com', '123456'),
-('Admin Wush', 'admin@pegawai.com', '123456');
+('Pegawai Wush', 'pegawai@gmail.com', '123456');

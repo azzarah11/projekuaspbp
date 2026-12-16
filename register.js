@@ -7,7 +7,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!formRegister) return;
 
-    // Jika diarahkan dari login.html?email=..., otomatis isi email & saran username
     var params = new URLSearchParams(window.location.search);
     var emailDariLogin = params.get("email");
     if (emailDariLogin) {
@@ -50,8 +49,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
 
                 var peranUser = data.user && data.user.peran ? data.user.peran : "";
-                if (email.indexOf("@pegawai.com") > -1 || peranUser === "pegawai") {
-                    window.location.href = "dashboard-pegawai.html";
+                if (email === "pegawai@gmail.com" || peranUser === "pegawai") {
+                    window.location.href = "dashboard_pegawai.html";
                 } else {
                     window.location.href = "dashboard_cus.html";
                 }

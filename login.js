@@ -32,8 +32,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
 
                 var peranUser = data.user && data.user.peran ? data.user.peran : "";
-                if (email.indexOf("@pegawai.com") > -1 || peranUser === "pegawai") {
-                    window.location.href = "dashboard-pegawai.html";
+                if (email === "pegawai@gmail.com" || peranUser === "pegawai") {
+                    window.location.href = "dashboard_pegawai.html";
                 } else {
                     window.location.href = "dashboard_cus.html";
                 }

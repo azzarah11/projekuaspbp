@@ -10,11 +10,11 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static(__dirname));
 
 function tentukanPeranDariEmail(email) {
+    if (email === 'pegawai@gmail.com') {
+        return 'pegawai';
+    }
     if (email.endsWith('@gmail.com')) {
         return 'customer';
-    }
-    if (email.endsWith('@pegawai.com')) {
-        return 'pegawai';
     }
     return '';
 }
@@ -39,7 +39,7 @@ app.post('/api/wush/login', async (req, res) => {
         const peranOtomatis = tentukanPeranDariEmail(emailBersih);
         if (!peranOtomatis) {
             return res.status(400).json({
-                pesan: 'Email tidak valid. Gunakan @gmail.com atau @pegawai.com.'
+                pesan: 'Email tidak valid. Gunakan @gmail.com.'
             });
         }
 
@@ -89,10 +89,16 @@ app.post('/api/wush/register', async (req, res) => {
             return res.status(400).json({ pesan: 'Username, email, dan password wajib diisi.' });
         }
 
+        if (emailBersih === 'pegawai@gmail.com') {
+            return res.status(403).json({
+                pesan: 'Email pegawai@gmail.com khusus akun pegawai. Silakan masuk lewat halaman Login.'
+            });
+        }
+
         const peranOtomatis = tentukanPeranDariEmail(emailBersih);
         if (!peranOtomatis) {
             return res.status(400).json({
-                pesan: 'Email tidak valid. Gunakan @gmail.com (Customer) atau @pegawai.com (Pegawai).'
+                pesan: 'Email tidak valid. Gunakan @gmail.com.'
             });
         }
 
