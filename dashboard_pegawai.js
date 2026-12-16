@@ -249,6 +249,79 @@ function gantiStatus(idx, nilai) {
     tampilToast("Status " + data[idx].kode + " menjadi " + nilai);
 }
 
+async function renderUlasanPegawai() {
+    var wadah = document.getElementById("daftarUlasanPegawai");
+    var ringkasan = document.getElementById("ringkasanRatingPegawai");
+    if (!wadah) return;
+
+    var daftar = [];
+    try {
+        var res = await fetch("/api/wush/ulasan");
+        var hasil = await res.json();
+        if (res.ok && Array.isArray(hasil.ulasan)) {
+            daftar = hasil.ulasan;
+        }
+    } catch (e) {
+        console.error("Gagal mengambil ulasan dari server:", e);
+    }
+
+    if (daftar.length === 0) {
+        if (ringkasan) {
+            ringkasan.innerHTML = '<span class="bintang-ringkasan-pegawai">☆☆☆☆☆</span> 0.0 (0 ulasan)';
+        }
+        wadah.innerHTML = '<p class="sub-teks">Belum ada ulasan dari pelanggan.</p>';
+        return;
+    }
+
+    var totalSkor = 0;
+    for (var i = 0; i < daftar.length; i++) {
+        totalSkor += Number(daftar[i].rating || 0);
+    }
+    var rata = totalSkor / daftar.length;
+    var bintangBulat = Math.round(rata);
+
+    if (ringkasan) {
+        ringkasan.innerHTML =
+            '<span class="bintang-ringkasan-pegawai">' +
+            "★".repeat(bintangBulat) + "☆".repeat(5 - bintangBulat) +
+            "</span> " + rata.toFixed(1) + " (" + daftar.length + " ulasan)";
+    }
+
+    wadah.replaceChildren();
+    var urutTerbaru = daftar.slice().reverse();
+
+    for (var j = 0; j < urutTerbaru.length; j++) {
+        var u = urutTerbaru[j];
+
+        var kartu = document.createElement("div");
+        kartu.className = "kartu-ulasan-pegawai";
+
+        var barisAtas = document.createElement("div");
+        barisAtas.className = "kepala-ulasan-pegawai";
+
+        var namaEl = document.createElement("span");
+        namaEl.className = "nama-ulasan-pegawai";
+        namaEl.textContent = u.nama || "Pelanggan";
+
+        var bintangEl = document.createElement("span");
+        bintangEl.className = "bintang-ulasan-pegawai";
+        bintangEl.textContent = "★".repeat(u.rating) + "☆".repeat(5 - u.rating);
+
+        barisAtas.append(namaEl, bintangEl);
+
+        var isiEl = document.createElement("p");
+        isiEl.className = "isi-ulasan-pegawai";
+        isiEl.textContent = u.ulasan;
+
+        var tglEl = document.createElement("div");
+        tglEl.className = "tanggal-ulasan-pegawai";
+        tglEl.textContent = u.tanggal || "";
+
+        kartu.append(barisAtas, isiEl, tglEl);
+        wadah.appendChild(kartu);
+    }
+}
+
 document.addEventListener("DOMContentLoaded", function () {
     try {
         var user = JSON.parse(localStorage.getItem("wush_user") || "{}");
@@ -259,6 +332,7 @@ document.addEventListener("DOMContentLoaded", function () {
     } catch (e) {}
 
     renderTabel(ambilData());
+    renderUlasanPegawai();
 
     var btnReset = document.getElementById("btnReset");
     if (btnReset) {

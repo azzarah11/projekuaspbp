@@ -4,21 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Pegawai - Wush Laundry</title>
-    <link rel="stylesheet" href="dashboard_pegawai.css">
+    <link rel="stylesheet" href="style.css?v=2">
 </head>
+<body class="halaman-pegawai">
 <body>
 
     <header class="topbar">
         <div class="topbar-inner">
-            <div class="brand">Wush Laundry</div>
+            <a href="index.html" class="brand-pegawai">
+                WUSH
+                <small>LAUNDRY</small>
+            </a>
             <nav class="nav-links">
                 <a href="index.html">Beranda</a>
                 <a href="index.html#layanan">Layanan</a>
                 <a href="dashboard_pegawai.html" class="aktif">Dashboard</a>
+                <a href="#ulasan-pegawai">Rating &amp; Ulasan</a>
             </nav>
             <div class="user-box">
-                <span id="labelPegawai">pegawai@gmail.com</span>
-                <a href="login.html" class="btn-keluar" onclick="localStorage.removeItem('wush_user')">Keluar</a>
+                <a href="dashboard_pegawai.html" id="labelPegawai" class="btn-oren">pegawai</a>
+                <a href="login.html" class="btn-keluar-merah" onclick="localStorage.removeItem('wush_user')">Logout</a>
             </div>
         </div>
     </header>
@@ -103,10 +108,24 @@
                 </table>
             </div>
         </section>
+
+        <!-- ULASAN & RATING PELANGGAN -->
+        <section id="ulasan-pegawai" class="kotak bagian">
+            <div class="header-tabel">
+                <h2>Rating &amp; Ulasan Pelanggan</h2>
+                <div id="ringkasanRatingPegawai" class="ringkasan-rating-pegawai">
+                    <span class="bintang-ringkasan-pegawai">☆☆☆☆☆</span> 0.0 (0 ulasan)
+                </div>
+            </div>
+
+            <div id="daftarUlasanPegawai" class="daftar-ulasan-pegawai">
+                <p class="sub-teks">Belum ada ulasan dari pelanggan.</p>
+            </div>
+        </section>
     </main>
 
     <div id="toastPesan" class="toast-pesan"></div>
 
-    <script src="dashboard_pegawai.js"></script>
+    <script src="dashboard_pegawai.js?v=3"></script>
 </body>
 </html>

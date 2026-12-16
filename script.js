@@ -265,29 +265,15 @@ function isiOtomatisDataUser() {
     }
 }
 
-document.addEventListener("DOMContentLoaded", function () {
-    isiOtomatisDataUser();
-    var tabPertama = document.querySelector(".tab-kategori.aktif");
-    if (tabPertama) {
-        pilihKategori("kiloan", tabPertama);
-    }
-});
-
 /* ============================= */
-/* FITUR RATING DAN ULASAN */
+/* FITUR RATING DAN ULASAN       */
 /* ============================= */
 
 let ratingTerpilih = 0;
 
-// Ambil elemen tombol bintang
-const tombolBintang = document.querySelectorAll(
-    "#pilihBintang button"
-);
-
-// Keterangan rating
+const tombolBintang = document.querySelectorAll("#pilihBintang button");
 const teksRating = document.getElementById("teksRating");
 
-// Keterangan berdasarkan rating
 const keteranganRating = {
     1: "Kurang baik",
     2: "Cukup",
@@ -296,51 +282,77 @@ const keteranganRating = {
     5: "Sangat memuaskan"
 };
 
-// Memilih rating bintang
+function ambilUserLogin() {
+    try {
+        const raw = localStorage.getItem("wush_user");
+        return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+        return null;
+    }
+}
+
+function adalahCustomerLogin() {
+    const user = ambilUserLogin();
+    if (!user) return false;
+    const peran = user.peran ? user.peran.toLowerCase() : "customer";
+    const email = user.email ? user.email.toLowerCase() : "";
+    const bukanPegawai = peran !== "pegawai" && peran !== "admin" && email.indexOf("@pegawai.com") === -1;
+    return bukanPegawai;
+}
+
+function aturAksesFormUlasan() {
+    const user = ambilUserLogin();
+    const bolehUlas = adalahCustomerLogin();
+    const kolomForm = document.getElementById("kolomFormUlasan");
+    const kolomDaftar = document.getElementById("kolomDaftarUlasan");
+    const namaInput = document.getElementById("namaUlasan");
+
+    if (!bolehUlas) {
+        if (kolomForm) kolomForm.style.display = "none";
+        if (kolomDaftar) kolomDaftar.className = "col-lg-12";
+    } else {
+        if (kolomForm) kolomForm.style.display = "block";
+        if (kolomDaftar) kolomDaftar.className = "col-lg-7";
+        if (namaInput && user) {
+            namaInput.value = user.username || "";
+            namaInput.readOnly = true;
+        }
+    }
+}
+
 tombolBintang.forEach((tombol) => {
     tombol.addEventListener("click", function () {
+        if (!adalahCustomerLogin()) {
+            alert("Hanya pelanggan (customer) yang login yang dapat memberikan rating!");
+            return;
+        }
 
         ratingTerpilih = Number(this.dataset.rating);
 
         tombolBintang.forEach((bintang) => {
             const nilai = Number(bintang.dataset.rating);
-
-            bintang.classList.toggle(
-                "aktif",
-                nilai <= ratingTerpilih
-            );
+            bintang.classList.toggle("aktif", nilai <= ratingTerpilih);
         });
 
-        teksRating.textContent =
-            keteranganRating[ratingTerpilih];
+        if (teksRating) {
+            teksRating.textContent = keteranganRating[ratingTerpilih];
+        }
     });
 });
 
-
-// Mengambil ulasan dari localStorage
 function ambilUlasan() {
     try {
-        return JSON.parse(
-            localStorage.getItem("ulasanWushLaundry")
-        ) || [];
+        return JSON.parse(localStorage.getItem("ulasanWushLaundry")) || [];
     } catch (error) {
         return [];
     }
 }
 
-
-// Menyimpan ulasan ke localStorage
 function simpanUlasan(data) {
-    localStorage.setItem(
-        "ulasanWushLaundry",
-        JSON.stringify(data)
-    );
+    localStorage.setItem("ulasanWushLaundry", JSON.stringify(data));
 }
 
-
-// Menampilkan rata-rata rating
 function tampilkanRataRating(data) {
-
     const rataRating = document.getElementById("rataRating");
     const bintangRata = document.getElementById("bintangRata");
     const jumlahRating = document.getElementById("jumlahRating");
@@ -354,51 +366,35 @@ function tampilkanRataRating(data) {
         return;
     }
 
-    const total = data.reduce(
-        (jumlah, item) => jumlah + item.rating,
-        0
-    );
-
+    const total = data.reduce((jumlah, item) => jumlah + item.rating, 0);
     const rata = total / data.length;
 
     rataRating.textContent = rata.toFixed(1);
 
     const bintangPenuh = Math.round(rata);
-
     bintangRata.textContent =
-        "★".repeat(bintangPenuh) +
-        "☆".repeat(5 - bintangPenuh);
+        "★".repeat(bintangPenuh) + "☆".repeat(5 - bintangPenuh);
 
-    jumlahRating.textContent =
-        data.length + " ulasan pelanggan";
+    jumlahRating.textContent = data.length + " ulasan pelanggan";
 }
 
-
-// Menampilkan daftar ulasan
 function tampilkanUlasan() {
-
     const daftar = document.getElementById("listUlasan");
     if (!daftar) return;
 
     const data = ambilUlasan();
-
     daftar.replaceChildren();
-
     tampilkanRataRating(data);
 
     if (data.length === 0) {
         const pesan = document.createElement("p");
         pesan.className = "ulasan-kosong";
-        pesan.textContent =
-            "Belum ada ulasan. Jadilah pelanggan pertama yang memberikan ulasan!";
-
+        pesan.textContent = "Belum ada ulasan. Jadilah pelanggan pertama yang memberikan ulasan!";
         daftar.appendChild(pesan);
         return;
     }
 
-    // Menampilkan ulasan terbaru terlebih dahulu
     [...data].reverse().forEach((item) => {
-
         const kartu = document.createElement("article");
         kartu.className = "kartu-ulasan";
 
@@ -411,9 +407,7 @@ function tampilkanUlasan() {
 
         const bintang = document.createElement("div");
         bintang.className = "bintang-ulasan";
-        bintang.textContent =
-            "★".repeat(item.rating) +
-            "☆".repeat(5 - item.rating);
+        bintang.textContent = "★".repeat(item.rating) + "☆".repeat(5 - item.rating);
 
         const isi = document.createElement("p");
         isi.className = "isi-ulasan";
@@ -425,84 +419,76 @@ function tampilkanUlasan() {
 
         kepala.append(nama, bintang);
         kartu.append(kepala, isi, tanggal);
-
         daftar.appendChild(kartu);
     });
 }
 
-
-// Mengirim ulasan
 const formUlasanEl = document.getElementById("formUlasan");
 if (formUlasanEl) {
-    formUlasanEl.addEventListener(
-        "submit",
-        function (event) {
+    formUlasanEl.addEventListener("submit", function (event) {
+        event.preventDefault();
 
-            event.preventDefault();
-
-            const nama = document.getElementById(
-                "namaUlasan"
-            ).value.trim();
-
-            const ulasan = document.getElementById(
-                "isiUlasan"
-            ).value.trim();
-
-            if (!nama || !ulasan) {
-                alert("Nama dan ulasan wajib diisi!");
-                return;
-            }
-
-            if (ratingTerpilih === 0) {
-                alert("Silakan pilih rating terlebih dahulu!");
-                return;
-            }
-
-            const data = ambilUlasan();
-
-            const ulasanBaru = {
-                nama: nama,
-                rating: ratingTerpilih,
-                ulasan: ulasan,
-                tanggal: new Date().toLocaleDateString("id-ID", {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric"
-                })
-            };
-
-            data.push(ulasanBaru);
-
-            simpanUlasan(data);
-
-            // Reset form
-            this.reset();
-            isiOtomatisDataUser();
-
-            ratingTerpilih = 0;
-
-            tombolBintang.forEach((bintang) => {
-                bintang.classList.remove("aktif");
-            });
-
-            if (teksRating) {
-                teksRating.textContent =
-                    "Pilih rating 1–5 bintang";
-            }
-
-            // Perbarui tampilan
-            tampilkanUlasan();
-
-            alert("Terima kasih! Ulasan berhasil ditambahkan.");
+        const user = ambilUserLogin();
+        if (!adalahCustomerLogin()) {
+            alert("Hanya pelanggan (customer) yang login yang dapat memberikan ulasan!");
+            return;
         }
-    );
+
+        const nama = user.username || document.getElementById("namaUlasan").value.trim();
+        const ulasan = document.getElementById("isiUlasan").value.trim();
+
+        if (!nama || !ulasan) {
+            alert("Ulasan wajib diisi!");
+            return;
+        }
+
+        if (ratingTerpilih === 0) {
+            alert("Silakan pilih rating terlebih dahulu!");
+            return;
+        }
+
+        const data = ambilUlasan();
+
+        const ulasanBaru = {
+            nama: nama,
+            rating: ratingTerpilih,
+            ulasan: ulasan,
+            tanggal: new Date().toLocaleDateString("id-ID", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            })
+        };
+
+        data.push(ulasanBaru);
+        simpanUlasan(data);
+
+        document.getElementById("isiUlasan").value = "";
+        ratingTerpilih = 0;
+
+        tombolBintang.forEach((bintang) => {
+            bintang.classList.remove("aktif");
+        });
+
+        if (teksRating) {
+            teksRating.textContent = "Pilih rating 1–5 bintang";
+        }
+
+        tampilkanUlasan();
+        alert("Terima kasih! Ulasan berhasil ditambahkan.");
+    });
 }
 
-
-// Tampilkan ulasan saat halaman dibuka
 document.addEventListener("DOMContentLoaded", function () {
+    isiOtomatisDataUser();
+    aturAksesFormUlasan();
     tampilkanUlasan();
+
+    var tabPertama = document.querySelector(".tab-kategori.aktif");
+    if (tabPertama) {
+        pilihKategori("kiloan", tabPertama);
+    }
 });
 
-// Jalankan juga jika script dimuat setelah halaman selesai
+aturAksesFormUlasan();
 tampilkanUlasan();

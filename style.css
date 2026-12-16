@@ -1365,3 +1365,406 @@ body.halaman-dashboard {
         flex-direction: column;
     }
 }
+
+/* =========================================
+   DASHBOARD PEGAWAI (GABUNGAN STYLE.CSS)
+========================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.halaman-pegawai {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.5;
+    margin: 0;
+    padding: 0;
+}
+
+body.halaman-pegawai * {
+    box-sizing: border-box;
+}
+
+/* NAVBAR PEGAWAI */
+.halaman-pegawai .topbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #eeeeee;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.halaman-pegawai .topbar-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 1rem 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.halaman-pegawai .brand-pegawai {
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    color: #0b2545;
+    line-height: 1.1;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.halaman-pegawai .brand-pegawai small {
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    color: #627d98;
+    font-weight: normal;
+}
+
+.halaman-pegawai .nav-links {
+    display: flex;
+    gap: 22px;
+}
+
+.halaman-pegawai .nav-links a {
+    text-decoration: none;
+    color: #334e68;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.halaman-pegawai .nav-links a:hover,
+.halaman-pegawai .nav-links a.aktif {
+    color: #f97316;
+    font-weight: 600;
+}
+
+.halaman-pegawai .user-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.halaman-pegawai .user-box .btn-oren {
+    background-color: #f97316;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 0.92rem;
+    padding: 0.55em 1.3em;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.halaman-pegawai .user-box .btn-oren:hover {
+    background-color: #ea580c;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.halaman-pegawai .btn-keluar-merah {
+    text-decoration: none;
+    color: #dc3545;
+    background-color: #ffffff;
+    border: 1px solid #dc3545;
+    padding: 0.45em 1em;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    transition: all 0.2s ease;
+}
+
+.halaman-pegawai .btn-keluar-merah:hover {
+    background-color: #dc3545;
+    color: #ffffff;
+}
+
+/* CONTAINER UTAMA */
+.halaman-pegawai .wadah {
+    max-width: 1140px;
+    margin: 28px auto 60px;
+    padding: 0 20px;
+}
+
+.halaman-pegawai .judul-halaman {
+    margin-bottom: 24px;
+}
+
+.halaman-pegawai .judul-halaman h1 {
+    font-size: 1.75rem;
+    color: #0f2942;
+    margin: 0 0 4px 0;
+}
+
+.halaman-pegawai .judul-halaman p {
+    color: #64748b;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* RINGKASAN ATAS */
+.halaman-pegawai .grid-ringkasan {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.halaman-pegawai .kotak {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 8px rgba(15, 41, 66, 0.04);
+}
+
+.halaman-pegawai .kotak .angka {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: #0f2942;
+    margin-bottom: 4px;
+}
+
+.halaman-pegawai .kotak .ket {
+    font-size: 0.88rem;
+    color: #64748b;
+}
+
+.halaman-pegawai .bagian {
+    margin-bottom: 20px;
+}
+
+.halaman-pegawai .bagian h2 {
+    font-size: 1.15rem;
+    color: #0f2942;
+    margin: 0 0 16px 0;
+}
+
+/* GRAFIK PENDAPATAN */
+.halaman-pegawai .baris-grafik {
+    display: grid;
+    grid-template-columns: 140px 1fr 110px;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+.halaman-pegawai .baris-grafik:last-child {
+    margin-bottom: 0;
+}
+
+.halaman-pegawai .nama-layanan {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.halaman-pegawai .jalur-bar {
+    width: 100%;
+    height: 10px;
+    background-color: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.halaman-pegawai .isi-bar {
+    height: 100%;
+    width: 0%;
+    background-color: #f59e0b;
+    border-radius: 999px;
+    transition: width 0.35s ease;
+}
+
+.halaman-pegawai .nominal-layanan {
+    text-align: right;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: #0f2942;
+}
+
+/* TABEL PESANAN */
+.halaman-pegawai .header-tabel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.halaman-pegawai .header-tabel h2 {
+    margin-bottom: 0;
+}
+
+.halaman-pegawai .btn-reset {
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.halaman-pegawai .btn-reset:hover {
+    background-color: #e2e8f0;
+}
+
+.halaman-pegawai .bungkus-tabel {
+    overflow-x: auto;
+}
+
+.halaman-pegawai table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.halaman-pegawai th {
+    text-align: left;
+    padding: 10px 12px;
+    color: #64748b;
+    font-weight: 600;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.84rem;
+}
+
+.halaman-pegawai td {
+    padding: 12px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: top;
+}
+
+.halaman-pegawai .sub-teks {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+.halaman-pegawai .btn-nota {
+    margin-top: 4px;
+    background-color: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #047857;
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.halaman-pegawai td select {
+    padding: 6px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background-color: #ffffff;
+    font-size: 0.85rem;
+    color: #1e293b;
+    margin-top: 4px;
+}
+
+/* BAGIAN RATING & ULASAN DI DASHBOARD PEGAWAI */
+.halaman-pegawai .ringkasan-rating-pegawai {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #0f2942;
+}
+
+.halaman-pegawai .bintang-ringkasan-pegawai {
+    color: #f59e0b;
+    font-size: 1.05rem;
+    letter-spacing: 1px;
+}
+
+.halaman-pegawai .daftar-ulasan-pegawai {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.halaman-pegawai .kartu-ulasan-pegawai {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px 18px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.halaman-pegawai .kartu-ulasan-pegawai:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 4px 12px rgba(15, 41, 66, 0.05);
+}
+
+.halaman-pegawai .kepala-ulasan-pegawai {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.halaman-pegawai .nama-ulasan-pegawai {
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: #0f2942;
+}
+
+.halaman-pegawai .bintang-ulasan-pegawai {
+    color: #f59e0b;
+    font-size: 1rem;
+    letter-spacing: 1px;
+}
+
+.halaman-pegawai .isi-ulasan-pegawai {
+    margin: 0 0 6px 0;
+    font-size: 0.92rem;
+    color: #334155;
+    line-height: 1.5;
+}
+
+.halaman-pegawai .tanggal-ulasan-pegawai {
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+/* TOAST NOTIFIKASI */
+.halaman-pegawai .toast-pesan {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background-color: #0f2942;
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+}
+
+.halaman-pegawai .toast-pesan.tampil {
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    .halaman-pegawai .grid-ringkasan {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .halaman-pegawai .baris-grafik {
+        grid-template-columns: 110px 1fr 90px;
+    }
+}

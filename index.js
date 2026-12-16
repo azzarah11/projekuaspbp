@@ -281,6 +281,56 @@ app.get('/api/wush/lacak/:kode', async (req, res) => {
     }
 });
 
+// Ambil semua ulasan pelanggan dari MySQL
+app.get('/api/wush/ulasan', async (req, res) => {
+    try {
+        const [rows] = await db.query(
+            'SELECT id, nama, rating, ulasan, tanggal FROM ulasan ORDER BY id ASC'
+        );
+        return res.json({ ulasan: rows });
+    } catch (err) {
+        console.error('Database Error:', err);
+        return res.status(500).json({
+            pesan: 'Error Asli: ' + (err.sqlMessage || err.message || err.code)
+        });
+    }
+});
+
+// Simpan ulasan pelanggan baru ke MySQL
+app.post('/api/wush/ulasan', async (req, res) => {
+    const { nama, rating, ulasan, tanggal } = req.body;
+
+    try {
+        const namaBersih = (nama || '').trim();
+        const ratingAngka = Number(rating);
+        const ulasanBersih = (ulasan || '').trim();
+        const tanggalBersih = (tanggal || new Date().toLocaleDateString('id-ID', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        })).trim();
+
+        if (!namaBersih || !ulasanBersih || !ratingAngka || ratingAngka < 1 || ratingAngka > 5) {
+            return res.status(400).json({ pesan: 'Nama, rating (1-5), dan ulasan wajib diisi.' });
+        }
+
+        const [result] = await db.query(
+            'INSERT INTO ulasan (nama, rating, ulasan, tanggal) VALUES (?, ?, ?, ?)',
+            [namaBersih, ratingAngka, ulasanBersih, tanggalBersih]
+        );
+
+        return res.json({
+            pesan: 'Terima kasih! Ulasan berhasil disimpan.',
+            id: result.insertId
+        });
+    } catch (err) {
+        console.error('Database Error:', err);
+        return res.status(500).json({
+            pesan: 'Error Asli: ' + (err.sqlMessage || err.message || err.code)
+        });
+    }
+});
+
 // Jalankan server
 app.listen(PORT, () => {
     console.log(`Server Wush Laundry berjalan di http://localhost:${PORT}`);

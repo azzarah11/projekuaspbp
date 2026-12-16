@@ -33,3 +33,11 @@ CREATE TABLE IF NOT EXISTS pesanan (
 INSERT IGNORE INTO users (name, email, password) VALUES
 ('Budi Santoso', 'budi@gmail.com', '123456'),
 ('Pegawai Wush', 'pegawai@gmail.com', '123456');
+
+CREATE TABLE ulasan (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nama VARCHAR(100) NOT NULL,
+    rating INT NOT NULL,
+    ulasan TEXT NOT NULL,
+    tanggal TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
