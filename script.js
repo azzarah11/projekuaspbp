@@ -219,15 +219,24 @@ function isiOtomatisDataUser() {
 
     try {
         var user = JSON.parse(dataUser);
-        var linkDashboard = (user.peran === "pegawai" || user.peran === "admin")
-            ? "dashboard-pegawai.html"
-            : "dashboard.html";
+        var peran = user.peran ? user.peran.toLowerCase() : "";
+        var email = user.email ? user.email.toLowerCase() : "";
+        var adalahPegawai = (peran === "pegawai" || peran === "admin" || email.indexOf("@pegawai.com") > -1);
+        var linkDashboard = adalahPegawai ? "dashboard_pegawai.html" : "dashboard_cus.html";
 
         var areaAkun = document.getElementById("areaAkunNavbar");
         if (areaAkun) {
             areaAkun.innerHTML =
-                '<a href="' + linkDashboard + '" class="btn-oren">' + (user.username || "Akun") + '</a>' +
+                '<a href="' + linkDashboard + '" id="btnProfilNavbar" class="btn-oren">' + (user.username || "Akun") + '</a>' +
                 '<button type="button" id="btnLogoutIndex" class="btn btn-outline-danger btn-sm fw-semibold">Logout</button>';
+
+            var btnProfilNavbar = document.getElementById("btnProfilNavbar");
+            if (btnProfilNavbar) {
+                btnProfilNavbar.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    window.location.href = linkDashboard;
+                });
+            }
 
             var btnLogoutIndex = document.getElementById("btnLogoutIndex");
             if (btnLogoutIndex) {
