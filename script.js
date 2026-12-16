@@ -340,16 +340,18 @@ tombolBintang.forEach((tombol) => {
     });
 });
 
-function ambilUlasan() {
+async function ambilUlasan() {
     try {
-        return JSON.parse(localStorage.getItem("ulasanWushLaundry")) || [];
+        const res = await fetch("/api/wush/ulasan");
+        const hasil = await res.json();
+        if (res.ok && Array.isArray(hasil.ulasan)) {
+            return hasil.ulasan;
+        }
+        return [];
     } catch (error) {
+        console.error("Gagal mengambil ulasan dari server:", error);
         return [];
     }
-}
-
-function simpanUlasan(data) {
-    localStorage.setItem("ulasanWushLaundry", JSON.stringify(data));
 }
 
 function tampilkanRataRating(data) {
@@ -366,7 +368,7 @@ function tampilkanRataRating(data) {
         return;
     }
 
-    const total = data.reduce((jumlah, item) => jumlah + item.rating, 0);
+    const total = data.reduce((jumlah, item) => jumlah + Number(item.rating || 0), 0);
     const rata = total / data.length;
 
     rataRating.textContent = rata.toFixed(1);
@@ -378,11 +380,11 @@ function tampilkanRataRating(data) {
     jumlahRating.textContent = data.length + " ulasan pelanggan";
 }
 
-function tampilkanUlasan() {
+async function tampilkanUlasan() {
     const daftar = document.getElementById("listUlasan");
     if (!daftar) return;
 
-    const data = ambilUlasan();
+    const data = await ambilUlasan();
     daftar.replaceChildren();
     tampilkanRataRating(data);
 
@@ -425,7 +427,7 @@ function tampilkanUlasan() {
 
 const formUlasanEl = document.getElementById("formUlasan");
 if (formUlasanEl) {
-    formUlasanEl.addEventListener("submit", function (event) {
+    formUlasanEl.addEventListener("submit", async function (event) {
         event.preventDefault();
 
         const user = ambilUserLogin();
@@ -447,8 +449,6 @@ if (formUlasanEl) {
             return;
         }
 
-        const data = ambilUlasan();
-
         const ulasanBaru = {
             nama: nama,
             rating: ratingTerpilih,
@@ -460,22 +460,36 @@ if (formUlasanEl) {
             })
         };
 
-        data.push(ulasanBaru);
-        simpanUlasan(data);
+        try {
+            const res = await fetch("/api/wush/ulasan", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(ulasanBaru)
+            });
+            const hasil = await res.json();
 
-        document.getElementById("isiUlasan").value = "";
-        ratingTerpilih = 0;
+            if (!res.ok) {
+                alert(hasil.pesan || "Gagal menyimpan ulasan ke database.");
+                return;
+            }
 
-        tombolBintang.forEach((bintang) => {
-            bintang.classList.remove("aktif");
-        });
+            document.getElementById("isiUlasan").value = "";
+            ratingTerpilih = 0;
 
-        if (teksRating) {
-            teksRating.textContent = "Pilih rating 1–5 bintang";
+            tombolBintang.forEach((bintang) => {
+                bintang.classList.remove("aktif");
+            });
+
+            if (teksRating) {
+                teksRating.textContent = "Pilih rating 1–5 bintang";
+            }
+
+            await tampilkanUlasan();
+            alert(hasil.pesan || "Terima kasih! Ulasan berhasil ditambahkan.");
+        } catch (err) {
+            console.error(err);
+            alert("Gagal terhubung ke server backend.");
         }
-
-        tampilkanUlasan();
-        alert("Terima kasih! Ulasan berhasil ditambahkan.");
     });
 }
 
