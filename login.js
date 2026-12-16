@@ -31,11 +31,11 @@ document.addEventListener("DOMContentLoaded", function () {
                     localStorage.setItem("wush_user", JSON.stringify(data.user));
                 }
 
-                var peranUser = data.user && data.user.peran ? data.user.peran : "";
-                if (email === "pegawai@gmail.com" || peranUser === "pegawai") {
+                var peranUser = data.user && data.user.peran ? data.user.peran.toLowerCase() : "";
+                if (email === "pegawai@gmail.com" || email.indexOf("@pegawai.com") > -1 || peranUser === "pegawai" || peranUser === "admin") {
                     window.location.href = "dashboard_pegawai.html";
                 } else {
-                    window.location.href = "dashboard_cus.html";
+                    window.location.href = "index.html";
                 }
             } else if (response.status === 404 && data.belum_terdaftar) {
                 alert(data.pesan);

@@ -221,12 +221,12 @@ function isiOtomatisDataUser() {
         var user = JSON.parse(dataUser);
         var linkDashboard = (user.peran === "pegawai" || user.peran === "admin")
             ? "dashboard-pegawai.html"
-            : "dashboard_cus.html";
+            : "dashboard.html";
 
         var areaAkun = document.getElementById("areaAkunNavbar");
         if (areaAkun) {
             areaAkun.innerHTML =
-                '<a href="' + linkDashboard + '" class="btn-oren">Dashboard (' + (user.username || "Akun") + ')</a>' +
+                '<a href="' + linkDashboard + '" class="btn-oren">' + (user.username || "Akun") + '</a>' +
                 '<button type="button" id="btnLogoutIndex" class="btn btn-outline-danger btn-sm fw-semibold">Logout</button>';
 
             var btnLogoutIndex = document.getElementById("btnLogoutIndex");
@@ -239,7 +239,7 @@ function isiOtomatisDataUser() {
         } else {
             var tombolLoginNav = document.querySelector('.navbar a[href="login.html"]');
             if (tombolLoginNav) {
-                tombolLoginNav.textContent = "Dashboard (" + (user.username || "Akun") + ")";
+                tombolLoginNav.textContent = user.username || "Akun";
                 tombolLoginNav.href = linkDashboard;
             }
         }
