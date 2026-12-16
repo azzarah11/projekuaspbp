@@ -1,23 +1,27 @@
 document.addEventListener("DOMContentLoaded", function () {
     var formLogin = document.getElementById("formLogin");
-    if (!formLogin) {
-        return;
-    }
+    var inputEmail = document.getElementById("emailLogin");
+    var inputPassword = document.getElementById("passwordLogin");
+    var btnMasuk = document.getElementById("btnMasuk");
+
+    if (!formLogin) return;
 
     formLogin.addEventListener("submit", async function (e) {
         e.preventDefault();
 
-        var username = document.getElementById("usernameLogin").value;
-        var email = document.getElementById("emailLogin").value.toLowerCase();
-        var password = document.getElementById("passwordLogin").value;
+        var email = inputEmail.value.trim().toLowerCase();
+        var password = inputPassword.value.trim();
 
-        var endpointApi = "/api/wush/login";
+        if (btnMasuk) {
+            btnMasuk.disabled = true;
+            btnMasuk.textContent = "Memproses...";
+        }
 
         try {
-            var response = await fetch(endpointApi, {
+            var response = await fetch("/api/wush/login", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ username: username, email: email, password: password })
+                body: JSON.stringify({ email: email, password: password })
             });
 
             var data = await response.json();
@@ -28,17 +32,25 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
 
                 var peranUser = data.user && data.user.peran ? data.user.peran : "";
-
-                if (email.indexOf("@pegawai.com") > -1 || peranUser === "pegawai" || peranUser === "admin") {
+                if (email.indexOf("@pegawai.com") > -1 || peranUser === "pegawai") {
                     window.location.href = "dashboard-pegawai.html";
                 } else {
                     window.location.href = "dashboard_cus.html";
                 }
+            } else if (response.status === 404 && data.belum_terdaftar) {
+                alert(data.pesan);
+                window.location.href = "register.html?email=" + encodeURIComponent(email);
             } else {
-                alert(data.pesan || "Username, email, atau password salah!");
+                alert(data.pesan || "Email atau password salah!");
             }
         } catch (error) {
+            console.error(error);
             alert("Gagal terhubung ke server backend.");
+        } finally {
+            if (btnMasuk) {
+                btnMasuk.disabled = false;
+                btnMasuk.textContent = "Masuk";
+            }
         }
     });
 });

@@ -12,7 +12,9 @@ function gantiHarga(tombol, hargaBaru) {
 
     var kartu = wadahOpsi.parentElement;
     var teksHarga = kartu.getElementsByClassName("angka-harga")[0];
-    teksHarga.innerText = hargaBaru;
+    if (teksHarga) {
+        teksHarga.innerText = hargaBaru;
+    }
 }
 
 function pilihKategori(kategori, tombol) {
@@ -20,21 +22,20 @@ function pilihKategori(kategori, tombol) {
     for (var i = 0; i < semuaTab.length; i++) {
         semuaTab[i].classList.remove("aktif");
     }
-    tombol.classList.add("aktif");
+    if (tombol) {
+        tombol.classList.add("aktif");
+    }
 
-    // Reset kolom pencarian saat pindah tab kategori
     var inputCari = document.getElementById("inputCari");
     if (inputCari) {
         inputCari.value = "";
     }
 
-    // Tampilkan pil filter sub-kategori HANYA di Kiloan, sembunyikan di Satuan
     var barisFilter = document.getElementById("barisFilterSub");
     if (barisFilter) {
         barisFilter.style.display = (kategori === "satuan") ? "none" : "flex";
     }
 
-    // Reset pil filter ke "Semua"
     var semuaPil = document.getElementsByClassName("pil-filter");
     for (var k = 0; k < semuaPil.length; k++) {
         semuaPil[k].classList.remove("aktif");
@@ -45,12 +46,20 @@ function pilihKategori(kategori, tombol) {
 
     var semuaKartu = document.getElementsByClassName("kartu-harga");
     for (var j = 0; j < semuaKartu.length; j++) {
-        if (semuaKartu[j].getAttribute("data-kategori") === kategori) {
-            semuaKartu[j].style.display = "block";
-        } else {
-            semuaKartu[j].style.display = "none";
+        semuaKartu[j].style.display = (semuaKartu[j].getAttribute("data-kategori") === kategori) ? "block" : "none";
+    }
+}
+
+function ambilKategoriAktif() {
+    var semuaTab = document.getElementsByClassName("tab-kategori");
+    for (var t = 0; t < semuaTab.length; t++) {
+        if (semuaTab[t].classList.contains("aktif")) {
+            if (semuaTab[t].innerText.toLowerCase().indexOf("satuan") > -1) {
+                return "satuan";
+            }
         }
     }
+    return "kiloan";
 }
 
 function filterSub(sub, tombol) {
@@ -58,20 +67,13 @@ function filterSub(sub, tombol) {
     for (var i = 0; i < semuaPil.length; i++) {
         semuaPil[i].classList.remove("aktif");
     }
-    tombol.classList.add("aktif");
-
-    // Cek kategori yang sedang aktif (kiloan / satuan)
-    var kategoriAktif = "kiloan";
-    var semuaTab = document.getElementsByClassName("tab-kategori");
-    for (var t = 0; t < semuaTab.length; t++) {
-        if (semuaTab[t].classList.contains("aktif")) {
-            if (semuaTab[t].innerText.toLowerCase().indexOf("satuan") > -1) {
-                kategoriAktif = "satuan";
-            }
-        }
+    if (tombol) {
+        tombol.classList.add("aktif");
     }
 
+    var kategoriAktif = ambilKategoriAktif();
     var semuaKartu = document.getElementsByClassName("kartu-harga");
+
     for (var j = 0; j < semuaKartu.length; j++) {
         var kategoriKartu = semuaKartu[j].getAttribute("data-kategori") || "";
         var nilaiSub = semuaKartu[j].getAttribute("data-sub") || "";
@@ -86,19 +88,11 @@ function filterSub(sub, tombol) {
 }
 
 function cariLayanan() {
-    var kataKunci = document.getElementById("inputCari").value.toLowerCase();
-
-    var kategoriAktif = "kiloan";
-    var semuaTab = document.getElementsByClassName("tab-kategori");
-    for (var t = 0; t < semuaTab.length; t++) {
-        if (semuaTab[t].classList.contains("aktif")) {
-            if (semuaTab[t].innerText.toLowerCase().indexOf("satuan") > -1) {
-                kategoriAktif = "satuan";
-            }
-        }
-    }
-
+    var inputCari = document.getElementById("inputCari");
+    var kataKunci = inputCari ? inputCari.value.toLowerCase().trim() : "";
+    var kategoriAktif = ambilKategoriAktif();
     var semuaKartu = document.getElementsByClassName("kartu-harga");
+
     for (var i = 0; i < semuaKartu.length; i++) {
         var kategoriKartu = semuaKartu[i].getAttribute("data-kategori") || "";
         var namaLayanan = semuaKartu[i].getAttribute("data-nama") || "";
@@ -117,26 +111,21 @@ function pesanItem(namaLayanan) {
     }
 }
 
-// ==========================================================
-// TERHUBUNG KE BACKEND MYSQL & SESI LOGIN
-// ==========================================================
-
-// 1. Kirim Form Pemesanan ke Database MySQL
 async function kirimPesanan(event) {
     event.preventDefault();
 
     var dataPesanan = {
-        nama: document.getElementById("namaPemesan").value,
-        email: document.getElementById("emailPemesan").value,
-        wa: document.getElementById("waPemesan").value,
-        alamat: document.getElementById("alamatPemesan").value,
+        nama: document.getElementById("namaPemesan").value.trim(),
+        email: document.getElementById("emailPemesan").value.trim(),
+        wa: document.getElementById("waPemesan").value.trim(),
+        alamat: document.getElementById("alamatPemesan").value.trim(),
         layanan: document.getElementById("pilihLayanan").value,
         pengantaran: document.getElementById("pilihAntar").value,
         tanggal: document.getElementById("tglJemput").value,
         jam: document.getElementById("jamJemput").value,
-        promo: document.getElementById("kodePromo").value,
+        promo: document.getElementById("kodePromo").value.trim(),
         pembayaran: document.getElementById("metodeBayar").value,
-        catatan: document.getElementById("catatanPesan").value
+        catatan: document.getElementById("catatanPesan").value.trim()
     };
 
     try {
@@ -149,23 +138,27 @@ async function kirimPesanan(event) {
 
         if (res.ok) {
             alert(hasil.pesan);
-            document.getElementById("inputKode").value = hasil.kode_pesanan;
-            cekStatusCucian();
+            var inputKode = document.getElementById("inputKode");
+            if (inputKode && hasil.kode_pesanan) {
+                inputKode.value = hasil.kode_pesanan;
+                cekStatusCucian();
+            }
             event.target.reset();
             isiOtomatisDataUser();
         } else {
             alert(hasil.pesan || "Gagal menyimpan pesanan.");
         }
     } catch (err) {
+        console.error(err);
         alert("Gagal terhubung ke server backend.");
     }
 }
 
-// 2. Cek Status Cucian dari Database MySQL
 async function cekStatusCucian() {
-    var kode = document.getElementById("inputKode").value.trim().toUpperCase();
+    var inputKode = document.getElementById("inputKode");
+    var kode = inputKode ? inputKode.value.trim().toUpperCase() : "";
     if (!kode) {
-        alert("Masukkan kode pesanan terlebih dahulu (contoh: LDR-1234)!");
+        alert("Masukkan kode pesanan terlebih dahulu (contoh: LDR-1234).");
         return;
     }
 
@@ -175,32 +168,39 @@ async function cekStatusCucian() {
 
         if (res.ok && hasil.pesanan) {
             var p = hasil.pesanan;
+            var statusCucian = p.status_cucian || "Menunggu";
+
             document.getElementById("hasilKode").textContent = p.kode_pesanan;
             document.getElementById("hasilRingkasan").textContent = p.nama + " · " + p.layanan;
             document.getElementById("hasilBayar").textContent = p.pembayaran || "-";
             document.getElementById("hasilJemput").textContent = p.tanggal_jemput
-                ? p.tanggal_jemput.split("T")[0] + " (" + p.jam_jemput + ")"
-                : p.pengantaran;
+                ? String(p.tanggal_jemput).split("T")[0] + " (" + (p.jam_jemput || "-") + ")"
+                : (p.pengantaran || "-");
             document.getElementById("hasilAntar").textContent = p.pengantaran || "-";
             document.getElementById("hasilKurir").textContent = p.kurir || "Belum ditugaskan";
-            document.getElementById("hasilKondisi").textContent = p.status_cucian || "Menunggu";
+            document.getElementById("hasilKondisi").textContent = statusCucian;
+
+            var elTahap = document.getElementById("hasilTahap");
+            if (elTahap) {
+                elTahap.textContent = "Status cucian: " + statusCucian;
+            }
         } else {
-            alert(hasil.pesan || "Kode pesanan tidak ditemukan!");
+            alert(hasil.pesan || "Kode pesanan tidak ditemukan.");
         }
     } catch (err) {
+        console.error(err);
         alert("Gagal mengambil data pelacakan dari server.");
     }
 }
 
-// 3. Tampilkan Ringkasan Nota Pesanan
 function lihatNota() {
     var kode = document.getElementById("hasilKode").textContent;
     var ringkasan = document.getElementById("hasilRingkasan").textContent;
     var bayar = document.getElementById("hasilBayar").textContent;
     var status = document.getElementById("hasilKondisi").textContent;
 
-    if (ringkasan.indexOf("- · -") > -1) {
-        alert("Silakan cek kode pesanan terlebih dahulu sebelum melihat nota!");
+    if (!ringkasan || ringkasan.trim().indexOf("- · -") === 0) {
+        alert("Cek kode pesanan terlebih dahulu sebelum melihat nota.");
         return;
     }
 
@@ -213,7 +213,6 @@ function lihatNota() {
     );
 }
 
-// 4. Sinkronisasi Status Login & Auto-Fill Data User
 function isiOtomatisDataUser() {
     var dataUser = localStorage.getItem("wush_user");
     if (!dataUser) return;
@@ -227,7 +226,7 @@ function isiOtomatisDataUser() {
         var areaAkun = document.getElementById("areaAkunNavbar");
         if (areaAkun) {
             areaAkun.innerHTML =
-                '<a href="' + linkDashboard + '" class="btn-oren">👤 ' + (user.username || "Dashboard") + '</a>' +
+                '<a href="' + linkDashboard + '" class="btn-oren">Dashboard (' + (user.username || "Akun") + ')</a>' +
                 '<button type="button" id="btnLogoutIndex" class="btn btn-outline-danger btn-sm fw-semibold">Logout</button>';
 
             var btnLogoutIndex = document.getElementById("btnLogoutIndex");
@@ -240,23 +239,23 @@ function isiOtomatisDataUser() {
         } else {
             var tombolLoginNav = document.querySelector('.navbar a[href="login.html"]');
             if (tombolLoginNav) {
-                tombolLoginNav.textContent = "Dashboard (" + user.username + ")";
+                tombolLoginNav.textContent = "Dashboard (" + (user.username || "Akun") + ")";
                 tombolLoginNav.href = linkDashboard;
             }
         }
 
         var inputNama = document.getElementById("namaPemesan");
         var inputEmail = document.getElementById("emailPemesan");
-        if (inputNama && !inputNama.value) inputNama.value = user.username || "";
-        if (inputEmail && !inputEmail.value) inputEmail.value = user.email || "";
+        if (inputNama && !inputNama.value && user.username) inputNama.value = user.username;
+        if (inputEmail && !inputEmail.value && user.email) inputEmail.value = user.email;
     } catch (e) {
         console.error("Gagal membaca sesi user:", e);
+        localStorage.removeItem("wush_user");
     }
 }
 
 document.addEventListener("DOMContentLoaded", function () {
     isiOtomatisDataUser();
-    // Tampilkan default kategori Kiloan saat halaman pertama kali dibuka
     var tabPertama = document.querySelector(".tab-kategori.aktif");
     if (tabPertama) {
         pilihKategori("kiloan", tabPertama);
