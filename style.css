@@ -1147,3 +1147,221 @@ body.halaman-dashboard {
     border-radius: 14px;
     margin-top: 0.5rem;
 }
+
+/* ============================= */
+/* RATING DAN ULASAN */
+/* ============================= */
+
+.bagian-ulasan {
+    padding: 90px 0;
+    background: #f8faff;
+}
+
+.deskripsi-ulasan {
+    color: #777;
+    margin-top: 12px;
+}
+
+.ringkasan-rating {
+    max-width: 350px;
+    margin: 35px auto 20px;
+    padding: 25px;
+    background: white;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+.rating-rata-rata h2 {
+    font-size: 48px;
+    font-weight: 800;
+    color: #172b4d;
+    margin-bottom: 5px;
+}
+
+.bintang-rating {
+    color: #ffb400;
+    font-size: 27px;
+    letter-spacing: 4px;
+}
+
+.rating-rata-rata p {
+    color: #888;
+    font-size: 14px;
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+/* KOTAK FORM */
+
+.kotak-ulasan,
+.daftar-ulasan {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    height: 100%;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.kotak-ulasan h3,
+.daftar-ulasan h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #172b4d;
+    margin-bottom: 10px;
+}
+
+.kotak-ulasan > p {
+    color: #888;
+    margin-bottom: 25px;
+}
+
+.kotak-ulasan .kelompok-input {
+    margin-bottom: 20px;
+}
+
+.kotak-ulasan .kelompok-input label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 9px;
+    color: #263750;
+}
+
+.kotak-ulasan input,
+.kotak-ulasan textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+}
+
+.kotak-ulasan input:focus,
+.kotak-ulasan textarea:focus {
+    border-color: #f28c28;
+    box-shadow: 0 0 0 3px rgba(242, 140, 40, 0.1);
+}
+
+/* PILIH BINTANG */
+
+.pilih-bintang {
+    display: flex;
+    gap: 8px;
+}
+
+.pilih-bintang button {
+    border: none;
+    background: transparent;
+    color: #ccc;
+    font-size: 35px;
+    cursor: pointer;
+    padding: 0;
+    transition: 0.2s;
+}
+
+.pilih-bintang button.aktif {
+    color: #ffb400;
+}
+
+.pilih-bintang button:hover {
+    transform: scale(1.15);
+}
+
+.teks-rating {
+    font-size: 13px;
+    color: #888;
+    margin-top: 5px;
+}
+
+/* TOMBOL KIRIM */
+
+.tombol-ulasan {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background: #f28c28;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.tombol-ulasan:hover {
+    background: #dc7516;
+}
+
+/* DAFTAR ULASAN */
+
+#listUlasan {
+    margin-top: 25px;
+    max-height: 550px;
+    overflow-y: auto;
+}
+
+.ulasan-kosong {
+    text-align: center;
+    color: #999;
+    padding: 35px 10px;
+}
+
+.kartu-ulasan {
+    padding: 20px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.kartu-ulasan:first-child {
+    padding-top: 0;
+}
+
+.kepala-ulasan {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.nama-ulasan {
+    font-weight: 700;
+    color: #172b4d;
+    margin: 0;
+}
+
+.bintang-ulasan {
+    color: #ffb400;
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.isi-ulasan {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 12px;
+    margin-bottom: 0;
+}
+
+.tanggal-ulasan {
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .bagian-ulasan {
+        padding: 60px 0;
+    }
+
+    .kotak-ulasan,
+    .daftar-ulasan {
+        padding: 22px;
+    }
+
+    .kepala-ulasan {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
