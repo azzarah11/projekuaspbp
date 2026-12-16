@@ -4,81 +4,89 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Pegawai - Wush Laundry</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard_pegawai.css">
 </head>
-<body class="bg-dashboard-pegawai">
+<body>
 
-    <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top py-3">
-        <div class="container">
-            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html" style="color: #0f2942;">
-                <span>WUSH LAUNDRY</span>
-                <span class="badge rounded-pill text-bg-warning">Pegawai</span>
-            </a>
-
-            <div class="d-flex align-items-center gap-2">
-                <span id="infoPegawai" class="small text-muted d-none d-md-inline"></span>
-                <button type="button" id="btnResetData" class="btn btn-outline-secondary btn-sm">Reset Contoh</button>
-                <button type="button" id="btnLogoutPegawai" class="btn btn-sm text-white fw-semibold" style="background-color: #ea580c;">Keluar</button>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">Wush Laundry</div>
+            <nav class="nav-links">
+                <a href="index.html">Beranda</a>
+                <a href="index.html#layanan">Layanan</a>
+                <a href="dashboard_pegawai.html" class="aktif">Dashboard</a>
+            </nav>
+            <div class="user-box">
+                <span id="labelPegawai">pegawai@gmail.com</span>
+                <a href="login.html" class="btn-keluar" onclick="localStorage.removeItem('wush_user')">Keluar</a>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <main class="container py-4">
-
-        <!-- RINGKASAN TOTAL PENDAPATAN LUNAS -->
-        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
-            <div>
-                <h1 class="h4 fw-bold mb-1">Dashboard Operasional Pegawai</h1>
-                <p class="text-muted small mb-0">Pendapatan lunas otomatis dihitung dari pesanan berstatus <strong>Lunas</strong></p>
-            </div>
-            <div class="kartu-panel py-2 px-4">
-                <span class="small text-muted d-block">Total Pendapatan Lunas</span>
-                <strong id="totalPendapatanLunas" class="fs-5" style="color: #0f2942;">Rp 0</strong>
-            </div>
+    <main class="wadah">
+        <div class="judul-halaman">
+            <h1>Dashboard Pegawai</h1>
+            <p>Pantau pesanan masuk, update status cucian, dan lihat pendapatan lunas.</p>
         </div>
 
-        <!-- PENDAPATAN LUNAS PER LAYANAN -->
-        <section class="kartu-panel mb-4">
-            <h2 class="h5 fw-bold mb-4" style="color: #0f2942;">Pendapatan lunas per layanan</h2>
+        <!-- RINGKASAN ATAS -->
+        <section class="grid-ringkasan">
+            <div class="kotak">
+                <div id="statTotalPesanan" class="angka">0</div>
+                <div class="ket">Total pesanan</div>
+            </div>
+            <div class="kotak">
+                <div id="statDiproses" class="angka">0</div>
+                <div class="ket">Sedang diproses</div>
+            </div>
+            <div class="kotak">
+                <div id="statSiap" class="angka">0</div>
+                <div class="ket">Siap diambil</div>
+            </div>
+            <div class="kotak">
+                <div id="statPendapatan" class="angka">Rp 0</div>
+                <div class="ket">Pendapatan lunas</div>
+            </div>
+        </section>
 
-            <div class="baris-layanan">
-                <div class="fw-semibold">🧺 Cuci Kering</div>
-                <div class="trek-bar">
-                    <div id="bar-Cuci Kering" class="isi-bar"></div>
-                </div>
-                <div id="nominal-Cuci Kering" class="fw-semibold text-end">Rp 0</div>
+        <!-- PENDAPATAN PER LAYANAN -->
+        <section class="kotak bagian">
+            <h2>Pendapatan lunas per layanan</h2>
+
+            <div class="baris-grafik">
+                <span class="nama-layanan">Cuci Kering</span>
+                <div class="jalur-bar"><div id="bar-Cuci Kering" class="isi-bar"></div></div>
+                <span id="uang-Cuci Kering" class="nominal-layanan">Rp 0</span>
             </div>
 
-            <div class="baris-layanan">
-                <div class="fw-semibold">👔 Cuci Setrika</div>
-                <div class="trek-bar">
-                    <div id="bar-Cuci Setrika" class="isi-bar"></div>
-                </div>
-                <div id="nominal-Cuci Setrika" class="fw-semibold text-end">Rp 0</div>
+            <div class="baris-grafik">
+                <span class="nama-layanan">Cuci Setrika</span>
+                <div class="jalur-bar"><div id="bar-Cuci Setrika" class="isi-bar"></div></div>
+                <span id="uang-Cuci Setrika" class="nominal-layanan">Rp 0</span>
             </div>
 
-            <div class="baris-layanan">
-                <div class="fw-semibold">♨️ Setrika Saja</div>
-                <div class="trek-bar">
-                    <div id="bar-Setrika Saja" class="isi-bar"></div>
-                </div>
-                <div id="nominal-Setrika Saja" class="fw-semibold text-end">Rp 0</div>
+            <div class="baris-grafik">
+                <span class="nama-layanan">Setrika Saja</span>
+                <div class="jalur-bar"><div id="bar-Setrika Saja" class="isi-bar"></div></div>
+                <span id="uang-Setrika Saja" class="nominal-layanan">Rp 0</span>
             </div>
 
-            <div class="baris-layanan">
-                <div class="fw-semibold">⚡ Express 6 Jam</div>
-                <div class="trek-bar">
-                    <div id="bar-Express 6 Jam" class="isi-bar"></div>
-                </div>
-                <div id="nominal-Express 6 Jam" class="fw-semibold text-end">Rp 0</div>
+            <div class="baris-grafik">
+                <span class="nama-layanan">Express 6 Jam</span>
+                <div class="jalur-bar"><div id="bar-Express 6 Jam" class="isi-bar"></div></div>
+                <span id="uang-Express 6 Jam" class="nominal-layanan">Rp 0</span>
             </div>
         </section>
 
         <!-- TABEL PESANAN -->
-        <section class="kartu-panel">
-            <div class="table-responsive">
-                <table class="table tabel-pesanan align-middle mb-0">
+        <section class="kotak bagian">
+            <div class="header-tabel">
+                <h2>Daftar Pesanan</h2>
+                <button type="button" id="btnReset" class="btn-reset">Reset Data</button>
+            </div>
+
+            <div class="bungkus-tabel">
+                <table>
                     <thead>
                         <tr>
                             <th>Kode</th>
@@ -91,14 +99,14 @@
                             <th>Status</th>
                         </tr>
                     </thead>
-                    <tbody id="tbodyPesananPegawai"></tbody>
+                    <tbody id="isiTabelPesanan"></tbody>
                 </table>
             </div>
         </section>
-
     </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="dashboard-pegawai.js"></script>
+    <div id="toastPesan" class="toast-pesan"></div>
+
+    <script src="dashboard_pegawai.js"></script>
 </body>
 </html>

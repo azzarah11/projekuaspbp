@@ -1,215 +1,272 @@
-const STORAGE_KEY = "wush_pegawai_pesanan";
-const LAYANAN_LIST = ["Cuci Kering", "Cuci Setrika", "Setrika Saja", "Express 6 Jam"];
-const KURIR_LIST = ["Andi", "Bima", "Citra"];
-const STATUS_LIST = ["Menunggu", "Dijemput", "Dicuci", "Selesai"];
+var KUNCI_DATA = "wush_data_pesanan_pegawai";
+var DAFTAR_LAYANAN = ["Cuci Kering", "Cuci Setrika", "Setrika Saja", "Express 6 Jam"];
+var DAFTAR_KURIR = ["Andi", "Rudi", "Dewi"];
+var DAFTAR_JADWAL = ["08.00-10.00", "13.00-15.00", "15.00-17.00", "Atur jam antar"];
+var DAFTAR_STATUS = ["Menunggu", "Dicuci", "Siap", "Selesai"];
 
-const DATA_AWAL = [
+var DATA_DEFAULT = [
     {
         kode: "LDR-001",
         pelanggan: "Siti Aisyah",
-        detailLayanan: "Cuci Setrika, 4 kg",
-        kategoriLayanan: "Cuci Setrika",
+        detail: "Cuci Setrika, 4 kg",
+        layanan: "Cuci Setrika",
         total: 37000,
         metode: "QRIS",
         bayar: "Lunas",
         pengantaran: "Antar-jemput",
         kurir: "Andi",
-        jadwal: "Jemput: 27 Nov, 08.00-10.00",
-        subJadwal: "13.00-15.00",
+        jadwalLabel: "Jemput: 27 Nov, 08.00-10.00",
+        jadwalJam: "13.00-15.00",
         status: "Dicuci"
     },
     {
         kode: "LDR-002",
+        pelanggan: "Siti Aisyah",
+        detail: "Express 6 Jam, 2 kg",
+        layanan: "Express 6 Jam",
+        total: 29000,
+        metode: "Transfer Bank",
+        bayar: "Belum bayar",
+        pengantaran: "Antar-jemput",
+        kurir: "Rudi",
+        jadwalLabel: "Jemput: 28 Nov, 10.00-12.00",
+        jadwalJam: "15.00-17.00",
+        status: "Siap"
+    },
+    {
+        kode: "LDR-003",
         pelanggan: "Budi Santoso",
-        detailLayanan: "Cuci Kering, 3 kg",
-        kategoriLayanan: "Cuci Kering",
-        total: 18000,
+        detail: "Cuci Kering, 6 kg",
+        layanan: "Cuci Kering",
+        total: 56000,
         metode: "Tunai",
-        bayar: "Belum Lunas",
+        bayar: "Belum bayar",
         pengantaran: "Datang sendiri",
-        kurir: "Bima",
-        jadwal: "Jemput: 28 Nov, 10.00-12.00",
-        subJadwal: "15.00-17.00",
+        kurir: "",
+        jadwalLabel: "Antar: 28 Nov, 13.00-15.00",
+        jadwalJam: "Atur jam antar",
         status: "Menunggu"
     }
 ];
 
-function formatRupiah(angka) {
+function rupiah(angka) {
     return "Rp " + Number(angka || 0).toLocaleString("id-ID");
 }
 
-function ambilPesanan() {
-    const tersimpan = localStorage.getItem(STORAGE_KEY);
-    if (!tersimpan) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(DATA_AWAL));
-        return [...DATA_AWAL];
+function tampilToast(teks) {
+    var el = document.getElementById("toastPesan");
+    if (!el) return;
+    el.textContent = teks;
+    el.classList.add("tampil");
+    clearTimeout(window._timerToast);
+    window._timerToast = setTimeout(function () {
+        el.classList.remove("tampil");
+    }, 2000);
+}
+
+function ambilData() {
+    var raw = localStorage.getItem(KUNCI_DATA);
+    if (!raw) {
+        localStorage.setItem(KUNCI_DATA, JSON.stringify(DATA_DEFAULT));
+        return JSON.parse(JSON.stringify(DATA_DEFAULT));
     }
     try {
-        const parsed = JSON.parse(tersimpan);
-        return Array.isArray(parsed) ? parsed : [...DATA_AWAL];
+        return JSON.parse(raw);
     } catch (e) {
-        return [...DATA_AWAL];
+        return JSON.parse(JSON.stringify(DATA_DEFAULT));
     }
 }
 
-function simpanPesanan(data) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+function simpanData(data) {
+    localStorage.setItem(KUNCI_DATA, JSON.stringify(data));
 }
 
-function normalisasiLayanan(teks) {
-    const lower = String(teks || "").toLowerCase();
-    if (lower.includes("express")) return "Express 6 Jam";
-    if (lower.includes("setrika saja")) return "Setrika Saja";
-    if (lower.includes("cuci setrika") || lower.includes("cuci + setrika")) return "Cuci Setrika";
-    if (lower.includes("cuci kering")) return "Cuci Kering";
-    return "Cuci Setrika";
-}
+function updateRingkasanDanGrafik(data) {
+    var totalPesanan = data.length;
+    var sedangDiproses = 0;
+    var siapDiambil = 0;
+    var pendapatanLunas = 0;
 
-function hitungPendapatan(data) {
-    const rekap = {
+    var perLayanan = {
         "Cuci Kering": 0,
         "Cuci Setrika": 0,
         "Setrika Saja": 0,
         "Express 6 Jam": 0
     };
 
-    let totalSemua = 0;
+    for (var i = 0; i < data.length; i++) {
+        var item = data[i];
 
-    data.forEach((item) => {
+        if (item.status === "Menunggu" || item.status === "Dicuci") {
+            sedangDiproses++;
+        }
+        if (item.status === "Siap") {
+            siapDiambil++;
+        }
         if (item.bayar === "Lunas") {
-            const kategori = normalisasiLayanan(item.kategoriLayanan || item.detailLayanan);
-            const nilai = Number(item.total) || 0;
-            rekap[kategori] = (rekap[kategori] || 0) + nilai;
-            totalSemua += nilai;
+            var nilai = Number(item.total) || 0;
+            pendapatanLunas += nilai;
+            if (perLayanan[item.layanan] !== undefined) {
+                perLayanan[item.layanan] += nilai;
+            }
         }
-    });
+    }
 
-    const nilaiTertinggi = Math.max(...Object.values(rekap), 1);
+    document.getElementById("statTotalPesanan").textContent = totalPesanan;
+    document.getElementById("statDiproses").textContent = sedangDiproses;
+    document.getElementById("statSiap").textContent = siapDiambil;
+    document.getElementById("statPendapatan").textContent = rupiah(pendapatanLunas);
 
-    LAYANAN_LIST.forEach((namaLayanan) => {
-        const nominal = rekap[namaLayanan] || 0;
-        const elNominal = document.getElementById("nominal-" + namaLayanan);
-        const elBar = document.getElementById("bar-" + namaLayanan);
+    var maxNilai = 1;
+    for (var j = 0; j < DAFTAR_LAYANAN.length; j++) {
+        var n = perLayanan[DAFTAR_LAYANAN[j]];
+        if (n > maxNilai) maxNilai = n;
+    }
 
-        if (elNominal) {
-            elNominal.textContent = formatRupiah(nominal);
-        }
+    for (var k = 0; k < DAFTAR_LAYANAN.length; k++) {
+        var namaLay = DAFTAR_LAYANAN[k];
+        var nominal = perLayanan[namaLay];
+        var elUang = document.getElementById("uang-" + namaLay);
+        var elBar = document.getElementById("bar-" + namaLay);
+
+        if (elUang) elUang.textContent = rupiah(nominal);
         if (elBar) {
-            const persen = nominal > 0 ? Math.max(8, Math.round((nominal / nilaiTertinggi) * 100)) : 0;
-            elBar.style.width = persen + "%";
+            var lebar = nominal > 0 ? Math.max(8, Math.round((nominal / maxNilai) * 100)) : 0;
+            elBar.style.width = lebar + "%";
         }
-    });
-
-    const elTotal = document.getElementById("totalPendapatanLunas");
-    if (elTotal) {
-        elTotal.textContent = formatRupiah(totalSemua);
     }
 }
 
-function renderTabel(data) {
-    const tbody = document.getElementById("tbodyPesananPegawai");
-    if (!tbody) return;
+function buatOpsi(daftar, nilaiTerpilih, labelKosong) {
+    var html = "";
+    if (labelKosong) {
+        html += '<option value=""' + (!nilaiTerpilih ? " selected" : "") + '>' + labelKosong + "</option>";
+    }
+    for (var i = 0; i < daftar.length; i++) {
+        var opt = daftar[i];
+        var sel = opt === nilaiTerpilih ? " selected" : "";
+        html += '<option value="' + opt + '"' + sel + ">" + opt + "</option>";
+    }
+    return html;
+}
 
+function renderTabel(data) {
+    var tbody = document.getElementById("isiTabelPesanan");
     tbody.innerHTML = "";
 
-    data.forEach((item, index) => {
-        const tr = document.createElement("tr");
+    for (var i = 0; i < data.length; i++) {
+        var item = data[i];
+        var tr = document.createElement("tr");
 
-        const opsiKurir = KURIR_LIST.map(
-            (k) => `<option value="${k}" ${item.kurir === k ? "selected" : ""}>${k}</option>`
-        ).join("");
-
-        const opsiStatus = STATUS_LIST.map(
-            (s) => `<option value="${s}" ${item.status === s ? "selected" : ""}>${s}</option>`
-        ).join("");
-
-        tr.innerHTML = `
-            <td>
-                <div class="fw-bold">${item.kode}</div>
-                <button type="button" class="btn-nota-kecil mt-1" onclick="alert('Nota ${item.kode} - ${item.pelanggan} (${formatRupiah(item.total)})')">Nota</button>
-            </td>
-            <td>
-                <div class="fw-bold">${item.pelanggan}</div>
-                <div class="small text-muted">${item.detailLayanan}</div>
-            </td>
-            <td class="fw-bold">${formatRupiah(item.total)}</td>
-            <td>${item.metode}</td>
-            <td>
-                <select class="form-select form-select-sm" style="width: 120px;" onchange="ubahBayar(${index}, this.value)">
-                    <option value="Lunas" ${item.bayar === "Lunas" ? "selected" : ""}>Lunas</option>
-                    <option value="Belum Lunas" ${item.bayar === "Belum Lunas" ? "selected" : ""}>Belum Lunas</option>
-                </select>
-            </td>
-            <td>
-                <div class="small text-muted mb-1">${item.pengantaran}</div>
-                <select class="form-select form-select-sm" style="width: 110px;" onchange="ubahKurir(${index}, this.value)">
-                    ${opsiKurir}
-                </select>
-            </td>
-            <td>
-                <div class="small text-muted mb-1">${item.jadwal}</div>
-                <input type="text" class="form-control form-control-sm" style="width: 130px;" value="${item.subJadwal || ""}" onchange="ubahSubJadwal(${index}, this.value)">
-            </td>
-            <td>
-                <select class="form-select form-select-sm" style="width: 115px;" onchange="ubahStatus(${index}, this.value)">
-                    ${opsiStatus}
-                </select>
-            </td>
-        `;
+        tr.innerHTML =
+            "<td>" +
+                "<strong>" + item.kode + "</strong><br>" +
+                '<button type="button" class="btn-nota" onclick="lihatNota(' + i + ')">Nota</button>' +
+            "</td>" +
+            "<td>" +
+                "<strong>" + item.pelanggan + "</strong>" +
+                '<div class="sub-teks">' + item.detail + "</div>" +
+            "</td>" +
+            "<td><strong>" + rupiah(item.total) + "</strong></td>" +
+            "<td>" + item.metode + "</td>" +
+            "<td>" +
+                '<select onchange="gantiBayar(' + i + ', this.value)">' +
+                    '<option value="Lunas"' + (item.bayar === "Lunas" ? " selected" : "") + ">Lunas</option>" +
+                    '<option value="Belum bayar"' + (item.bayar === "Belum bayar" ? " selected" : "") + ">Belum bayar</option>" +
+                "</select>" +
+            "</td>" +
+            "<td>" +
+                '<div class="sub-teks">' + item.pengantaran + "</div>" +
+                '<select onchange="gantiKurir(' + i + ', this.value)">' +
+                    buatOpsi(DAFTAR_KURIR, item.kurir, "Pilih kurir") +
+                "</select>" +
+            "</td>" +
+            "<td>" +
+                '<div class="sub-teks">' + item.jadwalLabel + "</div>" +
+                '<select onchange="gantiJadwal(' + i + ', this.value)">' +
+                    buatOpsi(DAFTAR_JADWAL, item.jadwalJam, "") +
+                "</select>" +
+            "</td>" +
+            "<td>" +
+                '<select onchange="gantiStatus(' + i + ', this.value)">' +
+                    buatOpsi(DAFTAR_STATUS, item.status, "") +
+                "</select>" +
+            "</td>";
 
         tbody.appendChild(tr);
-    });
+    }
 
-    hitungPendapatan(data);
+    updateRingkasanDanGrafik(data);
 }
 
-function ubahBayar(index, nilaiBaru) {
-    const data = ambilPesanan();
-    if (!data[index]) return;
-    data[index].bayar = nilaiBaru;
-    simpanPesanan(data);
-    hitungPendapatan(data);
+function lihatNota(idx) {
+    var data = ambilData();
+    var item = data[idx];
+    if (!item) return;
+    alert(
+        "NOTA WUSH LAUNDRY\n" +
+        "Kode: " + item.kode + "\n" +
+        "Pelanggan: " + item.pelanggan + "\n" +
+        "Layanan: " + item.detail + "\n" +
+        "Total: " + rupiah(item.total) + " (" + item.bayar + ")\n" +
+        "Status: " + item.status
+    );
 }
 
-function ubahKurir(index, nilaiBaru) {
-    const data = ambilPesanan();
-    if (!data[index]) return;
-    data[index].kurir = nilaiBaru;
-    simpanPesanan(data);
+function gantiBayar(idx, nilai) {
+    var data = ambilData();
+    if (!data[idx]) return;
+    data[idx].bayar = nilai;
+    simpanData(data);
+    updateRingkasanDanGrafik(data);
+    tampilToast(data[idx].kode + " ditandai " + nilai.toLowerCase());
 }
 
-function ubahSubJadwal(index, nilaiBaru) {
-    const data = ambilPesanan();
-    if (!data[index]) return;
-    data[index].subJadwal = nilaiBaru;
-    simpanPesanan(data);
+function gantiKurir(idx, nilai) {
+    var data = ambilData();
+    if (!data[idx]) return;
+    data[idx].kurir = nilai;
+    simpanData(data);
+    if (nilai) {
+        tampilToast("Kurir " + nilai + " ditugaskan ke " + data[idx].kode);
+    }
 }
 
-function ubahStatus(index, nilaiBaru) {
-    const data = ambilPesanan();
-    if (!data[index]) return;
-    data[index].status = nilaiBaru;
-    simpanPesanan(data);
+function gantiJadwal(idx, nilai) {
+    var data = ambilData();
+    if (!data[idx]) return;
+    data[idx].jadwalJam = nilai;
+    simpanData(data);
+    tampilToast("Jadwal " + data[idx].kode + " diubah ke " + nilai);
+}
+
+function gantiStatus(idx, nilai) {
+    var data = ambilData();
+    if (!data[idx]) return;
+    data[idx].status = nilai;
+    simpanData(data);
+    updateRingkasanDanGrafik(data);
+    tampilToast("Status " + data[idx].kode + " menjadi " + nilai);
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-    const infoPegawai = document.getElementById("infoPegawai");
     try {
-        const user = JSON.parse(localStorage.getItem("wush_user") || "{}");
-        if (infoPegawai && (user.username || user.email)) {
-            infoPegawai.textContent = "Pegawai: " + (user.username || user.email);
+        var user = JSON.parse(localStorage.getItem("wush_user") || "{}");
+        var label = document.getElementById("labelPegawai");
+        if (label && user.email) {
+            label.textContent = user.email;
         }
     } catch (e) {}
 
-    renderTabel(ambilPesanan());
+    renderTabel(ambilData());
 
-    document.getElementById("btnResetData").addEventListener("click", function () {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(DATA_AWAL));
-        renderTabel([...DATA_AWAL]);
-    });
-
-    document.getElementById("btnLogoutPegawai").addEventListener("click", function () {
-        localStorage.removeItem("wush_user");
-        window.location.href = "login.html";
-    });
+    var btnReset = document.getElementById("btnReset");
+    if (btnReset) {
+        btnReset.addEventListener("click", function () {
+            var salinan = JSON.parse(JSON.stringify(DATA_DEFAULT));
+            simpanData(salinan);
+            renderTabel(salinan);
+            tampilToast("Data contoh direset");
+        });
+    }
 });
