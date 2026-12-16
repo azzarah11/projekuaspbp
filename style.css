@@ -26,7 +26,7 @@ body {
 /* Navbar */
 .navbar {
     background-color: #ffffff;
-    padding: 1rem 0;
+    padding: 0.75rem 0;
     border-bottom: 1px solid #eeeeee;
 }
 
@@ -36,6 +36,7 @@ body {
     letter-spacing: 2px;
     color: #0b2545;
     line-height: 1.1;
+    padding: 0;
 }
 
 .navbar-brand small {
@@ -43,6 +44,34 @@ body {
     font-size: 0.65rem;
     letter-spacing: 3px;
     color: #627d98;
+}
+
+/* Logo Gambar di Navbar (Pelanggan & Pegawai) */
+/* Logo Gambar di Navbar (Utama, Pegawai, & Customer) */
+.navbar-brand img,
+.halaman-pegawai .brand-pegawai img,
+.brand-wush img {
+    height: 60px;
+    max-height: 60px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+}
+
+.navbar-brand:hover img,
+.halaman-pegawai .brand-pegawai:hover img,
+.brand-wush:hover img {
+    transform: scale(1.03);
+}
+
+@media (max-width: 576px) {
+    .navbar-brand img,
+    .halaman-pegawai .brand-pegawai img,
+    .brand-wush img {
+        height: 44px;
+        max-height: 44px;
+    }
 }
 
 .nav-link {
@@ -1399,7 +1428,7 @@ body.halaman-pegawai * {
 .halaman-pegawai .topbar-inner {
     max-width: 1140px;
     margin: 0 auto;
-    padding: 1rem 20px;
+    padding: 0.85rem 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1414,7 +1443,8 @@ body.halaman-pegawai * {
     color: #0b2545;
     line-height: 1.1;
     text-decoration: none;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
 }
 
 .halaman-pegawai .brand-pegawai small {
