@@ -324,7 +324,7 @@ async function cekStatusCucian() {
     var inputKode = document.getElementById("inputKode");
     var kode = inputKode ? inputKode.value.trim().toUpperCase() : "";
     if (!kode) {
-        alert("Masukkan kode pesanan terlebih dahulu (contoh: LDR-1234).");
+        alert("Masukkan kode pesanan terlebih dahulu (contoh: LDR-001).");
         return;
     }
 
@@ -334,25 +334,31 @@ async function cekStatusCucian() {
 
         if (res.ok && hasil.pesanan) {
             var p = hasil.pesanan;
-            var statusCucian = p.status_cucian || "Menunggu";
+            var statusCucian = p.status_cucian || p.status || "Menunggu";
             var berat = p.berat_kg || 1;
-            var total = p.total_harga || 0;
+            var total = p.total_harga || p.total || 0;
+            var statusBayar = p.status_bayar || p.bayar || "Belum bayar";
 
-            document.getElementById("hasilKode").textContent = p.kode_pesanan;
+            document.getElementById("hasilKode").textContent = p.kode_pesanan || kode;
             document.getElementById("hasilRingkasan").textContent =
-                p.nama + " · " + p.layanan + " · " + berat + " kg/pcs · " + formatRupiah(total);
+                (p.nama || p.pelanggan || "-") + " · " +
+                (p.layanan || "-") + " · " +
+                berat + " kg/pcs · " + formatRupiah(total);
+
             document.getElementById("hasilBayar").textContent =
-                (p.pembayaran || "-") + (p.status_bayar ? " (" + p.status_bayar + ")" : "");
+                (p.pembayaran || p.metode || "-") + " (" + statusBayar + ")";
+
             document.getElementById("hasilJemput").textContent = p.tanggal_jemput
                 ? String(p.tanggal_jemput).split("T")[0] + " (" + (p.jam_jemput || "-") + ")"
                 : (p.pengantaran || "-");
+
             document.getElementById("hasilAntar").textContent = p.pengantaran || "-";
             document.getElementById("hasilKurir").textContent = p.kurir || "Belum ditugaskan";
             document.getElementById("hasilKondisi").textContent = statusCucian;
 
             var elTahap = document.getElementById("hasilTahap");
             if (elTahap) {
-                elTahap.textContent = "Status cucian: " + statusCucian;
+                elTahap.textContent = "🛵 Status cucian: " + statusCucian;
             }
         } else {
             alert(hasil.pesan || "Kode pesanan tidak ditemukan.");

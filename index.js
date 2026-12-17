@@ -334,10 +334,10 @@ app.get('/api/wush/pesanan', async (req, res) => {
     }
 });
 
-// Update bayar / kurir / jadwal / status cucian dari dashboard pegawai
-app.patch('/api/wush/pesanan/:kode', async (req, res) => {
+// Fungsi bersama untuk update bayar / kurir / jadwal / status cucian (mendukung PUT & PATCH)
+async function handleUpdatePesanan(req, res) {
     const kodeBersih = (req.params.kode || '').trim().toUpperCase();
-    const { status_bayar, kurir, jam_jemput, status_cucian } = req.body;
+    const { status_bayar, bayar, kurir, jam_jemput, status_cucian } = req.body;
 
     try {
         const [cek] = await db.query('SELECT * FROM pesanan WHERE kode_pesanan = ?', [kodeBersih]);
@@ -346,7 +346,8 @@ app.patch('/api/wush/pesanan/:kode', async (req, res) => {
         }
 
         const lama = cek[0];
-        const bayarBaru = status_bayar !== undefined ? status_bayar : lama.status_bayar;
+        const nilaiBayarInput = status_bayar !== undefined ? status_bayar : bayar;
+        const bayarBaru = nilaiBayarInput !== undefined ? nilaiBayarInput : lama.status_bayar;
         const kurirBaru = kurir !== undefined ? kurir : lama.kurir;
         const jadwalBaru = jam_jemput !== undefined ? jam_jemput : lama.jam_jemput;
         const statusBaru = status_cucian !== undefined ? status_cucian : lama.status_cucian;
@@ -374,7 +375,10 @@ app.patch('/api/wush/pesanan/:kode', async (req, res) => {
             pesan: 'Error Asli: ' + (err.sqlMessage || err.message || err.code)
         });
     }
-});
+}
+
+app.patch('/api/wush/pesanan/:kode', handleUpdatePesanan);
+app.put('/api/wush/pesanan/:kode', handleUpdatePesanan);
 
 // Tandai pembayaran lunas saat pelanggan klik kirim bukti bayar via WA
 app.post('/api/wush/pesanan/:kode/konfirmasi-wa', async (req, res) => {

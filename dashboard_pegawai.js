@@ -1,53 +1,9 @@
-var KUNCI_DATA = "wush_data_pesanan_pegawai";
 var DAFTAR_LAYANAN = ["Cuci Kering", "Cuci Setrika", "Setrika Saja", "Express 6 Jam"];
 var DAFTAR_KURIR = ["Andi", "Rudi", "Dewi"];
-var DAFTAR_JADWAL = ["08.00-10.00", "13.00-15.00", "15.00-17.00", "Atur jam antar"];
+var DAFTAR_JADWAL = ["08.00-10.00", "10.00-12.00", "13.00-15.00", "15.00-17.00", "Atur jam antar"];
 var DAFTAR_STATUS = ["Menunggu", "Dicuci", "Siap", "Selesai"];
 
-var DATA_DEFAULT = [
-    {
-        kode: "LDR-001",
-        pelanggan: "Siti Aisyah",
-        detail: "Cuci Setrika, 4 kg",
-        layanan: "Cuci Setrika",
-        total: 37000,
-        metode: "QRIS",
-        bayar: "Lunas",
-        pengantaran: "Antar-jemput",
-        kurir: "Andi",
-        jadwalLabel: "Jemput: 27 Nov, 08.00-10.00",
-        jadwalJam: "13.00-15.00",
-        status: "Dicuci"
-    },
-    {
-        kode: "LDR-002",
-        pelanggan: "Siti Aisyah",
-        detail: "Express 6 Jam, 2 kg",
-        layanan: "Express 6 Jam",
-        total: 29000,
-        metode: "Transfer Bank",
-        bayar: "Belum bayar",
-        pengantaran: "Antar-jemput",
-        kurir: "Rudi",
-        jadwalLabel: "Jemput: 28 Nov, 10.00-12.00",
-        jadwalJam: "15.00-17.00",
-        status: "Siap"
-    },
-    {
-        kode: "LDR-003",
-        pelanggan: "Budi Santoso",
-        detail: "Cuci Kering, 6 kg",
-        layanan: "Cuci Kering",
-        total: 56000,
-        metode: "Tunai",
-        bayar: "Belum bayar",
-        pengantaran: "Datang sendiri",
-        kurir: "",
-        jadwalLabel: "Antar: 28 Nov, 13.00-15.00",
-        jadwalJam: "Atur jam antar",
-        status: "Menunggu"
-    }
-];
+var DATA_PESANAN = [];
 
 function rupiah(angka) {
     return "Rp " + Number(angka || 0).toLocaleString("id-ID");
@@ -64,21 +20,59 @@ function tampilToast(teks) {
     }, 2000);
 }
 
-function ambilData() {
-    var raw = localStorage.getItem(KUNCI_DATA);
-    if (!raw) {
-        localStorage.setItem(KUNCI_DATA, JSON.stringify(DATA_DEFAULT));
-        return JSON.parse(JSON.stringify(DATA_DEFAULT));
-    }
+// Menyamakan nama kolom dari database MySQL agar rapi di tabel
+function normalisasiPesanan(row) {
+    var tgl = row.tanggal_jemput ? String(row.tanggal_jemput).split("T")[0] : "-";
+    return {
+        kode: row.kode_pesanan || row.kode || "-",
+        pelanggan: row.nama || row.pelanggan || "-",
+        detail: row.layanan || row.detail || "-",
+        layanan: (row.layanan || "").split(" (")[0].replace("+", "").replace(/\s+/g, " ").trim(),
+        total: Number(row.total_harga || row.total || 0),
+        metode: row.pembayaran || row.metode || "Tunai",
+        bayar: row.status_bayar || row.bayar || "Belum bayar",
+        pengantaran: row.pengantaran || "Datang sendiri",
+        kurir: row.kurir || "",
+        jadwalLabel: tgl + ", " + (row.jam_jemput || "-"),
+        jadwalJam: row.jam_jemput || "Atur jam antar",
+        status: row.status_cucian || row.status || "Menunggu"
+    };
+}
+
+async function ambilData() {
     try {
-        return JSON.parse(raw);
+        var res = await fetch("/api/wush/pesanan");
+        var hasil = await res.json();
+        if (res.ok && Array.isArray(hasil.pesanan)) {
+            DATA_PESANAN = hasil.pesanan.map(normalisasiPesanan);
+            return DATA_PESANAN;
+        }
+        return [];
     } catch (e) {
-        return JSON.parse(JSON.stringify(DATA_DEFAULT));
+        console.error("Gagal mengambil pesanan dari database:", e);
+        tampilToast("Gagal memuat pesanan dari server");
+        return [];
     }
 }
 
-function simpanData(data) {
-    localStorage.setItem(KUNCI_DATA, JSON.stringify(data));
+async function simpanPerubahan(kode, payload, pesanSukses) {
+    try {
+        var res = await fetch("/api/wush/pesanan/" + encodeURIComponent(kode), {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+            tampilToast("Gagal menyimpan perubahan");
+            return false;
+        }
+        tampilToast(pesanSukses);
+        return true;
+    } catch (e) {
+        console.error(e);
+        tampilToast("Gagal terhubung ke server");
+        return false;
+    }
 }
 
 function updateRingkasanDanGrafik(data) {
@@ -154,6 +148,12 @@ function renderTabel(data) {
     var tbody = document.getElementById("isiTabelPesanan");
     tbody.innerHTML = "";
 
+    if (data.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#64748b;padding:24px;">Belum ada pesanan di database.</td></tr>';
+        updateRingkasanDanGrafik(data);
+        return;
+    }
+
     for (var i = 0; i < data.length; i++) {
         var item = data[i];
         var tr = document.createElement("tr");
@@ -200,8 +200,7 @@ function renderTabel(data) {
 }
 
 function lihatNota(idx) {
-    var data = ambilData();
-    var item = data[idx];
+    var item = DATA_PESANAN[idx];
     if (!item) return;
     alert(
         "NOTA WUSH LAUNDRY\n" +
@@ -213,40 +212,34 @@ function lihatNota(idx) {
     );
 }
 
-function gantiBayar(idx, nilai) {
-    var data = ambilData();
-    if (!data[idx]) return;
-    data[idx].bayar = nilai;
-    simpanData(data);
-    updateRingkasanDanGrafik(data);
-    tampilToast(data[idx].kode + " ditandai " + nilai.toLowerCase());
+async function gantiBayar(idx, nilai) {
+    var item = DATA_PESANAN[idx];
+    if (!item) return;
+    item.bayar = nilai;
+    updateRingkasanDanGrafik(DATA_PESANAN);
+    await simpanPerubahan(item.kode, { bayar: nilai }, item.kode + " ditandai " + nilai.toLowerCase());
 }
 
-function gantiKurir(idx, nilai) {
-    var data = ambilData();
-    if (!data[idx]) return;
-    data[idx].kurir = nilai;
-    simpanData(data);
-    if (nilai) {
-        tampilToast("Kurir " + nilai + " ditugaskan ke " + data[idx].kode);
-    }
+async function gantiKurir(idx, nilai) {
+    var item = DATA_PESANAN[idx];
+    if (!item) return;
+    item.kurir = nilai;
+    await simpanPerubahan(item.kode, { kurir: nilai }, "Kurir " + (nilai || "-") + " ditugaskan ke " + item.kode);
 }
 
-function gantiJadwal(idx, nilai) {
-    var data = ambilData();
-    if (!data[idx]) return;
-    data[idx].jadwalJam = nilai;
-    simpanData(data);
-    tampilToast("Jadwal " + data[idx].kode + " diubah ke " + nilai);
+async function gantiJadwal(idx, nilai) {
+    var item = DATA_PESANAN[idx];
+    if (!item) return;
+    item.jadwalJam = nilai;
+    await simpanPerubahan(item.kode, { jam_jemput: nilai }, "Jadwal " + item.kode + " diubah ke " + nilai);
 }
 
-function gantiStatus(idx, nilai) {
-    var data = ambilData();
-    if (!data[idx]) return;
-    data[idx].status = nilai;
-    simpanData(data);
-    updateRingkasanDanGrafik(data);
-    tampilToast("Status " + data[idx].kode + " menjadi " + nilai);
+async function gantiStatus(idx, nilai) {
+    var item = DATA_PESANAN[idx];
+    if (!item) return;
+    item.status = nilai;
+    updateRingkasanDanGrafik(DATA_PESANAN);
+    await simpanPerubahan(item.kode, { status_cucian: nilai }, "Status " + item.kode + " menjadi " + nilai);
 }
 
 async function renderUlasanPegawai() {
@@ -322,7 +315,7 @@ async function renderUlasanPegawai() {
     }
 }
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", async function () {
     try {
         var user = JSON.parse(localStorage.getItem("wush_user") || "{}");
         var label = document.getElementById("labelPegawai");
@@ -331,16 +324,17 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     } catch (e) {}
 
-    renderTabel(ambilData());
+    var dataAwal = await ambilData();
+    renderTabel(dataAwal);
     renderUlasanPegawai();
 
     var btnReset = document.getElementById("btnReset");
     if (btnReset) {
-        btnReset.addEventListener("click", function () {
-            var salinan = JSON.parse(JSON.stringify(DATA_DEFAULT));
-            simpanData(salinan);
-            renderTabel(salinan);
-            tampilToast("Data contoh direset");
+        btnReset.textContent = "Muat Ulang Data";
+        btnReset.addEventListener("click", async function () {
+            var dataBaru = await ambilData();
+            renderTabel(dataBaru);
+            tampilToast("Data diperbarui dari database");
         });
     }
 });
