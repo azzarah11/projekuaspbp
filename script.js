@@ -226,8 +226,8 @@ function tampilkanInstruksiBayar(metode, kodePesanan, totalHarga, detailPesanan)
     }
 
     if (btnWa) {
-        var noWaAdmin = "6281511121314";
-        var pesanWa = "Halo Wush Laundry, saya ingin mengirim bukti pembayaran (" + metode + ") untuk kode pesanan " + kodePesanan + " dengan total " + teksTotal + ".";
+        var noWaAdmin = "6288235890515";
+        var pesanWa = "Halo Wush Laundry, saya ingin mengirim bukti pembayaran (" + metode + ") untuk kode pesanan " + kodePesanan;
         btnWa.href = "https://wa.me/" + noWaAdmin + "?text=" + encodeURIComponent(pesanWa);
         pasangAksiTombolWa(kodePesanan);
     }
@@ -435,10 +435,7 @@ function isiOtomatisDataUser() {
     }
 }
 
-/* ============================= */
-/* FITUR RATING DAN ULASAN       */
-/* ============================= */
-
+//rating dan ulasan
 let ratingTerpilih = 0;
 
 const tombolBintang = document.querySelectorAll("#pilihBintang button");
