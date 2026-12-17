@@ -1193,8 +1193,8 @@ body {
 
 /* Warna & Latar Utama Wush Laundry */
 body.halaman-dashboard {
-    background-color: #fcf7ef;
-    color: #15324b;
+    background: linear-gradient(135deg, #fff7ed 0%, #f8fafc 50%, #eff6ff 100%);
+    color: #0b2545;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     min-height: 100vh;
 }

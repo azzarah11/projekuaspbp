@@ -7,9 +7,9 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-light">
+<body class="halaman-dashboard">
 
-    <nav class="navbar navbar-expand-lg bg-white border-bottom py-3">
+    <nav class="navbar navbar-expand-lg navbar-wush">
         <div class="container">
             <a class="brand-wush d-flex align-items-center" href="index.html">
                 <img src="wushlaundry.png" alt="Wush Laundry Logo">
@@ -17,7 +17,7 @@
 
             <div class="d-flex align-items-center gap-3">
                 <span class="text-muted small" id="sapaanUser">Halo, Pelanggan</span>
-                <button type="button" id="btnLogoutAtas" class="btn btn-outline-danger btn-sm px-3">
+                <button type="button" id="btnLogoutAtas" class="btn btn-wush-hapus btn-sm px-3 py-1">
                     Logout
                 </button>
             </div>
@@ -27,32 +27,32 @@
     <div class="container py-5">
         <div class="row justify-content-center">
             <div class="col-md-7 col-lg-5">
-                <div class="card border-0 shadow-sm p-4" style="border-radius: 16px;">
+                <div class="kartu-dashboard">
                     <div>
-                        <span class="badge bg-warning text-dark fw-bold mb-2 px-2 py-1" style="font-size: 0.7rem;">
+                        <span class="badge-wush mb-2">
                             DASHBOARD PELANGGAN
                         </span>
                     </div>
 
-                    <h2 class="fw-bold mb-1" id="namaUserTampil" style="color: #0f2942;">Selamat datang!</h2>
+                    <h2 class="judul-dashboard mb-1" id="namaUserTampil">Selamat datang!</h2>
                     <p class="text-muted small mb-3" id="emailUserTampil">-</p>
 
                     <div id="pesanNotif" role="alert"></div>
 
                     <div class="d-grid gap-2">
-                        <a href="index.html#form-pesan" class="btn btn-primary py-2 fw-semibold">
+                        <a href="index.html#form-pesan" class="btn btn-wush-oren text-center text-decoration-none">
                             Buat Pesanan Laundry Baru
                         </a>
 
-                        <a href="index.html#lacak-cucian" class="btn btn-outline-primary py-2 fw-semibold">
+                        <a href="index.html#lacak-cucian" class="btn btn-wush-biru text-center text-decoration-none">
                             Lacak Status Cucian
                         </a>
 
-                        <button type="button" id="btnToggleGanti" class="btn btn-outline-secondary py-2 fw-semibold">
+                        <button type="button" id="btnToggleGanti" class="btn btn-wush-outline">
                             Ganti Password
                         </button>
 
-                        <form id="formGantiPassword" class="d-none border rounded-3 p-3 bg-light mt-1">
+                        <form id="formGantiPassword" class="d-none kotak-ganti-password mt-1">
                             <div class="mb-2">
                                 <label for="passwordLama" class="form-label small fw-semibold mb-1">Password Lama</label>
                                 <input type="password" id="passwordLama" class="form-control form-control-sm" required>
@@ -61,16 +61,16 @@
                                 <label for="passwordBaru" class="form-label small fw-semibold mb-1">Password Baru</label>
                                 <input type="password" id="passwordBaru" class="form-control form-control-sm" required>
                             </div>
-                            <button type="submit" class="btn btn-primary btn-sm w-100 fw-semibold">
+                            <button type="submit" class="btn btn-wush-oren btn-sm w-100">
                                 Simpan Password Baru
                             </button>
                         </form>
 
-                        <button type="button" id="btnDeleteAkun" class="btn btn-outline-danger py-2 fw-semibold">
+                        <button type="button" id="btnDeleteAkun" class="btn btn-wush-hapus">
                             Delete Akun
                         </button>
 
-                        <button type="button" id="btnLogoutBawah" class="btn btn-dark py-2 fw-semibold">
+                        <button type="button" id="btnLogoutBawah" class="btn btn-wush-outline">
                             Logout
                         </button>
                     </div>
