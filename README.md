@@ -24,7 +24,19 @@ Cara Menjalankan Website :
    ```bash
    npm start
 
-
+[Halaman Login / Register]
+<img width="926" height="445" alt="image" src="https://github.com/user-attachments/assets/db47332a-5f3e-4869-987f-319acd7faf81" />
+[Halaman Dashboard]
+<img width="938" height="436" alt="image" src="https://github.com/user-attachments/assets/8a5dd9ee-8c7a-4a29-9545-655c7f87d821" />
+[Halaman Katalog] 
+<img width="941" height="383" alt="image" src="https://github.com/user-attachments/assets/df9db970-ede7-49c4-a1a5-4c375e93a94c" />
+[Halaman Pemesanan] 
+<img width="938" height="381" alt="image" src="https://github.com/user-attachments/assets/3e8e1874-918f-4e04-af7d-9138b5a399aa" />
+[Halaman Lacak Pesanan]
+<img width="934" height="377" alt="image" src="https://github.com/user-attachments/assets/00e0d61f-b8f4-40ed-b27c-41295705ef5e" />
+[Halaman Dashboard Pelanggan]
+<img width="931" height="428" alt="image" src="https://github.com/user-attachments/assets/0acbbab2-7d57-4a0a-9ffd-07dcebfd40f1" />
+[Halaman Dashboard Pegawai]
+<img width="930" height="372" alt="image" src="https://github.com/user-attachments/assets/d28dd3ae-0694-4ae6-b221-be0613dc13e6" />
 [Halaman Rating dan Ulasan]
-
-
+<img width="928" height="374" alt="image" src="https://github.com/user-attachments/assets/b749533c-c2c1-4dcc-8d04-7a2e9a24277c" />
