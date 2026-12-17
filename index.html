@@ -135,10 +135,6 @@
     <section id="katalog-harga" class="bagian-katalog">
         <div class="container">
 
-            <div class="kotak-cari">
-                <input type="search" id="inputCari" onkeyup="cariLayanan()" placeholder="Cari Disini...">
-            </div>
-
             <div class="grid-kategori">
                 <button type="button" class="tab-kategori aktif" onclick="pilihKategori('kiloan', this)">
                     <strong>🧺 Kiloan</strong>
@@ -565,7 +561,7 @@
                     </button>
                 </div>
 
-                <div class="col-lg-7">
+                <div class="col-lg-7" id="kartuHasilLacak" style="display: none;">
                     <div class="kotak-hasil-lacak">
                         <h3 id="hasilKode" class="kode-tampil">LDR-001</h3>
                         <p id="hasilRingkasan" class="teks-abu">

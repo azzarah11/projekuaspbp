@@ -322,8 +322,10 @@ async function kirimPesanan(event) {
 
 async function cekStatusCucian() {
     var inputKode = document.getElementById("inputKode");
+    var kartuHasil = document.getElementById("kartuHasilLacak");
     var kode = inputKode ? inputKode.value.trim().toUpperCase() : "";
     if (!kode) {
+        if (kartuHasil) kartuHasil.style.display = "none";
         alert("Masukkan kode pesanan terlebih dahulu (contoh: LDR-001).");
         return;
     }
@@ -333,6 +335,8 @@ async function cekStatusCucian() {
         var hasil = await res.json();
 
         if (res.ok && hasil.pesanan) {
+            if (kartuHasil) kartuHasil.style.display = "block";
+
             var p = hasil.pesanan;
             var statusCucian = p.status_cucian || p.status || "Menunggu";
             var berat = p.berat_kg || 1;
@@ -361,10 +365,12 @@ async function cekStatusCucian() {
                 elTahap.textContent = "🛵 Status cucian: " + statusCucian;
             }
         } else {
+            if (kartuHasil) kartuHasil.style.display = "none";
             alert(hasil.pesan || "Kode pesanan tidak ditemukan.");
         }
     } catch (err) {
         console.error(err);
+        if (kartuHasil) kartuHasil.style.display = "none";
         alert("Gagal mengambil data pelacakan dari server.");
     }
 }
