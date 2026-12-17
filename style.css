@@ -275,15 +275,15 @@ body {
 }
 
 .ikon-layanan {
-    width: 60px;
-    height: 60px;
-    background-color: rgba(255, 255, 255, 0.18);
-    border-radius: 12px;
+    width: 72px;
+    height: 72px;
+    background-color: rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
     margin-bottom: 20px;
-    padding: 8px;
+    padding: 2px;
     overflow: hidden;
 }
 
@@ -292,6 +292,7 @@ body {
     height: 100%;
     object-fit: contain;
     display: block;
+    transform: scale(1.45);
 }
 
 .kartu-layanan h3 {
@@ -549,13 +550,19 @@ body {
 .aksi-kartu {
     display: flex;
     gap: 8px;
+    align-items: center;
 }
 
 .btn-keranjang {
     background-color: #ffffff;
     border: 1px solid #e2cad4;
-    border-radius: 10px;
-    padding: 8px 13px;
+    border-radius: 9px;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .btn-pickup {
@@ -1014,6 +1021,7 @@ body {
 .bagian-lacak {
     padding: 80px 0 112px 0;
     background: linear-gradient(155deg, #f3d6e2 0%, #faeef3 55%, #f0c8d9 100%);
+    text-align: center;
 }
 
 .judul-lacak {
@@ -1021,13 +1029,15 @@ body {
     font-weight: bold;
     color: #5f1e34;
     margin-bottom: 12px;
+    text-align: center;
 }
 
 .ket-lacak {
     font-size: 0.95rem;
     color: #684853;
     max-width: 45ch;
-    margin-bottom: 24px;
+    margin: 0 auto 24px;
+    text-align: center;
 }
 
 .tombol-lacak {
