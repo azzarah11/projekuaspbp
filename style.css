@@ -464,8 +464,8 @@ body {
 }
 
 .kotak-ikon-mesin {
-    width: 78px;
-    height: 78px;
+    width: 74px;
+    height: 74px;
     flex-shrink: 0;
     background-color: #f4dbe5;
     border: 1px solid #e2cad4;
@@ -473,7 +473,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 2rem;
+    font-size: 1.85rem;
     padding: 6px;
     overflow: hidden;
 }
@@ -481,6 +481,8 @@ body {
 .kotak-ikon-mesin img {
     width: 100%;
     height: 100%;
+    max-width: 62px;
+    max-height: 62px;
     object-fit: contain;
     display: block;
 }
@@ -1235,8 +1237,12 @@ body {
         grid-template-columns: 1fr;
     }
     .kotak-ikon-mesin {
-        width: 66px;
-        height: 66px;
+        width: 64px;
+        height: 64px;
+    }
+    .kotak-ikon-mesin img {
+        max-width: 52px;
+        max-height: 52px;
     }
 }
 
