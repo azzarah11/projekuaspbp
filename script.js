@@ -165,6 +165,24 @@ function salinNorek() {
     alert("Nomor rekening " + norek + " berhasil disalin.");
 }
 
+function simpanKodeLacak() {
+    var elKodeBaru = document.getElementById("teksKodeBaru");
+    if (elKodeBaru && elKodeBaru.textContent.trim()) {
+        sessionStorage.setItem("wush_kode_lacak", elKodeBaru.textContent.trim());
+    }
+}
+
+function bukaHalamanLacak() {
+    var inputKode = document.getElementById("inputKode");
+    var kode = inputKode ? inputKode.value.trim().toUpperCase() : "";
+    if (!kode) {
+        alert("Masukkan kode pesanan terlebih dahulu (contoh: LDR-001).");
+        return;
+    }
+    sessionStorage.setItem("wush_kode_lacak", kode);
+    window.location.href = "lacak_pemesanan.html?kode=" + encodeURIComponent(kode);
+}
+
 function pasangAksiTombolWa(kodePesanan) {
     var btnWa = document.getElementById("btnWaBuktiBayar");
     if (!btnWa) return;
@@ -180,7 +198,7 @@ function pasangAksiTombolWa(kodePesanan) {
             .then(function () {
                 var inputLacak = document.getElementById("inputKode");
                 if (inputLacak && inputLacak.value.trim().toUpperCase() === kode) {
-                    cekStatusCucian();
+                    cekStatusCucian(kode);
                 }
             })
             .catch(function (err) {
@@ -238,11 +256,12 @@ function isiLacakOtomatis() {
     var elInputKode = document.getElementById("inputKode");
     if (elKodeBaru && elInputKode) {
         elInputKode.value = elKodeBaru.textContent.trim();
-        cekStatusCucian();
+        cekStatusCucian(elKodeBaru.textContent.trim());
     }
 }
 
 function pesanItem(namaLayanan) {
+    sessionStorage.setItem("wush_layanan_terpilih", namaLayanan);
     var inputLayanan = document.getElementById("pilihLayanan");
     if (inputLayanan) {
         inputLayanan.value = namaLayanan;
@@ -303,7 +322,7 @@ async function kirimPesanan(event) {
                 var inputKode = document.getElementById("inputKode");
                 if (inputKode) {
                     inputKode.value = hasil.kode_pesanan;
-                    cekStatusCucian();
+                    cekStatusCucian(hasil.kode_pesanan);
                 }
             }
 
@@ -320,14 +339,25 @@ async function kirimPesanan(event) {
     }
 }
 
-async function cekStatusCucian() {
+async function cekStatusCucian(kodeManual) {
     var inputKode = document.getElementById("inputKode");
     var kartuHasil = document.getElementById("kartuHasilLacak");
-    var kode = inputKode ? inputKode.value.trim().toUpperCase() : "";
+    var kode = (
+        kodeManual ||
+        (inputKode ? inputKode.value : "") ||
+        new URLSearchParams(window.location.search).get("kode") ||
+        sessionStorage.getItem("wush_kode_lacak") ||
+        ""
+    ).trim().toUpperCase();
+
     if (!kode) {
         if (kartuHasil) kartuHasil.style.display = "none";
         alert("Masukkan kode pesanan terlebih dahulu (contoh: LDR-001).");
         return;
+    }
+
+    if (inputKode && !inputKode.value) {
+        inputKode.value = kode;
     }
 
     try {
@@ -692,24 +722,70 @@ document.addEventListener("DOMContentLoaded", function () {
         halamanSaatIni.indexOf("login.html") > -1 ||
         halamanSaatIni.indexOf("register.html") > -1;
 
-    if (sessionStorage.getItem("wush_sudah_dimuat") === "1") {
+    var navEntries = performance.getEntriesByType ? performance.getEntriesByType("navigation") : [];
+    var adalahRefresh = navEntries.length > 0 && navEntries[0].type === "reload";
+
+    if (adalahRefresh && !sedangDiHalamanAuth) {
         localStorage.removeItem("wush_user");
         sessionStorage.removeItem("wush_sudah_dimuat");
-        if (!sedangDiHalamanAuth) {
-            window.location.href = "login.html";
-            return;
-        }
-    } else {
-        sessionStorage.setItem("wush_sudah_dimuat", "1");
+        window.location.href = "login.html";
+        return;
     }
 
     isiOtomatisDataUser();
     aturAksesFormUlasan();
     tampilkanUlasan();
+
+    var layananTersimpan = sessionStorage.getItem("wush_layanan_terpilih");
+    var elLayanan = document.getElementById("pilihLayanan");
+    if (elLayanan && layananTersimpan) {
+        elLayanan.value = layananTersimpan;
+        sessionStorage.removeItem("wush_layanan_terpilih");
+    }
+
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("pickup") === "1" || halamanSaatIni.indexOf("pemesanan.html") > -1) {
+        var menuCaraPesan = document.querySelector('.navbar a[href*="cara-pesan"]');
+        if (menuCaraPesan && menuCaraPesan.parentElement) {
+            menuCaraPesan.parentElement.remove();
+        }
+    }
+
+    if (params.get("pickup") === "1") {
+        var elAntar = document.getElementById("pilihAntar");
+        if (elAntar) {
+            for (var i = 0; i < elAntar.options.length; i++) {
+                var teksOpsi = elAntar.options[i].text.toLowerCase();
+                if (teksOpsi.indexOf("antar") > -1 || teksOpsi.indexOf("jemput") > -1 || teksOpsi.indexOf("5.000") > -1) {
+                    elAntar.selectedIndex = i;
+                    break;
+                }
+            }
+        }
+    }
+
+    var kodeDariUrl = (params.get("kode") || "").trim().toUpperCase();
+    var kodeLacakTersimpan = (sessionStorage.getItem("wush_kode_lacak") || "").trim().toUpperCase();
+    var kodeAwalLacak = kodeDariUrl || kodeLacakTersimpan;
+    var inputKode = document.getElementById("inputKode");
+    if (kodeAwalLacak) {
+        if (inputKode) inputKode.value = kodeAwalLacak;
+        sessionStorage.removeItem("wush_kode_lacak");
+        if (document.getElementById("kartuHasilLacak")) {
+            cekStatusCucian(kodeAwalLacak);
+        }
+    }
+
     hitungTotalPesanan();
 
-    var tabPertama = document.querySelector(".tab-kategori.aktif");
-    if (tabPertama) {
-        pilihKategori("kiloan", tabPertama);
+    var kategoriParam = params.get("kategori");
+    if (kategoriParam === "kiloan" || kategoriParam === "satuan") {
+        var tabDipilih = document.querySelector('.tab-kategori[onclick*="' + kategoriParam + '"]');
+        pilihKategori(kategoriParam, tabDipilih || null);
+    } else {
+        var tabPertama = document.querySelector(".tab-kategori.aktif");
+        if (tabPertama) {
+            pilihKategori("kiloan", tabPertama);
+        }
     }
 });

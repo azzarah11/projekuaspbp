@@ -29,16 +29,16 @@
                             <a class="nav-link" href="#layanan">Layanan</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#katalog-harga">Price List</a>
+                            <a class="nav-link" href="katalog.html?kategori=kiloan">Price List</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="#cara-pesan">Cara Pesan</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#lacak-cucian">Lacak</a>
+                            <a class="nav-link" href="lacak_pemesanan.html">Lacak</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#form-pesan">Hubungi Kami</a>
+                            <a class="nav-link" href="pemesanan.html">Hubungi Kami</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="#rating-ulasan">Rating & Ulasan</a>
@@ -79,7 +79,7 @@
                 </p>
 
                 <div class="d-flex flex-wrap gap-3">
-                    <a href="#form-pesan" class="btn-oren">Pesan Sekarang</a>
+                    <a href="pemesanan.html" class="btn-oren">Pesan Sekarang</a>
                     <a href="#layanan" class="btn-putih">Lihat Layanan</a>
                 </div>
 
@@ -108,7 +108,7 @@
                         <h3>Laundry per Kilogram</h3>
                         <p>Laundry kiloan premium dengan satu mesin khusus untuk satu pelanggan. Setiap pesanan melewati quality control dan dapat dilacak melalui sistem kami.</p>
                     </div>
-                    <a href="#katalog-harga" class="btn-kartu">LEBIH LANJUT </a>
+                    <a href="katalog.html?kategori=kiloan" class="btn-kartu">LEBIH LANJUT </a>
                 </article>
 
                 <article class="kartu-layanan">
@@ -117,7 +117,7 @@
                         <h3>Laundry per Piece</h3>
                         <p>Perawatan khusus per item untuk pakaian dan material yang membutuhkan perhatian ekstra, termasuk hand wash dan dry clean.</p>
                     </div>
-                    <a href="#katalog-harga" class="btn-kartu">LEBIH LANJUT </a>
+                    <a href="katalog.html?kategori=satuan" class="btn-kartu">LEBIH LANJUT </a>
                 </article>
 
                 <article class="kartu-layanan">
@@ -126,152 +126,9 @@
                         <h3>Pickup & Delivery</h3>
                         <p>Jadwalkan penjemputan dan pengantaran laundry Anda langsung melalui WhatsApp, mudah tanpa perlu keluar rumah.</p>
                     </div>
-                    <a href="#form-pesan" class="btn-kartu">LEBIH LANJUT </a>
+                    <a href="pemesanan.html?pickup=1" class="btn-kartu">LEBIH LANJUT </a>
                 </article>
             </div>
-        </div>
-    </section>
-
-    <section id="katalog-harga" class="bagian-katalog">
-        <div class="container">
-
-            <div class="grid-kategori">
-                <button type="button" class="tab-kategori aktif" onclick="pilihKategori('kiloan', this)">
-                    <strong>🧺 Kiloan</strong>
-                    <span>5 layanan</span>
-                </button>
-
-                <button type="button" class="tab-kategori" onclick="pilihKategori('satuan', this)">
-                    <strong>👕 Satuan</strong>
-                    <span>1 layanan</span>
-                </button>
-            </div>
-
-            <div class="baris-filter" id="barisFilterSub">
-                <button type="button" class="pil-filter aktif" onclick="filterSub('semua', this)">💧 Semua</button>
-                <button type="button" class="pil-filter" onclick="filterSub('cuci', this)">💧 Cuci</button>
-                <button type="button" class="pil-filter" onclick="filterSub('setrika', this)">♨️ Setrika</button>
-                <button type="button" class="pil-filter" onclick="filterSub('dry', this)">⚡ Express</button>
-            </div>
-
-            <hr class="garis-katalog">
-
-            <div class="grid-harga" id="daftarHarga">
-                <article class="kartu-harga" data-kategori="kiloan" data-sub="cuci setrika" data-nama="cuci setrika kiloan">
-                    <div class="atas-kartu">
-                        <div class="kotak-ikon-mesin">🧺</div>
-                        <div>
-                            <span class="label-kecil">Cuci & Setrika</span>
-                            <h4>Cuci + Setrika</h4>
-                            <p>Cuci, kering + setrika dengan detergent standard</p>
-                        </div>
-                    </div>
-
-                    <div class="bawah-kartu">
-                        <div class="harga-utama"><strong class="angka-harga">Rp11.000</strong>/kg</div>
-                        <div class="aksi-kartu">
-                            <button type="button" class="btn-keranjang" onclick="pesanItem('Cuci + Setrika (Rp 11.000/kg)')">🛍️</button>
-                            <a href="#form-pesan" class="btn-pickup" onclick="pesanItem('Cuci + Setrika (Rp 11.000/kg)')">🕒 Pickup</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="kartu-harga" data-kategori="kiloan" data-sub="cuci" data-nama="cuci lipat kiloan">
-                    <div class="atas-kartu">
-                        <div class="kotak-ikon-mesin">🧺</div>
-                        <div>
-                            <span class="label-kecil">Cuci</span>
-                            <h4>Cuci Lipat</h4>
-                            <p>Cuci kering lipat dengan detergent standard</p>
-                        </div>
-                    </div>
-
-                    <div class="bawah-kartu">
-                        <div class="harga-utama"><strong class="angka-harga">Rp8.000</strong>/kg</div>
-                        <div class="aksi-kartu">
-                            <button type="button" class="btn-keranjang" onclick="pesanItem('Cuci Lipat (Rp 8.000/kg)')">🛍️</button>
-                            <a href="#form-pesan" class="btn-pickup" onclick="pesanItem('Cuci Lipat (Rp 8.000/kg)')">🕒 Pickup</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="kartu-harga" data-kategori="kiloan" data-sub="cuci" data-nama="cuci kering kiloan">
-                    <div class="atas-kartu">
-                        <div class="kotak-ikon-mesin">🫧</div>
-                        <div>
-                            <span class="label-kecil">Cuci</span>
-                            <h4>Cuci Kering</h4>
-                            <p>Cuci bersih dan pengeringan penuh tanpa setrika</p>
-                        </div>
-                    </div>
-
-                    <div class="bawah-kartu">
-                        <div class="harga-utama"><strong class="angka-harga">Rp6.000</strong>/kg</div>
-                        <div class="aksi-kartu">
-                            <button type="button" class="btn-keranjang" onclick="pesanItem('Cuci Kering (Rp 6.000/kg)')">🛍️</button>
-                            <a href="#form-pesan" class="btn-pickup" onclick="pesanItem('Cuci Kering (Rp 6.000/kg)')">🕒 Pickup</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="kartu-harga" data-kategori="kiloan" data-sub="setrika" data-nama="setrika saja kiloan">
-                    <div class="atas-kartu">
-                        <div class="kotak-ikon-mesin">♨️</div>
-                        <div>
-                            <span class="label-kecil">Setrika</span>
-                            <h4>Setrika Saja</h4>
-                            <p>Setrika uap rapi dan wangi siap pakai tanpa cuci</p>
-                        </div>
-                    </div>
-
-                    <div class="bawah-kartu">
-                        <div class="harga-utama"><strong class="angka-harga">Rp5.000</strong>/kg</div>
-                        <div class="aksi-kartu">
-                            <button type="button" class="btn-keranjang" onclick="pesanItem('Setrika Saja (Rp 5.000/kg)')">🛍️</button>
-                            <a href="#form-pesan" class="btn-pickup" onclick="pesanItem('Setrika Saja (Rp 5.000/kg)')">🕒 Pickup</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="kartu-harga" data-kategori="kiloan" data-sub="dry" data-nama="express 6 jam kiloan">
-                    <div class="atas-kartu">
-                        <div class="kotak-ikon-mesin">⚡</div>
-                        <div>
-                            <span class="label-kecil">Express</span>
-                            <h4>Express (6 Jam)</h4>
-                            <p>Cuci, pengeringan cepat, dan setrika uap kilat selesai dalam 6 jam</p>
-                        </div>
-                    </div>
-
-                    <div class="bawah-kartu">
-                        <div class="harga-utama"><strong class="angka-harga">Rp12.000</strong>/kg</div>
-                        <div class="aksi-kartu">
-                            <button type="button" class="btn-keranjang" onclick="pesanItem('Express 6 Jam (Rp 12.000/kg)')">🛍️</button>
-                            <a href="#form-pesan" class="btn-pickup" onclick="pesanItem('Express 6 Jam (Rp 12.000/kg)')">🕒 Pickup</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="kartu-harga" data-kategori="satuan" data-sub="satuan" data-nama="jas kebaya satuan">
-                    <div class="atas-kartu">
-                        <div class="kotak-ikon-mesin">👔</div>
-                        <div>
-                            <span class="label-kecil">Satuan</span>
-                            <h4>Jas & Kebaya</h4>
-                            <p>Perawatan khusus dan setrika uap untuk bahan sensitif</p>
-                        </div>
-                    </div>
-
-                    <div class="bawah-kartu">
-                        <div class="harga-utama"><strong class="angka-harga">Rp25.000</strong>/pcs</div>
-                        <div class="aksi-kartu">
-                            <button type="button" class="btn-keranjang" onclick="pesanItem('Jas & Kebaya (Rp 25.000/pcs)')">🛍️</button>
-                            <a href="#form-pesan" class="btn-pickup" onclick="pesanItem('Jas & Kebaya (Rp 25.000/pcs)')">🕒 Pickup</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-
         </div>
     </section>
 
@@ -295,7 +152,7 @@
                         <span class="nomor-langkah no-1">1</span>
                         <img src="gambar1.png" alt="Isi reservasi" class="img-fluid rounded-3 mb-3">
                         <h3>Isi reservasi</h3>
-                        <p>Isi form di bawah atau chat WhatsApp.</p>
+                        <p>Isi form atau chat WhatsApp.</p>
                     </article>
 
                     <article class="kotak-langkah warna-2 text-center">
@@ -324,228 +181,10 @@
     </div>
 </section>
 
-    <section id="form-pesan" class="bagian-pesan">
-        <div class="container">
-            <div class="row align-items-start g-5">
-
-                <div class="col-lg-5">
-                    <p class="subjudul">HUBUNGI KAMI</p>
-                    <h2 class="judul-pesan">
-                        Kami Siap<br>
-                        Melayani Anda<span class="teks-oren">.</span>
-                    </h2>
-                    <div class="garis-oren"></div>
-
-                    <ul class="daftar-info">
-                        <li>
-                            <span>📍</span>
-                            <p>Jl. Gandaria Tengah II No.26, RT.12/RW.1, Kramat Pela, Kec. Kby. Baru, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12130, Indonesia</p>
-                        </li>
-                        <li>
-                            <span>✉️</span>
-                            <strong>info@wushlaundry.id</strong>
-                        </li>
-                        <li>
-                            <span>📞</span>
-                            <strong>0815-11-12-13-14</strong>
-                        </li>
-                    </ul>
-
-                    <a href="#form-pesan" onclick="tahanLink(event)" class="tombol-wa">
-                        💬 Hubungi lewat WhatsApp
-                    </a>
-                </div>
-
-                <div class="col-lg-7">
-                    <div class="kotak-form">
-                        <form action="#form-pesan" method="post" onsubmit="kirimPesanan(event)">
-
-                            <div class="grid-dua">
-                                <div class="kelompok-input">
-                                    <label for="namaPemesan">Nama <span class="wajib">*</span></label>
-                                    <input type="text" id="namaPemesan" name="nama" placeholder="Masukkan Nama Lengkap" required>
-                                </div>
-
-                                <div class="kelompok-input">
-                                    <label for="emailPemesan">Email <span class="wajib">*</span></label>
-                                    <input type="email" id="emailPemesan" name="email" placeholder="Masukkan Email Anda" required>
-                                </div>
-                            </div>
-
-                            <div class="grid-dua">
-                                <div class="kelompok-input">
-                                    <label for="waPemesan">No. Whatsapp</label>
-                                    <input type="text" id="waPemesan" name="wa" placeholder="08xxxxxxxxxx">
-                                </div>
-
-                                <div class="kelompok-input">
-                                    <label for="alamatPemesan">Alamat</label>
-                                    <input type="text" id="alamatPemesan" name="alamat" placeholder="Masukkan Alamat Anda">
-                                </div>
-                            </div>
-
-                            <div class="grid-dua">
-                                <div class="kelompok-input">
-                                    <label for="pilihLayanan">Layanan</label>
-                                    <select id="pilihLayanan" name="layanan" onchange="hitungTotalPesanan()">
-                                        <option value="Cuci + Setrika (Rp 11.000/kg)">Cuci + Setrika (Rp 11.000/kg)</option>
-                                        <option value="Cuci Lipat (Rp 8.000/kg)">Cuci Lipat (Rp 8.000/kg)</option>
-                                        <option value="Cuci Kering (Rp 6.000/kg)">Cuci Kering (Rp 6.000/kg)</option>
-                                        <option value="Setrika Saja (Rp 5.000/kg)">Setrika Saja (Rp 5.000/kg)</option>
-                                        <option value="Express 6 Jam (Rp 12.000/kg)">Express 6 Jam (Rp 12.000/kg)</option>
-                                        <option value="Jas & Kebaya (Rp 25.000/pcs)">Jas & Kebaya (Rp 25.000/pcs)</option>
-                                    </select>
-                                </div>
-
-                                <div class="kelompok-input">
-                                    <label for="beratKg">Jumlah Kilo / Pcs (Maks. 5)</label>
-                                    <select id="beratKg" name="berat_kg" onchange="hitungTotalPesanan()">
-                                        <option value="1">1</option>
-                                        <option value="2" selected>2</option>
-                                        <option value="3">3</option>
-                                        <option value="4">4</option>
-                                        <option value="5">5</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div class="kelompok-input">
-                                <label for="pilihAntar">Layanan pengantaran</label>
-                                <select id="pilihAntar" name="pengantaran" onchange="hitungTotalPesanan()">
-                                    <option value="Datang sendiri ke outlet">Datang sendiri ke outlet</option>
-                                    <option value="Antar-jemput kurir (+Rp 5.000)">Antar-jemput kurir (+Rp 5.000)</option>
-                                </select>
-                            </div>
-
-                            <div class="grid-dua">
-                                <div class="kelompok-input">
-                                    <label for="tglJemput">Tanggal jemput / antar ke outlet</label>
-                                    <input type="date" id="tglJemput" name="tanggal">
-                                </div>
-
-                                <div class="kelompok-input">
-                                    <label for="jamJemput">Jam</label>
-                                    <select id="jamJemput" name="jam">
-                                        <option value="08.00-10.00">08.00-10.00</option>
-                                        <option value="10.00-12.00">10.00-12.00</option>
-                                        <option value="13.00-15.00">13.00-15.00</option>
-                                        <option value="15.00-17.00">15.00-17.00</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div class="kelompok-input">
-                                <label for="kodePromo">Kode promo (opsional)</label>
-                                <input type="text" id="kodePromo" name="promo" placeholder="Coba: BILAS10">
-                            </div>
-
-                            <div class="kelompok-input">
-                                <label for="metodeBayar">Metode pembayaran</label>
-                                <select id="metodeBayar" name="pembayaran">
-                                    <option value="QRIS">QRIS</option>
-                                    <option value="Transfer Bank">Transfer Bank</option>
-                                </select>
-                            </div>
-
-                            <div class="kelompok-input">
-                                <label for="catatanPesan">Catatan</label>
-                                <textarea id="catatanPesan" name="catatan" rows="4" placeholder="Pertanyaan/Pesan/Saran"></textarea>
-                            </div>
-
-                            <div class="wush-ringkasan-box">
-                                <div class="wush-ringkasan-judul">Ringkasan biaya</div>
-                                <div class="wush-ringkasan-baris">
-                                    <span>Subtotal</span>
-                                    <strong id="rincianHargaForm">11.000 x 2 = Rp 22.000</strong>
-                                </div>
-                                <div class="wush-ringkasan-baris">
-                                    <span>Antar-jemput</span>
-                                    <span id="rincianOngkirForm">Gratis</span>
-                                </div>
-                                <hr class="wush-garis-tipis">
-                                <div class="wush-ringkasan-total">
-                                    <span>Total bayar</span>
-                                    <strong id="tampilTotalForm">Rp 22.000</strong>
-                                </div>
-                            </div>
-
-                            <button type="submit" class="tombol-kirim">Kirim pesanan </button>
-
-                        </form>
-
-                        <div id="boxKodePesanan" class="wush-hasil-bayar mt-4" style="display: none;">
-                            <div class="wush-hasil-header">
-                                <div>
-                                    <div class="wush-label-kecil-bayar">Pesanan tercatat</div>
-                                    <div class="d-flex align-items-center gap-2 flex-wrap mt-1">
-                                        <span id="teksKodeBaru" class="wush-kode-besar">LDR-0000</span>
-                                        <button type="button" class="wush-btn-mini" onclick="salinKodeBaru()">Salin kode</button>
-                                    </div>
-                                </div>
-                                <a href="#lacak-cucian" class="wush-btn-lacak-mini" onclick="isiLacakOtomatis()">Lacak cucian &rarr;</a>
-                            </div>
-
-                            <div class="row g-3 mt-1 align-items-start">
-                                <div class="col-md-6">
-                                    <div id="panelBayarQris" class="wush-kartu-bayar text-center" style="display: none;">
-                                        <div class="wush-judul-bayar">Scan QRIS untuk membayar</div>
-                                        <div class="wush-sub-bayar">Pastikan nominal sesuai total pesanan</div>
-                                        <div class="wush-bingkai-qr my-3">
-                                            <img id="gambarQrisBayar" src="qris-wush.png" alt="Kode QRIS Wush Laundry">
-                                        </div>
-                                        <div class="wush-sub-bayar">Total pembayaran</div>
-                                        <div id="nominalBayarQris" class="wush-nominal-besar">Rp 0</div>
-                                    </div>
-
-                                    <div id="panelBayarNorek" class="wush-kartu-bayar" style="display: none;">
-                                        <div class="wush-judul-bayar">Transfer rekening bank</div>
-                                        <div class="wush-sub-bayar">Bank BCA · a.n. Wush Laundry</div>
-                                        <div class="wush-kotak-norek my-3">
-                                            <span id="nomorNorekTeks" class="wush-teks-norek">1234567890</span>
-                                            <button type="button" class="wush-btn-mini" onclick="salinNorek()">Salin</button>
-                                        </div>
-                                        <div class="wush-sub-bayar">Total transfer</div>
-                                        <div id="nominalBayarNorek" class="wush-nominal-besar">Rp 0</div>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-6 d-flex flex-column gap-3">
-                                    <div class="wush-kartu-info">
-                                        <div class="wush-judul-kecil">Cara bayar</div>
-                                        <ol id="daftarCaraBayar" class="wush-list-cara mb-0">
-                                            <li>Scan QRIS atau salin nomor rekening Wush Laundry.</li>
-                                            <li>Bayar sesuai nominal total pesanan.</li>
-                                            <li>Kirim bukti transfer/scan lewat WhatsApp admin.</li>
-                                            <li>Pantau status cucian menggunakan kode pesanan.</li>
-                                        </ol>
-                                    </div>
-
-                                    <div class="wush-kartu-gelap">
-                                        <div id="ringkasanItemBayar" class="wush-item-gelap">2x Cuci + Setrika (Rp 11.000/kg)</div>
-                                        <hr class="wush-garis-gelap">
-                                        <div class="d-flex justify-content-between align-items-center mb-3">
-                                            <span>Total</span>
-                                            <strong id="nominalKartuGelap" class="fs-5">Rp 22.000</strong>
-                                        </div>
-                                        <a id="btnWaBuktiBayar" href="#" target="_blank" rel="noopener noreferrer" class="wush-tombol-wa-bukti">
-                                            Kirim bukti bayar via WA
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
     <section id="lacak-cucian" class="bagian-lacak">
         <div class="container">
-            <div class="row align-items-start g-5">
-
-                <div class="col-lg-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
                     <h2 class="judul-lacak">Lacak status cucian</h2>
                     <p class="ket-lacak">
                         Masukkan kode pesanan untuk melihat perkembangan cucian Anda.
@@ -556,49 +195,10 @@
                         <input type="text" id="inputKode" name="kode_pesanan" placeholder="Contoh: LDR-001">
                     </div>
 
-                    <button type="button" onclick="cekStatusCucian()" class="tombol-lacak">
+                    <button type="button" onclick="bukaHalamanLacak()" class="tombol-lacak">
                         Cek status
                     </button>
                 </div>
-
-                <div class="col-lg-7" id="kartuHasilLacak" style="display: none;">
-                    <div class="kotak-hasil-lacak">
-                        <h3 id="hasilKode" class="kode-tampil">LDR-001</h3>
-                        <p id="hasilRingkasan" class="teks-abu">
-- &middot; - &middot; - kg &middot; Rp 0
-                        </p>
-
-                        <ul class="detail-lacak">
-                            <li><strong>Pembayaran:</strong> <span id="hasilBayar">-</span></li>
-                            <li><strong>Jemput:</strong> <span id="hasilJemput">-</span></li>
-                            <li><strong>Diantar kembali:</strong> <span id="hasilAntar">-</span></li>
-                            <li><strong>Kurir:</strong> <span id="hasilKurir">-</span></li>
-                        </ul>
-
-                        <div class="bar-status">
-                            <span id="hasilTahap">🛵 Status pengiriman</span>
-                            <strong id="hasilKondisi" class="teks-status">Menunggu data</strong>
-                        </div>
-
-                        <div class="jalur-kurir">
-                            <span>🏠</span>
-                            <div class="garis-putus"></div>
-                            <span>🛵</span>
-                            <div class="garis-putus"></div>
-                            <span>✅</span>
-                        </div>
-
-                        <button type="button" onclick="lihatNota()" class="tombol-nota">
-                            Lihat nota
-                        </button>
-
-                        <ul class="tahapan-bawah">
-                            <li><span class="titik-hijau"></span> Menunggu</li>
-                            <li><span class="titik-hijau"></span> Dijemput</li>
-                        </ul>
-                    </div>
-                </div>
-
             </div>
         </div>
     </section>
@@ -695,11 +295,11 @@
         <img src="logo-wush.png" alt="Logo Wush Laundry">
     </div>
 
-    <a href="#form-pesan" onclick="tahanLink(event)" class="tombol-chat">
+    <a href="https://wa.me/6288235890515" target="_blank" rel="noopener noreferrer" class="tombol-chat">
         💬 Chat with us
     </a>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="script.js?v=11"></script>
+    <script src="script.js?v=12"></script>
 </body>
 </html>
