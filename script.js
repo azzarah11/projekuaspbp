@@ -1,3 +1,5 @@
+var kodePesananTerakhir = "";
+
 function tahanLink(event) {
     event.preventDefault();
 }
@@ -104,15 +106,163 @@ function cariLayanan() {
     }
 }
 
+function ambilTarifLayanan(layanan) {
+    if (layanan.indexOf("25.000") > -1) return 25000;
+    if (layanan.indexOf("12.000") > -1) return 12000;
+    if (layanan.indexOf("8.000") > -1) return 8000;
+    if (layanan.indexOf("6.000") > -1) return 6000;
+    if (layanan.indexOf("5.000") > -1) return 5000;
+    return 11000;
+}
+
+function hitungTotalPesanan() {
+    var elLayanan = document.getElementById("pilihLayanan");
+    var elBerat = document.getElementById("beratKg");
+    var elAntar = document.getElementById("pilihAntar");
+    var elRincian = document.getElementById("rincianHargaForm");
+    var elOngkir = document.getElementById("rincianOngkirForm");
+    var elTotal = document.getElementById("tampilTotalForm");
+    if (!elLayanan) return 0;
+
+    var kg = elBerat ? (parseInt(elBerat.value, 10) || 1) : 1;
+    if (kg < 1) kg = 1;
+    if (kg > 5) kg = 5;
+
+    var tarif = ambilTarifLayanan(elLayanan.value);
+    var ongkir = (elAntar && elAntar.value.indexOf("5.000") > -1) ? 5000 : 0;
+    var subtotal = tarif * kg;
+    var total = subtotal + ongkir;
+
+    if (elRincian) {
+        elRincian.textContent = tarif.toLocaleString("id-ID") + " x " + kg + " = " + formatRupiah(subtotal);
+    }
+    if (elOngkir) {
+        elOngkir.textContent = ongkir > 0 ? formatRupiah(ongkir) : "Gratis";
+    }
+    if (elTotal) {
+        elTotal.textContent = formatRupiah(total);
+    }
+    return total;
+}
+
+function salinKodeBaru() {
+    var el = document.getElementById("teksKodeBaru");
+    if (!el) return;
+    var kode = el.textContent.trim();
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(kode);
+    }
+    alert("Kode " + kode + " berhasil disalin.");
+}
+
+function salinNorek() {
+    var el = document.getElementById("nomorNorekTeks");
+    if (!el) return;
+    var norek = el.textContent.trim();
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(norek);
+    }
+    alert("Nomor rekening " + norek + " berhasil disalin.");
+}
+
+function pasangAksiTombolWa(kodePesanan) {
+    var btnWa = document.getElementById("btnWaBuktiBayar");
+    if (!btnWa) return;
+
+    btnWa.onclick = function () {
+        var kode = (kodePesanan || kodePesananTerakhir || "").trim().toUpperCase();
+        if (!kode) return;
+
+        fetch("/api/wush/pesanan/" + encodeURIComponent(kode) + "/konfirmasi-wa", {
+            method: "POST"
+        })
+            .then(function (res) { return res.json(); })
+            .then(function () {
+                var inputLacak = document.getElementById("inputKode");
+                if (inputLacak && inputLacak.value.trim().toUpperCase() === kode) {
+                    cekStatusCucian();
+                }
+            })
+            .catch(function (err) {
+                console.error("Gagal update status bayar:", err);
+            });
+    };
+}
+
+function tampilkanInstruksiBayar(metode, kodePesanan, totalHarga, detailPesanan) {
+    var panelQris = document.getElementById("panelBayarQris");
+    var panelNorek = document.getElementById("panelBayarNorek");
+    var nominalQris = document.getElementById("nominalBayarQris");
+    var nominalNorek = document.getElementById("nominalBayarNorek");
+    var nominalGelap = document.getElementById("nominalKartuGelap");
+    var itemGelap = document.getElementById("ringkasanItemBayar");
+    var daftarCara = document.getElementById("daftarCaraBayar");
+    var btnWa = document.getElementById("btnWaBuktiBayar");
+
+    var teksTotal = formatRupiah(totalHarga);
+    if (nominalQris) nominalQris.textContent = teksTotal;
+    if (nominalNorek) nominalNorek.textContent = teksTotal;
+    if (nominalGelap) nominalGelap.textContent = teksTotal;
+    if (itemGelap && detailPesanan) {
+        itemGelap.textContent = detailPesanan.berat_kg + "x " + detailPesanan.layanan;
+    }
+
+    if (panelQris) panelQris.style.display = (metode === "QRIS") ? "block" : "none";
+    if (panelNorek) panelNorek.style.display = (metode !== "QRIS") ? "block" : "none";
+
+    if (daftarCara) {
+        if (metode === "QRIS") {
+            daftarCara.innerHTML =
+                "<li>Buka e-wallet atau m-banking.</li>" +
+                "<li>Scan QRIS Wush Laundry di samping.</li>" +
+                "<li>Pastikan nominalnya " + teksTotal + ".</li>" +
+                "<li>Kirim bukti scan lewat WA untuk kode " + kodePesanan + ".</li>";
+        } else {
+            daftarCara.innerHTML =
+                "<li>Salin nomor rekening BCA Wush Laundry.</li>" +
+                "<li>Transfer sesuai nominal " + teksTotal + ".</li>" +
+                "<li>Kirim bukti transfer lewat WA untuk kode " + kodePesanan + ".</li>";
+        }
+    }
+
+    if (btnWa) {
+        var noWaAdmin = "6281511121314";
+        var pesanWa = "Halo Wush Laundry, saya ingin mengirim bukti pembayaran (" + metode + ") untuk kode pesanan " + kodePesanan + " dengan total " + teksTotal + ".";
+        btnWa.href = "https://wa.me/" + noWaAdmin + "?text=" + encodeURIComponent(pesanWa);
+        pasangAksiTombolWa(kodePesanan);
+    }
+}
+
+function isiLacakOtomatis() {
+    var elKodeBaru = document.getElementById("teksKodeBaru");
+    var elInputKode = document.getElementById("inputKode");
+    if (elKodeBaru && elInputKode) {
+        elInputKode.value = elKodeBaru.textContent.trim();
+        cekStatusCucian();
+    }
+}
+
 function pesanItem(namaLayanan) {
     var inputLayanan = document.getElementById("pilihLayanan");
     if (inputLayanan) {
         inputLayanan.value = namaLayanan;
     }
+    hitungTotalPesanan();
+}
+
+function formatRupiah(angka) {
+    return "Rp " + Number(angka || 0).toLocaleString("id-ID");
 }
 
 async function kirimPesanan(event) {
     event.preventDefault();
+
+    var elBerat = document.getElementById("beratKg");
+    var beratKg = elBerat ? (parseInt(elBerat.value, 10) || 1) : 1;
+    if (beratKg < 1) beratKg = 1;
+    if (beratKg > 5) beratKg = 5;
+
+    var totalHarga = hitungTotalPesanan();
 
     var dataPesanan = {
         nama: document.getElementById("namaPemesan").value.trim(),
@@ -120,6 +270,8 @@ async function kirimPesanan(event) {
         wa: document.getElementById("waPemesan").value.trim(),
         alamat: document.getElementById("alamatPemesan").value.trim(),
         layanan: document.getElementById("pilihLayanan").value,
+        berat_kg: beratKg,
+        total_harga: totalHarga,
         pengantaran: document.getElementById("pilihAntar").value,
         tanggal: document.getElementById("tglJemput").value,
         jam: document.getElementById("jamJemput").value,
@@ -137,14 +289,28 @@ async function kirimPesanan(event) {
         var hasil = await res.json();
 
         if (res.ok) {
-            alert(hasil.pesan);
-            var inputKode = document.getElementById("inputKode");
-            if (inputKode && hasil.kode_pesanan) {
-                inputKode.value = hasil.kode_pesanan;
-                cekStatusCucian();
+            if (hasil.kode_pesanan) {
+                kodePesananTerakhir = hasil.kode_pesanan;
+                var totalTampil = (typeof hasil.total_harga === "number") ? hasil.total_harga : totalHarga;
+
+                var boxKode = document.getElementById("boxKodePesanan");
+                var teksKode = document.getElementById("teksKodeBaru");
+                if (teksKode) teksKode.textContent = hasil.kode_pesanan;
+                if (boxKode) boxKode.style.display = "block";
+
+                tampilkanInstruksiBayar(dataPesanan.pembayaran, hasil.kode_pesanan, totalTampil, dataPesanan);
+
+                var inputKode = document.getElementById("inputKode");
+                if (inputKode) {
+                    inputKode.value = hasil.kode_pesanan;
+                    cekStatusCucian();
+                }
             }
+
+            alert(hasil.pesan || "Pesanan berhasil dikirim.");
             event.target.reset();
             isiOtomatisDataUser();
+            hitungTotalPesanan();
         } else {
             alert(hasil.pesan || "Gagal menyimpan pesanan.");
         }
@@ -169,10 +335,14 @@ async function cekStatusCucian() {
         if (res.ok && hasil.pesanan) {
             var p = hasil.pesanan;
             var statusCucian = p.status_cucian || "Menunggu";
+            var berat = p.berat_kg || 1;
+            var total = p.total_harga || 0;
 
             document.getElementById("hasilKode").textContent = p.kode_pesanan;
-            document.getElementById("hasilRingkasan").textContent = p.nama + " · " + p.layanan;
-            document.getElementById("hasilBayar").textContent = p.pembayaran || "-";
+            document.getElementById("hasilRingkasan").textContent =
+                p.nama + " · " + p.layanan + " · " + berat + " kg/pcs · " + formatRupiah(total);
+            document.getElementById("hasilBayar").textContent =
+                (p.pembayaran || "-") + (p.status_bayar ? " (" + p.status_bayar + ")" : "");
             document.getElementById("hasilJemput").textContent = p.tanggal_jemput
                 ? String(p.tanggal_jemput).split("T")[0] + " (" + (p.jam_jemput || "-") + ")"
                 : (p.pengantaran || "-");
@@ -221,7 +391,7 @@ function isiOtomatisDataUser() {
         var user = JSON.parse(dataUser);
         var peran = user.peran ? user.peran.toLowerCase() : "";
         var email = user.email ? user.email.toLowerCase() : "";
-        var adalahPegawai = (peran === "pegawai" || peran === "admin" || email.indexOf("@pegawai.com") > -1);
+        var adalahPegawai = (peran === "pegawai" || peran === "admin" || email === "pegawai@gmail.com" || email.indexOf("@pegawai.com") > -1);
         var linkDashboard = adalahPegawai ? "dashboard_pegawai.html" : "dashboard_cus.html";
 
         var areaAkun = document.getElementById("areaAkunNavbar");
@@ -296,7 +466,7 @@ function adalahCustomerLogin() {
     if (!user) return false;
     const peran = user.peran ? user.peran.toLowerCase() : "customer";
     const email = user.email ? user.email.toLowerCase() : "";
-    const bukanPegawai = peran !== "pegawai" && peran !== "admin" && email.indexOf("@pegawai.com") === -1;
+    const bukanPegawai = peran !== "pegawai" && peran !== "admin" && email !== "pegawai@gmail.com" && email.indexOf("@pegawai.com") === -1;
     return bukanPegawai;
 }
 
@@ -497,6 +667,7 @@ document.addEventListener("DOMContentLoaded", function () {
     isiOtomatisDataUser();
     aturAksesFormUlasan();
     tampilkanUlasan();
+    hitungTotalPesanan();
 
     var tabPertama = document.querySelector(".tab-kategori.aktif");
     if (tabPertama) {
@@ -506,3 +677,4 @@ document.addEventListener("DOMContentLoaded", function () {
 
 aturAksesFormUlasan();
 tampilkanUlasan();
+hitungTotalPesanan();

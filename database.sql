@@ -1,6 +1,7 @@
 CREATE DATABASE IF NOT EXISTS db_kilauwash;
 USE db_kilauwash;
 
+-- 1. Tabel Users (Pelanggan & Pegawai)
 CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -9,6 +10,7 @@ CREATE TABLE IF NOT EXISTS users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+-- 2. Tabel Pesanan Laundry
 CREATE TABLE IF NOT EXISTS pesanan (
     id INT AUTO_INCREMENT PRIMARY KEY,
     kode_pesanan VARCHAR(30) NOT NULL UNIQUE,
@@ -30,14 +32,16 @@ CREATE TABLE IF NOT EXISTS pesanan (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-INSERT IGNORE INTO users (name, email, password) VALUES
-('Budi Santoso', 'budi@gmail.com', '123456'),
-('Pegawai Wush', 'pegawai@gmail.com', '123456');
-
-CREATE TABLE ulasan (
+-- 3. Tabel Ulasan
+CREATE TABLE IF NOT EXISTS ulasan (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nama VARCHAR(100) NOT NULL,
     rating INT NOT NULL,
     ulasan TEXT NOT NULL,
     tanggal TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+-- 4. Data Akun Awal (Budi & Pegawai)
+INSERT IGNORE INTO users (name, email, password) VALUES
+('Budi Santoso', 'budi@gmail.com', '123456'),
+('Pegawai Wush', 'pegawai@gmail.com', '123456');

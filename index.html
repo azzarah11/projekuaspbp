@@ -390,21 +390,34 @@
                                 </div>
                             </div>
 
-                            <div class="kelompok-input">
-                                <label for="pilihLayanan">Layanan</label>
-                                <select id="pilihLayanan" name="layanan">
-                                    <option value="Cuci + Setrika (Rp 11.000/kg)">Cuci + Setrika (Rp 11.000/kg)</option>
-                                    <option value="Cuci Lipat (Rp 8.000/kg)">Cuci Lipat (Rp 8.000/kg)</option>
-                                    <option value="Cuci Kering (Rp 6.000/kg)">Cuci Kering (Rp 6.000/kg)</option>
-                                    <option value="Setrika Saja (Rp 5.000/kg)">Setrika Saja (Rp 5.000/kg)</option>
-                                    <option value="Express 6 Jam (Rp 12.000/kg)">Express 6 Jam (Rp 12.000/kg)</option>
-                                    <option value="Jas & Kebaya (Rp 25.000/pcs)">Jas & Kebaya (Rp 25.000/pcs)</option>
-                                </select>
+                            <div class="grid-dua">
+                                <div class="kelompok-input">
+                                    <label for="pilihLayanan">Layanan</label>
+                                    <select id="pilihLayanan" name="layanan" onchange="hitungTotalPesanan()">
+                                        <option value="Cuci + Setrika (Rp 11.000/kg)">Cuci + Setrika (Rp 11.000/kg)</option>
+                                        <option value="Cuci Lipat (Rp 8.000/kg)">Cuci Lipat (Rp 8.000/kg)</option>
+                                        <option value="Cuci Kering (Rp 6.000/kg)">Cuci Kering (Rp 6.000/kg)</option>
+                                        <option value="Setrika Saja (Rp 5.000/kg)">Setrika Saja (Rp 5.000/kg)</option>
+                                        <option value="Express 6 Jam (Rp 12.000/kg)">Express 6 Jam (Rp 12.000/kg)</option>
+                                        <option value="Jas & Kebaya (Rp 25.000/pcs)">Jas & Kebaya (Rp 25.000/pcs)</option>
+                                    </select>
+                                </div>
+
+                                <div class="kelompok-input">
+                                    <label for="beratKg">Jumlah Kilo / Pcs (Maks. 5)</label>
+                                    <select id="beratKg" name="berat_kg" onchange="hitungTotalPesanan()">
+                                        <option value="1">1</option>
+                                        <option value="2" selected>2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                        <option value="5">5</option>
+                                    </select>
+                                </div>
                             </div>
 
                             <div class="kelompok-input">
                                 <label for="pilihAntar">Layanan pengantaran</label>
-                                <select id="pilihAntar" name="pengantaran">
+                                <select id="pilihAntar" name="pengantaran" onchange="hitungTotalPesanan()">
                                     <option value="Datang sendiri ke outlet">Datang sendiri ke outlet</option>
                                     <option value="Antar-jemput kurir (+Rp 5.000)">Antar-jemput kurir (+Rp 5.000)</option>
                                 </select>
@@ -435,10 +448,8 @@
                             <div class="kelompok-input">
                                 <label for="metodeBayar">Metode pembayaran</label>
                                 <select id="metodeBayar" name="pembayaran">
-                                    <option value="Tunai">Tunai</option>
-                                    <option value="Transfer Bank">Transfer Bank</option>
                                     <option value="QRIS">QRIS</option>
-                                    <option value="E-Wallet">E-Wallet</option>
+                                    <option value="Transfer Bank">Transfer Bank</option>
                                 </select>
                             </div>
 
@@ -447,9 +458,88 @@
                                 <textarea id="catatanPesan" name="catatan" rows="4" placeholder="Pertanyaan/Pesan/Saran"></textarea>
                             </div>
 
-                            <button type="submit" class="tombol-kirim">Kirim &rarr;</button>
+                            <div class="wush-ringkasan-box">
+                                <div class="wush-ringkasan-judul">Ringkasan biaya</div>
+                                <div class="wush-ringkasan-baris">
+                                    <span>Subtotal</span>
+                                    <strong id="rincianHargaForm">11.000 x 2 = Rp 22.000</strong>
+                                </div>
+                                <div class="wush-ringkasan-baris">
+                                    <span>Antar-jemput</span>
+                                    <span id="rincianOngkirForm">Gratis</span>
+                                </div>
+                                <hr class="wush-garis-tipis">
+                                <div class="wush-ringkasan-total">
+                                    <span>Total bayar</span>
+                                    <strong id="tampilTotalForm">Rp 22.000</strong>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="tombol-kirim">Kirim pesanan &rarr;</button>
 
                         </form>
+
+                        <div id="boxKodePesanan" class="wush-hasil-bayar mt-4" style="display: none;">
+                            <div class="wush-hasil-header">
+                                <div>
+                                    <div class="wush-label-kecil-bayar">Pesanan tercatat</div>
+                                    <div class="d-flex align-items-center gap-2 flex-wrap mt-1">
+                                        <span id="teksKodeBaru" class="wush-kode-besar">LDR-0000</span>
+                                        <button type="button" class="wush-btn-mini" onclick="salinKodeBaru()">Salin kode</button>
+                                    </div>
+                                </div>
+                                <a href="#lacak-cucian" class="wush-btn-lacak-mini" onclick="isiLacakOtomatis()">Lacak cucian &rarr;</a>
+                            </div>
+
+                            <div class="row g-3 mt-1 align-items-start">
+                                <div class="col-md-6">
+                                    <div id="panelBayarQris" class="wush-kartu-bayar text-center" style="display: none;">
+                                        <div class="wush-judul-bayar">Scan QRIS untuk membayar</div>
+                                        <div class="wush-sub-bayar">Pastikan nominal sesuai total pesanan</div>
+                                        <div class="wush-bingkai-qr my-3">
+                                            <img id="gambarQrisBayar" src="qris-wush.png" alt="Kode QRIS Wush Laundry">
+                                        </div>
+                                        <div class="wush-sub-bayar">Total pembayaran</div>
+                                        <div id="nominalBayarQris" class="wush-nominal-besar">Rp 0</div>
+                                    </div>
+
+                                    <div id="panelBayarNorek" class="wush-kartu-bayar" style="display: none;">
+                                        <div class="wush-judul-bayar">Transfer rekening bank</div>
+                                        <div class="wush-sub-bayar">Bank BCA · a.n. Wush Laundry</div>
+                                        <div class="wush-kotak-norek my-3">
+                                            <span id="nomorNorekTeks" class="wush-teks-norek">1234567890</span>
+                                            <button type="button" class="wush-btn-mini" onclick="salinNorek()">Salin</button>
+                                        </div>
+                                        <div class="wush-sub-bayar">Total transfer</div>
+                                        <div id="nominalBayarNorek" class="wush-nominal-besar">Rp 0</div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 d-flex flex-column gap-3">
+                                    <div class="wush-kartu-info">
+                                        <div class="wush-judul-kecil">Cara bayar</div>
+                                        <ol id="daftarCaraBayar" class="wush-list-cara mb-0">
+                                            <li>Scan QRIS atau salin nomor rekening Wush Laundry.</li>
+                                            <li>Bayar sesuai nominal total pesanan.</li>
+                                            <li>Kirim bukti transfer/scan lewat WhatsApp admin.</li>
+                                            <li>Pantau status cucian menggunakan kode pesanan.</li>
+                                        </ol>
+                                    </div>
+
+                                    <div class="wush-kartu-gelap">
+                                        <div id="ringkasanItemBayar" class="wush-item-gelap">2x Cuci + Setrika (Rp 11.000/kg)</div>
+                                        <hr class="wush-garis-gelap">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <span>Total</span>
+                                            <strong id="nominalKartuGelap" class="fs-5">Rp 22.000</strong>
+                                        </div>
+                                        <a id="btnWaBuktiBayar" href="#" target="_blank" rel="noopener noreferrer" class="wush-tombol-wa-bukti">
+                                            Kirim bukti bayar via WA
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 

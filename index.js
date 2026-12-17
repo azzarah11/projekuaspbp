@@ -19,6 +19,36 @@ function tentukanPeranDariEmail(email) {
     return '';
 }
 
+function hitungTotalPesananBackend(layanan, beratKg, pengantaran, promo) {
+    var kg = parseInt(beratKg, 10);
+    if (isNaN(kg) || kg < 1) kg = 1;
+    if (kg > 5) kg = 5;
+
+    var tarif = 11000;
+    if (layanan.indexOf('25.000') > -1) tarif = 25000;
+    else if (layanan.indexOf('12.000') > -1) tarif = 12000;
+    else if (layanan.indexOf('8.000') > -1) tarif = 8000;
+    else if (layanan.indexOf('6.000') > -1) tarif = 6000;
+    else if (layanan.indexOf('5.000') > -1) tarif = 5000;
+
+    var ongkir = 0;
+    if (pengantaran && pengantaran.indexOf('5.000') > -1) {
+        ongkir = 5000;
+    }
+
+    var subtotal = tarif * kg;
+    var kodePromo = (promo || '').trim().toUpperCase();
+    var diskon = kodePromo === 'BILAS10' ? Math.round(subtotal * 0.1) : 0;
+
+    return {
+        berat: kg,
+        subtotal: subtotal,
+        diskon: diskon,
+        ongkir: ongkir,
+        total: Math.max(0, subtotal - diskon) + ongkir
+    };
+}
+
 // Halaman utama
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'index.html'));
@@ -207,10 +237,10 @@ app.delete('/api/wush/delete-akun', async (req, res) => {
     }
 });
 
-// Simpan pesanan baru
+// Simpan pesanan baru (dengan berat 1-5, promo, total harga, status awal, dan kode pesanan)
 app.post('/api/wush/pesanan', async (req, res) => {
     const {
-        nama, email, wa, alamat, layanan,
+        nama, email, wa, alamat, layanan, berat_kg,
         pengantaran, tanggal, jam, promo, pembayaran, catatan
     } = req.body;
 
@@ -218,18 +248,22 @@ app.post('/api/wush/pesanan', async (req, res) => {
         const namaBersih = (nama || '').trim();
         const emailBersih = (email || '').trim().toLowerCase();
         const layananBersih = (layanan || '').trim();
+        const promoBersih = (promo || '').trim().toUpperCase();
+        const metodeBayarBersih = (pembayaran || '').trim() || 'QRIS';
 
         if (!namaBersih || !emailBersih || !layananBersih) {
             return res.status(400).json({ pesan: 'Nama, email, dan layanan wajib diisi.' });
         }
 
+        const hitungan = hitungTotalPesananBackend(layananBersih, berat_kg, pengantaran, promoBersih);
         const angkaAcak = Math.floor(1000 + Math.random() * 9000);
         const kodePesanan = `LDR-${angkaAcak}`;
 
         await db.query(
             `INSERT INTO pesanan
-            (kode_pesanan, nama, email, no_wa, alamat, layanan, pengantaran, tanggal_jemput, jam_jemput, kode_promo, pembayaran, catatan)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            (kode_pesanan, nama, email, no_wa, alamat, layanan, berat_kg, total_harga,
+             pengantaran, tanggal_jemput, jam_jemput, kode_promo, pembayaran, status_bayar, status_cucian, catatan)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Belum bayar', 'Menunggu', ?)`,
             [
                 kodePesanan,
                 namaBersih,
@@ -237,18 +271,24 @@ app.post('/api/wush/pesanan', async (req, res) => {
                 (wa || '').trim(),
                 (alamat || '').trim(),
                 layananBersih,
+                hitungan.berat,
+                hitungan.total,
                 pengantaran || 'Datang sendiri ke outlet',
                 tanggal || null,
                 jam || '-',
-                (promo || '').trim(),
-                pembayaran || 'Tunai',
+                promoBersih,
+                metodeBayarBersih,
                 (catatan || '').trim()
             ]
         );
 
         return res.json({
             pesan: `Pesanan berhasil dikirim. Simpan kode pesanan Anda: ${kodePesanan}`,
-            kode_pesanan: kodePesanan
+            kode_pesanan: kodePesanan,
+            berat_kg: hitungan.berat,
+            diskon: hitungan.diskon,
+            total_harga: hitungan.total,
+            pembayaran: metodeBayarBersih
         });
     } catch (err) {
         console.error('Database Error:', err);
@@ -273,6 +313,89 @@ app.get('/api/wush/lacak/:kode', async (req, res) => {
         }
 
         return res.json({ pesanan: rows[0] });
+    } catch (err) {
+        console.error('Database Error:', err);
+        return res.status(500).json({
+            pesan: 'Error Asli: ' + (err.sqlMessage || err.message || err.code)
+        });
+    }
+});
+
+// Ambil semua pesanan untuk dashboard pegawai
+app.get('/api/wush/pesanan', async (req, res) => {
+    try {
+        const [rows] = await db.query('SELECT * FROM pesanan ORDER BY id DESC');
+        return res.json({ pesanan: rows });
+    } catch (err) {
+        console.error('Database Error:', err);
+        return res.status(500).json({
+            pesan: 'Error Asli: ' + (err.sqlMessage || err.message || err.code)
+        });
+    }
+});
+
+// Update bayar / kurir / jadwal / status cucian dari dashboard pegawai
+app.patch('/api/wush/pesanan/:kode', async (req, res) => {
+    const kodeBersih = (req.params.kode || '').trim().toUpperCase();
+    const { status_bayar, kurir, jam_jemput, status_cucian } = req.body;
+
+    try {
+        const [cek] = await db.query('SELECT * FROM pesanan WHERE kode_pesanan = ?', [kodeBersih]);
+        if (cek.length === 0) {
+            return res.status(404).json({ pesan: 'Pesanan tidak ditemukan.' });
+        }
+
+        const lama = cek[0];
+        const bayarBaru = status_bayar !== undefined ? status_bayar : lama.status_bayar;
+        const kurirBaru = kurir !== undefined ? kurir : lama.kurir;
+        const jadwalBaru = jam_jemput !== undefined ? jam_jemput : lama.jam_jemput;
+        const statusBaru = status_cucian !== undefined ? status_cucian : lama.status_cucian;
+
+        await db.query(
+            `UPDATE pesanan
+             SET status_bayar = ?, kurir = ?, jam_jemput = ?, status_cucian = ?
+             WHERE kode_pesanan = ?`,
+            [bayarBaru, kurirBaru, jadwalBaru, statusBaru, kodeBersih]
+        );
+
+        return res.json({
+            pesan: `Pesanan ${kodeBersih} berhasil diperbarui.`,
+            pesanan: {
+                kode_pesanan: kodeBersih,
+                status_bayar: bayarBaru,
+                kurir: kurirBaru,
+                jam_jemput: jadwalBaru,
+                status_cucian: statusBaru
+            }
+        });
+    } catch (err) {
+        console.error('Database Error:', err);
+        return res.status(500).json({
+            pesan: 'Error Asli: ' + (err.sqlMessage || err.message || err.code)
+        });
+    }
+});
+
+// Tandai pembayaran lunas saat pelanggan klik kirim bukti bayar via WA
+app.post('/api/wush/pesanan/:kode/konfirmasi-wa', async (req, res) => {
+    const kodeBersih = (req.params.kode || '').trim().toUpperCase();
+
+    try {
+        const [cek] = await db.query('SELECT * FROM pesanan WHERE kode_pesanan = ?', [kodeBersih]);
+        if (cek.length === 0) {
+            return res.status(404).json({ pesan: 'Pesanan tidak ditemukan.' });
+        }
+
+        await db.query(
+            'UPDATE pesanan SET status_bayar = ? WHERE kode_pesanan = ?',
+            ['Lunas', kodeBersih]
+        );
+
+        return res.json({
+            pesan: `Status pembayaran ${kodeBersih} diperbarui menjadi Lunas.`,
+            kode_pesanan: kodeBersih,
+            status_bayar: 'Lunas'
+        });
     } catch (err) {
         console.error('Database Error:', err);
         return res.status(500).json({

@@ -764,6 +764,204 @@ body {
     background-color: #9a3412;
 }
 
+/* Ringkasan Biaya & Instruksi Pembayaran */
+.wush-ringkasan-box {
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+}
+
+.wush-ringkasan-judul {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #0f172a;
+    margin-bottom: 10px;
+}
+
+.wush-ringkasan-baris,
+.wush-ringkasan-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.92rem;
+    margin-bottom: 6px;
+}
+
+.wush-garis-tipis {
+    border: 0;
+    border-top: 1px dashed #cbd5e1;
+    margin: 10px 0;
+}
+
+.wush-ringkasan-total {
+    margin-bottom: 0;
+    font-size: 1.05rem;
+    color: #0f172a;
+}
+
+.wush-hasil-bayar {
+    background: #fffaf5;
+    border: 1px solid #fed7aa;
+    border-radius: 18px;
+    padding: 20px;
+}
+
+.wush-hasil-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #ffedd5;
+}
+
+.wush-label-kecil-bayar {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #9a3412;
+    font-weight: 700;
+}
+
+.wush-kode-besar {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.wush-btn-mini {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.wush-btn-lacak-mini {
+    background: #ea580c;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+
+.wush-btn-lacak-mini:hover {
+    background: #c2410c;
+    color: #ffffff;
+}
+
+.wush-kartu-bayar,
+.wush-kartu-info {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.wush-judul-bayar,
+.wush-judul-kecil {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 1rem;
+}
+
+.wush-sub-bayar {
+    font-size: 0.84rem;
+    color: #64748b;
+}
+
+.wush-bingkai-qr {
+    display: inline-flex;
+    padding: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.wush-bingkai-qr img {
+    max-width: 185px;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.wush-kotak-norek {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 10px 12px;
+}
+
+.wush-teks-norek {
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: 0.03em;
+}
+
+.wush-nominal-besar {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-top: 2px;
+}
+
+.wush-list-cara {
+    padding-left: 18px;
+    margin-top: 8px;
+    font-size: 0.88rem;
+    color: #334155;
+    line-height: 1.55;
+}
+
+.wush-kartu-gelap {
+    background: #17332a;
+    color: #f8fafc;
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.wush-item-gelap {
+    font-size: 0.9rem;
+    color: #e2e8f0;
+}
+
+.wush-garis-gelap {
+    border: 0;
+    border-top: 1px dashed rgba(255, 255, 255, 0.25);
+    margin: 12px 0;
+}
+
+.wush-tombol-wa-bukti {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: #d99b26;
+    color: #111827;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    padding: 10px 14px;
+    font-size: 0.92rem;
+}
+
+.wush-tombol-wa-bukti:hover {
+    background: #c2871b;
+    color: #111827;
+}
+
 /* Lacak Status Cucian */
 .bagian-lacak {
     padding: 5rem 0 7rem 0;
