@@ -122,6 +122,29 @@ body {
     transform: translateY(-2px);
 }
 
+.btn-kembali-kotak {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 18px;
+    background: linear-gradient(180deg, #ffffff 0%, #faeef3 100%);
+    color: #5f1e34;
+    border: 1.5px solid #b696a3;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    box-shadow: 0 3px 10px rgba(95, 30, 52, 0.06);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-kembali-kotak:hover {
+    background: linear-gradient(135deg, #b03a68 0%, #5c0f2b 100%);
+    border-color: #5c0f2b;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
 /* Hero */
 .hero {
     min-height: 85vh;
@@ -202,7 +225,6 @@ body {
     gap: 10px;
 }
 
-/* Partner */
 .bagian-partner {
     padding: 64px 0;
     text-align: center;
@@ -244,6 +266,10 @@ body {
 }
 
 .bagian-layanan .teks-biru {
+    color: #ffffff;
+}
+
+.bagian-layanan .subjudul {
     color: #ffffff;
 }
 
@@ -1476,6 +1502,10 @@ body:has(#formLogin),
 }
 
 .bagian-ulasan .teks-biru {
+    color: #ffffff;
+}
+
+.bagian-ulasan .subjudul {
     color: #ffffff;
 }
 
