@@ -396,8 +396,17 @@ function lihatNota() {
 }
 
 function isiOtomatisDataUser() {
+    var areaAkun = document.getElementById("areaAkunNavbar");
     var dataUser = localStorage.getItem("wush_user");
-    if (!dataUser) return;
+
+    if (!dataUser) {
+        if (areaAkun) {
+            areaAkun.innerHTML =
+                '<a href="login.html" class="btn-oren">Login</a>' +
+                '<a href="register.html" class="btn-putih">Daftar</a>';
+        }
+        return;
+    }
 
     try {
         var user = JSON.parse(dataUser);
@@ -406,7 +415,6 @@ function isiOtomatisDataUser() {
         var adalahPegawai = (peran === "pegawai" || peran === "admin" || email === "pegawai@gmail.com" || email.indexOf("@pegawai.com") > -1);
         var linkDashboard = adalahPegawai ? "dashboard_pegawai.html" : "dashboard_cus.html";
 
-        var areaAkun = document.getElementById("areaAkunNavbar");
         if (areaAkun) {
             areaAkun.innerHTML =
                 '<a href="' + linkDashboard + '" id="btnProfilNavbar" class="btn-oren">' + (user.username || "Akun") + '</a>' +
@@ -424,6 +432,7 @@ function isiOtomatisDataUser() {
             if (btnLogoutIndex) {
                 btnLogoutIndex.addEventListener("click", function () {
                     localStorage.removeItem("wush_user");
+                    sessionStorage.removeItem("wush_sudah_dimuat");
                     window.location.href = "login.html";
                 });
             }
@@ -444,6 +453,11 @@ function isiOtomatisDataUser() {
     } catch (e) {
         console.error("Gagal membaca sesi user:", e);
         localStorage.removeItem("wush_user");
+        if (areaAkun) {
+            areaAkun.innerHTML =
+                '<a href="login.html" class="btn-oren">Login</a>' +
+                '<a href="register.html" class="btn-putih">Daftar</a>';
+        }
     }
 }
 
@@ -673,6 +687,22 @@ if (formUlasanEl) {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
+    var halamanSaatIni = window.location.pathname.toLowerCase();
+    var sedangDiHalamanAuth =
+        halamanSaatIni.indexOf("login.html") > -1 ||
+        halamanSaatIni.indexOf("register.html") > -1;
+
+    if (sessionStorage.getItem("wush_sudah_dimuat") === "1") {
+        localStorage.removeItem("wush_user");
+        sessionStorage.removeItem("wush_sudah_dimuat");
+        if (!sedangDiHalamanAuth) {
+            window.location.href = "login.html";
+            return;
+        }
+    } else {
+        sessionStorage.setItem("wush_sudah_dimuat", "1");
+    }
+
     isiOtomatisDataUser();
     aturAksesFormUlasan();
     tampilkanUlasan();
@@ -683,7 +713,3 @@ document.addEventListener("DOMContentLoaded", function () {
         pilihKategori("kiloan", tabPertama);
     }
 });
-
-aturAksesFormUlasan();
-tampilkanUlasan();
-hitungTotalPesanan();
