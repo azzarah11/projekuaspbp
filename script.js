@@ -736,6 +736,15 @@ document.addEventListener("DOMContentLoaded", function () {
     aturAksesFormUlasan();
     tampilkanUlasan();
 
+    var menuDihapus = document.querySelectorAll(
+        '.navbar .navbar-nav a[href*="katalog.html"], ' +
+        '.navbar .navbar-nav a[href*="katalog-harga"], ' +
+        '.navbar .navbar-nav a[href="pemesanan.html"]'
+    );
+    menuDihapus.forEach(function (el) {
+        if (el.parentElement) el.parentElement.remove();
+    });
+
     var layananTersimpan = sessionStorage.getItem("wush_layanan_terpilih");
     var elLayanan = document.getElementById("pilihLayanan");
     if (elLayanan && layananTersimpan) {
@@ -744,12 +753,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     var params = new URLSearchParams(window.location.search);
-    if (params.get("pickup") === "1" || halamanSaatIni.indexOf("pemesanan.html") > -1) {
-        var menuCaraPesan = document.querySelector('.navbar a[href*="cara-pesan"]');
-        if (menuCaraPesan && menuCaraPesan.parentElement) {
-            menuCaraPesan.parentElement.remove();
-        }
-    }
 
     if (params.get("pickup") === "1") {
         var elAntar = document.getElementById("pilihAntar");
