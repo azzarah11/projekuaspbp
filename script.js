@@ -1,5 +1,47 @@
 var kodePesananTerakhir = "";
 
+var GAMBAR_STATUS_LACAK = {
+    menunggu: {
+        src: "kurir.png",
+        alt: "Menunggu kurir menjemput"
+    },
+    dijemput: {
+        src: "kurir.png",
+        alt: "Cucian sedang dijemput kurir"
+    },
+    dicuci: {
+        src: "keranjang.png",
+        alt: "Cucian sedang dicuci"
+    },
+    siap: {
+        src: "kemeja.png",
+        alt: "Cucian sudah siap"
+    },
+    diantar: {
+        src: "kurir.png",
+        alt: "Cucian sedang diantar kurir"
+    },
+    selesai: {
+        src: "kemeja.png",
+        alt: "Pesanan cucian selesai"
+    },
+    default: {
+        src: "kurir.png",
+        alt: "Status cucian"
+    }
+};
+
+function perbaruiGambarStatusLacak(status) {
+    var imgEl = document.getElementById("imgStatusLacak");
+    if (!imgEl) return;
+
+    var kunci = String(status || "").toLowerCase().trim();
+    var konfig = GAMBAR_STATUS_LACAK[kunci] || GAMBAR_STATUS_LACAK.default;
+
+    imgEl.src = konfig.src;
+    imgEl.alt = konfig.alt;
+}
+
 function tahanLink(event) {
     event.preventDefault();
 }
@@ -392,8 +434,10 @@ async function cekStatusCucian(kodeManual) {
 
             var elTahap = document.getElementById("hasilTahap");
             if (elTahap) {
-                elTahap.textContent = "🛵 Status cucian: " + statusCucian;
+                elTahap.textContent = "Status cucian: " + statusCucian;
             }
+
+            perbaruiGambarStatusLacak(statusCucian);
         } else {
             if (kartuHasil) kartuHasil.style.display = "none";
             alert(hasil.pesan || "Kode pesanan tidak ditemukan.");
