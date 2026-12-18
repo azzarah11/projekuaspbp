@@ -24,7 +24,6 @@ body {
     color: #703548;
 }
 
-/* Navbar */
 .navbar {
     background: linear-gradient(90deg, #ffffff 0%, #faeef3 100%);
     padding: 12px 0;
@@ -47,7 +46,6 @@ body {
     color: #8d6270;
 }
 
-/* Logo Gambar di Navbar (Utama, Pegawai, & Customer) */
 .navbar-brand img,
 .halaman-pegawai .brand-pegawai img,
 .brand-wush img {
@@ -86,7 +84,6 @@ body {
     color: #db2777;
 }
 
-/* Tombol */
 .btn-oren {
     background-color: #db2777;
     color: #ffffff;
@@ -145,7 +142,6 @@ body {
     transform: translateY(-1px);
 }
 
-/* Hero */
 .hero {
     min-height: 85vh;
     display: flex;
@@ -258,7 +254,6 @@ body {
     font-size: 1.2rem;
 }
 
-/* Layanan */
 .bagian-layanan {
     padding: 80px 0;
     background: linear-gradient(150deg, #b03a68 0%, #862447 55%, #5c0f2b 100%);
@@ -622,7 +617,6 @@ body {
     color: #ffffff;
 }
 
-/* Cara Pesan */
 .bagian-cara-pesan {
     padding: 80px 0;
     background: linear-gradient(160deg, #f4dce6 0%, #fcf4f7 55%, #f8e2eb 100%);
@@ -738,7 +732,6 @@ body {
     display: block;
 }
 
-/* Pemesanan & Pembayaran */
 .bagian-pesan {
     padding: 80px 0;
     background: linear-gradient(155deg, #f7e5ec 0%, #fcf4f7 50%, #f3d5e2 100%);
@@ -858,7 +851,6 @@ body {
     background-color: #be185d;
 }
 
-/* Ringkasan Biaya & Instruksi Pembayaran */
 .wush-ringkasan-box {
     background: linear-gradient(135deg, #f8e8ef 0%, #fcf4f7 100%);
     border: 1px dashed #8d6270;
@@ -1056,7 +1048,6 @@ body {
     color: #ffffff;
 }
 
-/* Lacak Status Cucian */
 .bagian-lacak {
     padding: 80px 0 112px 0;
     background: linear-gradient(155deg, #f3d6e2 0%, #faeef3 55%, #f0c8d9 100%);
@@ -1203,7 +1194,6 @@ body {
     display: inline-block;
 }
 
-/* Pojok Bawah */
 .logo-kiri-bawah {
     position: fixed;
     bottom: 20px;
@@ -1272,7 +1262,6 @@ body {
     }
 }
 
-/* Dashboard Customer */
 body.halaman-dashboard {
     background: linear-gradient(155deg, #f3d6e2 0%, #fcf4f7 50%, #f8e0ea 100%);
     color: #431625;
@@ -1408,7 +1397,6 @@ body.halaman-dashboard {
     box-shadow: 0 0 0 3px rgba(112, 53, 72, 0.15);
 }
 
-/* Halaman Login */
 body:has(#formLogin),
 .halaman-login {
     background: linear-gradient(145deg, #f1cedd 0%, #faeef3 52%, #e7c1d1 100%);
@@ -1494,7 +1482,6 @@ body:has(#formLogin),
     margin-top: 8px;
 }
 
-/* Rating dan Ulasan */
 .bagian-ulasan {
     padding: 90px 0;
     background: linear-gradient(150deg, #b03a68 0%, #862447 55%, #5c0f2b 100%);
@@ -1710,7 +1697,6 @@ body:has(#formLogin),
     }
 }
 
-/* Dashboard Pegawai */
 body.halaman-pegawai {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background: linear-gradient(155deg, #f3d6e2 0%, #fcf4f7 50%, #f8e0ea 100%);
