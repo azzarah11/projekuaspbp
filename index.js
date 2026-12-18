@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('path');
 const db = require('./database');
+const bcrypt = require('bcrypt');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -49,10 +50,12 @@ function hitungTotalPesananBackend(layanan, beratKg, pengantaran, promo) {
     };
 }
 
+// Halaman utama
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'index.html'));
 });
 
+// LOGIN SAJA (cek email & password)
 app.post('/api/wush/login', async (req, res) => {
     const { email, password } = req.body;
 
@@ -84,7 +87,8 @@ app.post('/api/wush/login', async (req, res) => {
         }
 
         const userDb = rows[0];
-        if (userDb.password !== passwordBersih) {
+        const passwordCocok = await bcrypt.compare(passwordBersih, userDb.password);
+        if (!passwordCocok) {
             return res.status(401).json({ pesan: 'Password salah.' });
         }
 
@@ -104,6 +108,7 @@ app.post('/api/wush/login', async (req, res) => {
     }
 });
 
+// REGISTER AKUN BARU
 app.post('/api/wush/register', async (req, res) => {
     const { username, email, password } = req.body;
 
@@ -140,9 +145,11 @@ app.post('/api/wush/register', async (req, res) => {
             });
         }
 
+        const passwordHash = await bcrypt.hash(passwordBersih, 10);
+
         await db.query(
             'INSERT INTO users (name, email, password) VALUES (?, ?, ?)',
-            [usernameBersih, emailBersih, passwordBersih]
+            [usernameBersih, emailBersih, passwordHash]
         );
 
         return res.json({
@@ -166,6 +173,7 @@ app.post('/api/wush/register', async (req, res) => {
     }
 });
 
+// Ganti password akun
 app.post('/api/wush/ganti-password', async (req, res) => {
     const { email, passwordLama, passwordBaru } = req.body;
 
@@ -179,17 +187,24 @@ app.post('/api/wush/ganti-password', async (req, res) => {
         }
 
         const [rows] = await db.query(
-            'SELECT email FROM users WHERE email = ? AND password = ?',
-            [emailBersih, lamaBersih]
+            'SELECT email, password FROM users WHERE email = ?',
+            [emailBersih]
         );
 
         if (rows.length === 0) {
+            return res.status(404).json({ pesan: 'Akun tidak ditemukan.' });
+        }
+
+        const lamaCocok = await bcrypt.compare(lamaBersih, rows[0].password);
+        if (!lamaCocok) {
             return res.status(401).json({ pesan: 'Password lama tidak sesuai.' });
         }
 
+        const baruHash = await bcrypt.hash(baruBersih, 10);
+
         await db.query(
             'UPDATE users SET password = ? WHERE email = ?',
-            [baruBersih, emailBersih]
+            [baruHash, emailBersih]
         );
 
         return res.json({ pesan: 'Password berhasil diperbarui.' });
@@ -201,6 +216,7 @@ app.post('/api/wush/ganti-password', async (req, res) => {
     }
 });
 
+// Hapus akun
 app.delete('/api/wush/delete-akun', async (req, res) => {
     const { username, email } = req.body;
 
@@ -232,6 +248,7 @@ app.delete('/api/wush/delete-akun', async (req, res) => {
     }
 });
 
+// Simpan pesanan baru (dengan berat 1-5, promo, total harga, status awal, dan kode pesanan)
 app.post('/api/wush/pesanan', async (req, res) => {
     const {
         nama, email, wa, alamat, layanan, berat_kg,
@@ -292,6 +309,7 @@ app.post('/api/wush/pesanan', async (req, res) => {
     }
 });
 
+// Lacak status pesanan
 app.get('/api/wush/lacak/:kode', async (req, res) => {
     const kodeBersih = (req.params.kode || '').trim().toUpperCase();
 
@@ -314,6 +332,7 @@ app.get('/api/wush/lacak/:kode', async (req, res) => {
     }
 });
 
+// Ambil semua pesanan untuk dashboard pegawai
 app.get('/api/wush/pesanan', async (req, res) => {
     try {
         const [rows] = await db.query('SELECT * FROM pesanan ORDER BY id DESC');
@@ -326,6 +345,7 @@ app.get('/api/wush/pesanan', async (req, res) => {
     }
 });
 
+// Fungsi bersama untuk update bayar / kurir / jadwal / status cucian (mendukung PUT & PATCH)
 async function handleUpdatePesanan(req, res) {
     const kodeBersih = (req.params.kode || '').trim().toUpperCase();
     const { status_bayar, bayar, kurir, jam_jemput, status_cucian } = req.body;
@@ -371,6 +391,7 @@ async function handleUpdatePesanan(req, res) {
 app.patch('/api/wush/pesanan/:kode', handleUpdatePesanan);
 app.put('/api/wush/pesanan/:kode', handleUpdatePesanan);
 
+// Tandai pembayaran lunas saat pelanggan klik kirim bukti bayar via WA
 app.post('/api/wush/pesanan/:kode/konfirmasi-wa', async (req, res) => {
     const kodeBersih = (req.params.kode || '').trim().toUpperCase();
 
@@ -398,6 +419,7 @@ app.post('/api/wush/pesanan/:kode/konfirmasi-wa', async (req, res) => {
     }
 });
 
+// Ambil semua ulasan pelanggan dari MySQL
 app.get('/api/wush/ulasan', async (req, res) => {
     try {
         const [rows] = await db.query(
@@ -412,6 +434,7 @@ app.get('/api/wush/ulasan', async (req, res) => {
     }
 });
 
+// Simpan ulasan pelanggan baru ke MySQL
 app.post('/api/wush/ulasan', async (req, res) => {
     const { nama, rating, ulasan, tanggal } = req.body;
 
@@ -446,6 +469,53 @@ app.post('/api/wush/ulasan', async (req, res) => {
     }
 });
 
+// Endpoint sementara untuk membuat/reset akun pegawai dengan password bcrypt
+app.get('/api/buat-pegawai', async (req, res) => {
+    try {
+        const emailPegawai = 'pegawai@gmail.com';
+        const passwordAsli = 'pegawai123'; // Ganti sesuai password yang kamu mau
+        const passwordHash = await bcrypt.hash(passwordAsli, 10);
+
+        const [cek] = await db.query('SELECT id FROM users WHERE email = ?', [emailPegawai]);
+
+        if (cek.length > 0) {
+            await db.query('UPDATE users SET password = ? WHERE email = ?', [passwordHash, emailPegawai]);
+            return res.send(`Password akun <b>${emailPegawai}</b> berhasil diperbarui dengan bcrypt! Silakan login dengan password: <b>${passwordAsli}</b>`);
+        }
+
+        await db.query(
+            'INSERT INTO users (name, email, password) VALUES (?, ?, ?)',
+            ['Pegawai Wush', emailPegawai, passwordHash]
+        );
+        return res.send(`Akun <b>${emailPegawai}</b> berhasil dibuat! Silakan login dengan password: <b>${passwordAsli}</b>`);
+    } catch (err) {
+        console.error(err);
+        return res.status(500).send('Gagal membuat akun pegawai: ' + err.message);
+    }
+});
+
+// Endpoint sementara untuk mengubah semua password lama (teks biasa) ke bcrypt
+app.get('/api/hash-semua-user', async (req, res) => {
+    try {
+        const [users] = await db.query('SELECT id, email, password FROM users');
+        let diubah = 0;
+
+        for (const u of users) {
+            if (!u.password.startsWith('$2b$') && !u.password.startsWith('$2a$')) {
+                const hash = await bcrypt.hash(u.password, 10);
+                await db.query('UPDATE users SET password = ? WHERE id = ?', [hash, u.id]);
+                diubah++;
+            }
+        }
+
+        return res.send(`Selesai! Sebanyak <b>${diubah}</b> akun berhasil diubah ke bcrypt.`);
+    } catch (err) {
+        console.error(err);
+        return res.status(500).send('Gagal: ' + err.message);
+    }
+});
+
+// Jalankan server
 app.listen(PORT, () => {
     console.log(`Server Wush Laundry berjalan di http://localhost:${PORT}`);
 });
