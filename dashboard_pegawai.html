@@ -5,10 +5,54 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Pegawai - Wush Laundry</title>
     <link rel="stylesheet" href="style.css?v=2">
+    <script>
+        (function () {
+            var kunciSesi = "wush_user";
+            var navEntries = window.performance && window.performance.getEntriesByType
+                ? window.performance.getEntriesByType("navigation")
+                : [];
+            var isReload = (navEntries.length > 0 && navEntries[0].type === "reload")
+                || (window.performance && window.performance.navigation && window.performance.navigation.type === 1);
+
+            if (isReload) {
+                localStorage.removeItem(kunciSesi);
+                localStorage.removeItem("wush_redirect_after_login");
+                sessionStorage.removeItem(kunciSesi);
+            }
+
+            var raw = localStorage.getItem(kunciSesi) || sessionStorage.getItem(kunciSesi);
+            if (!raw || raw === "null" || raw === "undefined") {
+                localStorage.setItem("wush_redirect_after_login", "dashboard_pegawai.html");
+                window.location.replace("login.html?redirect=dashboard_pegawai.html");
+                return;
+            }
+
+            try {
+                var user = JSON.parse(raw);
+                var peran = String((user && user.peran) || "").toLowerCase();
+                var email = String((user && user.email) || "").toLowerCase();
+                var bolehMasuk = (
+                    peran === "pegawai" ||
+                    peran === "admin" ||
+                    email === "pegawai@gmail.com" ||
+                    email.indexOf("@pegawai.com") > -1
+                );
+
+                if (!bolehMasuk) {
+                    window.location.replace("dashboard_cus.html");
+                }
+            } catch (e) {
+                localStorage.removeItem(kunciSesi);
+                localStorage.removeItem("wush_redirect_after_login");
+                sessionStorage.removeItem(kunciSesi);
+                window.location.replace("login.html?redirect=dashboard_pegawai.html");
+            }
+        })();
+    </script>
 </head>
 <body class="halaman-pegawai">
-<body>
 
+    <!-- navbar atas dashboard pegawai -->
     <header class="topbar">
         <div class="topbar-inner">
             <a href="index.html" class="brand-pegawai">
@@ -20,9 +64,10 @@
                 <a href="dashboard_pegawai.html" class="aktif">Dashboard</a>
                 <a href="#ulasan-pegawai">Rating &amp; Ulasan</a>
             </nav>
+            <!-- info pegawai & logout (hapus sesi local & session storage) -->
             <div class="user-box">
                 <a href="dashboard_pegawai.html" id="labelPegawai" class="btn-oren">pegawai</a>
-                <a href="login.html" class="btn-keluar-merah" onclick="localStorage.removeItem('wush_user')">Logout</a>
+                <a href="login.html" class="btn-keluar-merah" onclick="logoutPegawai(event)">Logout</a>
             </div>
         </div>
     </header>

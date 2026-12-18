@@ -6,6 +6,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!formLogin) return;
 
+    function ambilTujuanRedirectAman() {
+        var params = new URLSearchParams(window.location.search);
+        var tujuan = params.get("redirect") || localStorage.getItem("wush_redirect_after_login") || "";
+
+        localStorage.removeItem("wush_redirect_after_login");
+
+        if (!tujuan) return "";
+        if (tujuan.indexOf("://") > -1 || tujuan.indexOf("//") === 0) return "";
+        if (tujuan.toLowerCase().indexOf("login.html") > -1 || tujuan.toLowerCase().indexOf("register.html") > -1) return "";
+
+        return tujuan;
+    }
+
     formLogin.addEventListener("submit", async function (e) {
         e.preventDefault();
 
@@ -32,14 +45,29 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
 
                 var peranUser = data.user && data.user.peran ? data.user.peran.toLowerCase() : "";
-                if (email === "pegawai@gmail.com" || email.indexOf("@pegawai.com") > -1 || peranUser === "pegawai" || peranUser === "admin") {
+                var adalahPegawai = (
+                    email === "pegawai@gmail.com" ||
+                    email.indexOf("@pegawai.com") > -1 ||
+                    peranUser === "pegawai" ||
+                    peranUser === "admin"
+                );
+
+                if (adalahPegawai) {
+                    localStorage.removeItem("wush_redirect_after_login");
                     window.location.href = "dashboard_pegawai.html";
                 } else {
-                    window.location.href = "index.html";
+                    var tujuanRedirect = ambilTujuanRedirectAman();
+                    window.location.href = tujuanRedirect || "index.html";
                 }
             } else if (response.status === 404 && data.belum_terdaftar) {
                 alert(data.pesan);
-                window.location.href = "register.html?email=" + encodeURIComponent(email);
+                var params = new URLSearchParams(window.location.search);
+                var redirect = params.get("redirect") || localStorage.getItem("wush_redirect_after_login") || "";
+                var urlDaftar = "register.html?email=" + encodeURIComponent(email);
+                if (redirect && redirect.indexOf("://") === -1 && redirect.indexOf("//") !== 0) {
+                    urlDaftar += "&redirect=" + encodeURIComponent(redirect);
+                }
+                window.location.href = urlDaftar;
             } else {
                 alert(data.pesan || "Email atau password salah!");
             }
