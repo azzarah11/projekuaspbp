@@ -1,0 +1,12 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/wushlaun/public_html/
+    - /bin/cp index.html $DEPLOYPATH
+    - /bin/cp style.css $DEPLOYPATH
+    - /bin/cp script.js $DEPLOYPATH
+    - /bin/cp login.js $DEPLOYPATH
+    - /bin/cp register.html $DEPLOYPATH
+    - /bin/cp register.js $DEPLOYPATH
+    - /bin/cp pemesanan.html $DEPLOYPATH
+    - /bin/cp -R bootstrap-5.3.8-dist $DEPLOYPATH
