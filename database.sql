@@ -1,7 +1,4 @@
-CREATE DATABASE IF NOT EXISTS `db_kilauwash`
-DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-
-USE `db_kilauwash`;
+USE `wushlaun_wushlaundry`;
 
 -- 1. Tabel users
 CREATE TABLE IF NOT EXISTS `users` (
